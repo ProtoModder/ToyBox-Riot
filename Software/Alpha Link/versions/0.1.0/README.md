@@ -7,7 +7,7 @@
 
 **Outbound status only**
 
-The first replacement application answered a narrow question. Could the smart LCD start independently, draw a legible status screen and reach a local service without involving the motion controller?
+The first replacement application answered a narrow question. Could the ESP32 touchscreen start independently, draw a legible status screen and reach a local service without involving the motion controller?
 
 | Scope | Record |
 |---|---|

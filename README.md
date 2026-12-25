@@ -15,11 +15,14 @@ Basic LCD and a separate ESP Wi-Fi module beside the controller? Run OctoPrint o
 
 Replace the factory controller with an SKR Pico. The original build used a Pi Zero 2. Check your wiring and tailor the sample configuration before use.
 
-### [03 / Smart LCD firmware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides) <img align="right" src="docs/register.svg" alt="">
+<a name="03--smart-lcd-firmware"></a>
+<a name="alpha-link"></a>
 
-[Alpha Link](Software/Alpha%20Link/README.md) documents 12 experimental versions for the ESP32 smart LCD with a separate HC32F460. [Stock applications and controller records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) are filed separately.
+### [03 / Alpha Link](Software/Alpha%20Link/README.md) <img align="right" src="docs/register.svg" alt="">
 
-**Not ready for use.** Alpha Link was built and compiled with AI assistance. There is no public loader. The first physical print was stopped at 5% and heater shutdown verification remains open.
+**ESP32 on the touchscreen board and a separate HC32F460 motion controller.** Alpha Link replaces the display software and keeps the factory motion firmware. See the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) and [stock applications and controller records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
+
+**Research only.** The [12 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. There is no public loader. Alpha Link is not ready for use. During the [supervised test](Software/Alpha%20Link/incident.md), the operator canceled at 5% and the software could not confirm heater shutdown.
 
 ### [04 / Printable hardware](3D%20Models/README.md) <img align="right" src="docs/register.svg" alt="">
 

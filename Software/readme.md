@@ -20,11 +20,14 @@ The [Klipper example](Klipper%20Config/printer.cfg) is for a replacement BIGTREE
 
 Look for a basic ("dumb") LCD and a separate ESP Wi-Fi module beside the controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work for this mod. Testing on both chips has not been confirmed. That does not make their firmware interchangeable.
 
-### [03 / Smart LCD firmware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides)
+<a name="03--smart-lcd-firmware"></a>
+<a name="alpha-link"></a>
 
-[Alpha Link](Alpha%20Link/README.md) documents 12 experimental versions for the ESP32 smart LCD with a separate HC32F460. [Stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) are filed separately.
+### [03 / Alpha Link](Alpha%20Link/README.md)
 
-**Not ready for use.** Alpha Link was built and compiled with AI assistance. There is no public loader. The first physical print was stopped at 5% and heater shutdown verification remains open.
+The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. Alpha Link runs on the ESP32. The HC32F460 kept its factory firmware. Compare the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) with the [stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
+
+**Research only.** The [12 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. There is no public loader. Alpha Link is not ready for use. During the [supervised test](Alpha%20Link/incident.md), the operator canceled at 5% and the software could not confirm heater shutdown.
 
 ## OrcaSlicer
 

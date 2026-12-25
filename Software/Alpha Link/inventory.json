@@ -85,7 +85,7 @@
   },
   {
     "version": "0.7.0",
-    "title": "Storage on the smart LCD",
+    "title": "SD storage on the ESP32 display board",
     "status": "Physical SD transfer and reboot",
     "private_build_bytes": 1032496,
     "source_files": 136,

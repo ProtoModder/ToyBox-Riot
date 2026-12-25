@@ -1,11 +1,11 @@
-# Toybox Alpha · ESP32 smart LCD and HC32F460
+# Toybox Alpha · ESP32 touchscreen and HC32F460 motion controller
 
 [Project home](../../../README.md) · [Software](../../readme.md) · [Alpha Link research](../../Alpha%20Link/README.md)
 
 > [!WARNING]
 > **Hardware research only.** No public loader is available. These are extracted OEM application images, not complete restore packages. Do not flash them as full-device backups. The separate Alpha Link project was built and compiled with AI assistance and is not ready for use.
 
-This reference belongs to the smart LCD revision identified on the bench as PCB `C-00072-X-X-15`, an ESP32-WROOM-32-series module and a separate HC32F460 motion board. The ESP32 reported revision 1 and 4 MiB external flash. The CH340 serial connection reached the display. The motion controller was reached through a second UART.
+The [Alpha Link test unit](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) had an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. The ESP32 reported revision 1 and 4 MiB external flash. The CH340 serial connection reached the display. The motion controller was reached through a second UART.
 
 ## Stock ESP32 application images
 

@@ -1,4 +1,4 @@
-# Alpha Link 0.7.0 · Storage on the smart LCD
+# Alpha Link 0.7.0 · SD storage on the ESP32 display board
 
 [← 0.6.1](../0.6.1/README.md) · [All versions](../../README.md) · [Research notes](../../architecture.md) · [Publication policy](../../archive.md) · [0.7.1 →](../0.7.1/README.md)
 

@@ -7,7 +7,7 @@
 
 **Rust on ESP32 · laptop-backed storage**
 
-The slicer-facing HTTP endpoint moved onto the smart LCD. This experiment separated the identity of the printer from the place that stored uploaded bytes.
+The slicer-facing HTTP endpoint moved onto the ESP32 display controller. This experiment separated the identity of the printer from the place that stored uploaded bytes.
 
 | Scope | Record |
 |---|---|

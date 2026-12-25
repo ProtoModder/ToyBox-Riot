@@ -7,7 +7,7 @@
 
 **49 appearances · SD investigation**
 
-Twenty-four more themes extended the original catalog to 49 appearances. During the same development period, the smart LCD’s SD slot changed the storage plan for the project.
+Twenty-four more themes extended the original catalog to 49 appearances. During the same development period, the SD slot on the ESP32 display board changed the storage plan for the project.
 
 | Scope | Record |
 |---|---|
