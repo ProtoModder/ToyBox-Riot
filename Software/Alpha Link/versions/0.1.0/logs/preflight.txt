@@ -1,0 +1,19 @@
+PASS source backup matches pre-change ESP32
+PASS known two-slot partition layout
+PASS OTA record sequence 3
+PASS OTA record sequence 2
+PASS ESP32 app format with digest
+PASS Alpha Link app descriptor
+PASS minimum silicon revision compatible with rev 1
+PASS mapped segment alignment 0
+PASS mapped segment alignment 4
+PASS app length and embedded SHA-256
+PASS fits inactive app slot
+PASS expected local request
+PASS selected vendor and printer markers absent
+PASS staging simulation preserves boot region, settings, current app and filesystem
+PASS model selects current app0 then candidate app1
+PASS in-memory slot rollback byte comparison
+Candidate size 714368 bytes. Free slot space 1251712
+Candidate SHA-256 [digest]
+No write, boot, Wi-Fi, display or physical restore is tested by this model.

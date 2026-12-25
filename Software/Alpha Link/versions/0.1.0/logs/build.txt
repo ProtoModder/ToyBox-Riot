@@ -1,0 +1,8 @@
+PlatformIO Core 6.2.0 / espressif32 6.11.0 / ESP-IDF 5.4.1
+Build passed. ESP32-D0WD rev 1 target. No deployment.
+Five partition entries match the USB backup byte for byte. No bootloader or partition file to upload is included.
+ - framework-espidf @ 3.50401.0 (5.4.1)
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+RAM:   [=         ]  10.4% (used 34140 bytes from 327680 bytes)
+Flash: [====      ]  36.3% (used 713970 bytes from 1966080 bytes)
+======================== [SUCCESS] Took 141.77 seconds ========================

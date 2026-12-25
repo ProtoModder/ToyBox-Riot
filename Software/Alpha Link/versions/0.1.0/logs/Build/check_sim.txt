@@ -1,0 +1,9 @@
+PASS Firmware connect frame accepted
+PASS Registration refused without returning identity data
+PASS Offline client accepts the matching fixture and rejects mismatched replies
+PASS Empty publication ready without sending jobs
+PASS Status parsed with three allowed fields and a correlated reply
+PASS Two-way heartbeat
+PASS Pairing, updates and printer controls declined
+PASS Subscription closed
+PASS Reconnect starts with no prior state

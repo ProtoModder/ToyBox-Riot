@@ -1,0 +1,67 @@
+PASS private backup digest
+PASS candidate digest
+PASS app embedded digest
+PASS alternate slot boundary
+PASS OTA format and CRC match both original sectors
+PASS unique USB bridge on [local]
+PASS recognized operation install
+Connecting....
+Detecting chip type... ESP32
+PASS ESP32 rev 1 and exact target MAC
+PASS standard unencrypted board with no secure boot
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+PASS 4 MiB flash identification
+Configuring flash size...
+Read 20480 bytes from 0x00009000 in 0.5 seconds (336.7 kbit/s).
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (334.1 kbit/s).
+PASS sequence 3 selects OEM app0
+PASS 4.0.5 fallback matches private backup
+Programming 0x1f0000 716800 bytes
+Configuring flash size...
+Flash will be erased from 0x001f0000 to 0x0029efff...
+Compressed 716800 bytes to 468759...
+Wrote 716800 bytes (468759 compressed) at 0x001f0000 in 11.0 seconds (522.5 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 716800 bytes from 0x001f0000 in 16.9 seconds (338.9 kbit/s).
+PASS full alternate app byte-for-byte readback including sector padding
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (353.3 kbit/s).
+PASS boot selection unchanged during staging
+Programming 0xf000 4096 bytes
+Configuring flash size...
+Flash will be erased from 0x0000f000 to 0x0000ffff...
+Compressed 4096 bytes to 40...
+Wrote 4096 bytes (40 compressed) at 0x0000f000 in 0.1 seconds (464.4 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (343.7 kbit/s).
+PASS sequence 4 selects Alpha Link in app1
+PASS candidate still matches after boot selection
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Hard resetting via RTS pin...
+USB boot indicator rst:0x1 (POWERON_RESET
+USB +0.7s Alpha Link v1 | STARTING | printing disabled
+USB +0.9s Alpha Link v1 | JOINING WIFI | printing disabled
+USB +9.1s Alpha Link v1 | LINK OK | printing disabled

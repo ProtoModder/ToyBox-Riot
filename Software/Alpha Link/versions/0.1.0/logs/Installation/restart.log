@@ -1,0 +1,34 @@
+PASS private backup digest
+PASS candidate digest
+PASS app embedded digest
+PASS alternate slot boundary
+PASS OTA format and CRC match both original sectors
+PASS unique USB bridge on [local]
+PASS recognized operation check
+Connecting....
+Detecting chip type... ESP32
+PASS ESP32 rev 1 and exact target MAC
+PASS standard unencrypted board with no secure boot
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+PASS 4 MiB flash identification
+Configuring flash size...
+Read 20480 bytes from 0x00009000 in 0.5 seconds (339.2 kbit/s).
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (339.8 kbit/s).
+PASS verified Alpha Link is currently selected
+PASS stored Toybox settings match pre-install image
+Check complete. No write requested. Resetting to Alpha Link.
+Hard resetting via RTS pin...
+USB boot indicator rst:0x1 (POWERON_RESET
+USB +0.7s Alpha Link v1 | STARTING | printing disabled
+USB +1.0s Alpha Link v1 | JOINING WIFI | printing disabled
+USB +9.2s Alpha Link v1 | LINK OK | printing disabled

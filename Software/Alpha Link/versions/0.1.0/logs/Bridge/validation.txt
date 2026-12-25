@@ -1,0 +1,27 @@
+[time]
+Network tests in this run
+Printer 192.0.2.20 answered ping (63 ms). HTTP root GET on 8080 and 80 refused (10061).
+Windows BLE passive watcher STARTED, 0 matching advertisements in 30 s, stop SUCCESS.
+PASS printer IP and MAC in Ethernet neighbor table match settings
+PASS laptop connecting to Ethernet /websocket 403
+PASS laptop connecting to Ethernet /status 404
+PASS laptop connecting to Ethernet /rehearsal 404
+PASS Edge dashboard at 1180 px, nine rehearsal checks, no live metrics changed
+PASS Edge dashboard at 390 px, nine rehearsal checks, no live metrics changed
+PASS peer filter, DDP, publication, hardware status, restricted methods, safe registration close, idle ping, timeout, reconnect, invalid JSON, log and status redaction
+PASS Firmware connect frame accepted
+PASS Registration refused without returning identity data
+PASS Offline client accepts the matching fixture and rejects mismatched replies
+PASS Empty publication ready without sending jobs
+PASS Status parsed with three allowed fields and a correlated reply
+PASS Two-way heartbeat
+PASS Pairing, updates and printer controls declined
+PASS Subscription closed
+PASS Reconnect starts with no prior state
+Actual laptop sockets
+LocalAddress  LocalPort OwningProcess
+------------  --------- -------------
+127.0.0.1          8766         [process]
+192.0.2.10        80         [process]
+{"printer": "192.0.2.20", "listener": "192.0.2.10:80", "active": false, "ddp": false, "events": [["[time]", "Peer filter declined connection"], ["[time]", "Listener started"]], "counts": {"Listener started": 1, "Peer filter declined connection": 1}, "last": null, "gap": null, "session": null}
+Peer filter declined connection is the intentional negative test from this laptop. No real printer session observed.

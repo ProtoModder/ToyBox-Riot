@@ -1,0 +1,14 @@
+**/target/
+**/__pycache__/
+**/.pio/
+**/src/local_key.h
+**/src/plan.h
+**/Library/
+**/*.img
+**/*.bin
+**/*.key
+**/*.pem
+**/*.gcode
+**/*.zip
+**/events.log.*
+**/appearance.json

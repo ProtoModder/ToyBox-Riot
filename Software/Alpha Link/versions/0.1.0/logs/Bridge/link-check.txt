@@ -1,0 +1,11 @@
+[time]
+PASS Alpha Link HTTP request, source/host/origin checks, fixed reply, stale timeout and recovery
+PASS peer filter, DDP, publication, hardware status, restricted methods, safe registration close, idle ping, timeout, reconnect, invalid JSON, log and status redaction
+PASS printer IP and MAC in Ethernet neighbor table match settings
+PASS laptop connecting to Ethernet /websocket 403
+PASS laptop connecting to Ethernet /status 404
+PASS laptop connecting to Ethernet /rehearsal 404
+PASS Edge dashboard at 1180 px, nine rehearsal checks, no live metrics changed
+PASS Edge dashboard at 390 px, nine rehearsal checks, no live metrics changed
+{"printer": "192.0.2.20", "listener": "192.0.2.10:80", "active": false, "ddp": false, "events": [["[time]", "Peer filter declined connection"], ["[time]", "Peer filter declined connection"], ["[time]", "Listener started"]], "counts": {"Listener started": 1, "Peer filter declined connection": 2}, "last": null, "gap": null, "session": null, "link": {"count": 0, "last": null, "age": null, "recent": false}}
+Declined peers include the laptop checking its own Ethernet listener.

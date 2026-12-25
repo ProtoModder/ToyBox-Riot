@@ -1,0 +1,35 @@
+PASS original 4 MiB post-update image SHA-256
+PASS app0 digest
+PASS 400e1d54 references /websocket
+PASS 400e327f references {"msg": "connect", "version":"1", "support":["1"]}
+PASS 400e30eb references {"msg":"pong"}
+PASS 400e4b80 references registerPrinter
+PASS 400e3c06 references print_req_id
+PASS 400e2a1d references sub
+PASS 400e2a28 references id
+PASS 400e2a40 references name
+PASS 400e2a58 references params
+PASS 400e7d73 references PrinterStates
+PASS 400e7d8d references toyPrints
+PASS 400e4393 references connected
+PASS 400e43b8 references build
+PASS 400e43d1 references spversion
+PASS 400e43fb references hardware_id
+PASS 400e441b references setHWState
+PASS 400e5f15 references getConnToken
+PASS 400e4ec0 references token
+PASS 400e7cc6 references connectionToken
+PASS registration and token callback references
+PASS 400e1d41 calls 400e8e68
+PASS 400e1d44 calls 400e90c0
+PASS 400e4bc3 calls 400e2ac8
+PASS 400e4d99 calls 400e3bd8
+PASS 400e3c18 calls 400e29dc
+PASS 400e4452 calls 400e2ac8
+PASS 400e5f69 calls 400e2ac8
+PASS 400e4eec calls 400e6e68
+PASS 400e4ef6 calls 400e3a00
+PASS 400e3a16 calls 400e6e78
+PASS 400e4d32 calls 400e65cc
+PASS 400e65e2 calls 400ebd6c
+Static references verified. No live behavior or successful registration inferred.

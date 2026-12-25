@@ -1,0 +1,42 @@
+esptool v5.7.0
+Image size: 714368 bytes
+ESP32 Image Header
+==================
+Image version: 1
+Entry point: 0x400825d0
+Segments: 6
+Flash size: 4MB
+Flash freq: 40m
+Flash mode: DIO
+ESP32 Extended Image Header
+===========================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 0 (ESP32)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x186f0  0x3f400020  0x00000018  DROM
+      1  0x0001c  0x3ff80000  0x00018710  RTC_DRAM
+      2  0x0401c  0x3ffb0000  0x00018734  BYTE_ACCESSIBLE, DRAM
+      3  0x038b8  0x40080000  0x0001c758  IRAM
+      4  0x7ada4  0x400d0020  0x00020018  IROM
+      5  0x1388c  0x400838b8  0x0009adc4  IRAM
+ESP32 Image Footer
+==================
+Checksum: 0x07 (valid)
+Validation hash: [digest] (valid)
+Application Information
+=======================
+Project name: alpha_link
+App version: 0.1.0
+Compile time: [date] [time]
+ELF file SHA256: [digest]
+ESP-IDF: 5.4.1
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 0.99
+MMU page size: 64 KB
+Secure version: 0
