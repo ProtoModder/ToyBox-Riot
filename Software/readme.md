@@ -35,4 +35,10 @@ The [start G-code](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end G-code](OrcaSl
 
 ## Board research
 
-[OEM hardware references](OEM%20Hardware%20Resource%20Repos/) include MKS material and tuorum’s Marlin work. The [bundled Marlin notes](OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md) report testing on a GD32F303VET6. That does not establish compatibility with an STM32F303VET6. Identify the exact board and establish a recovery path before considering a flash.
+[Compare controller layouts](OEM%20Hardware%20Resource%20Repos/README.md) before consulting a firmware reference.
+
+- **Separate ESP12F and microSD board.** [Tuorum’s research](OEM%20Hardware%20Resource%20Repos/Tuorum/README.md) maps the controller, radio, raw print cache and fan photographs. The [full upstream index](OEM%20Hardware%20Resource%20Repos/Tuorum/files.md) links the firmware artifacts, sample job and Kiri:Moto profile.
+- **Replacement Robin Nano.** [Compare the legacy text and both Marlin branches](OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md). The configurations disagree on dimensions, steps and serial speed. The board ID and serial connection matter.
+- **ESP32 display and HC32F460.** [Factory extracts](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) and [Alpha Link logs](Alpha%20Link/README.md) describe a different hardware path.
+
+The upstream source is pinned as an optional Git submodule. The [checkout and verification notes](OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#work-with-the-pinned-source) explain what a normal clone includes.

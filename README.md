@@ -7,6 +7,10 @@ ToyBox-Riot: mods and guides for Toybox printers.
 
 ## Which controller do you have?
 
+[Compare the board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [Controller and ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s 22 source files](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md)
+
+Check where the Wi-Fi module sits. Both a front-button printer with a separate radio and the ESP32 display model can have a touchscreen.
+
 ### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) <img align="right" src="docs/register.svg" alt="">
 
 Basic LCD and a separate ESP Wi-Fi module beside the controller? Run OctoPrint on a Raspberry Pi. **No printer firmware changes required.** The guide is preliminary; switching between hosts still needs testing.
@@ -34,7 +38,7 @@ The original Jailbreak build used a VET6 board. [Check the board markings and di
 
 Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/ToyBox-Riot/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
 
-A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md#board-research) cover a specific controller, not a universal firmware download.
+A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Robin Nano comparison](Software/OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md) documents three different configurations from replacement-board research.
 
 ## From the bench
 
