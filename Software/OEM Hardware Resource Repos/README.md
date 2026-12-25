@@ -8,6 +8,7 @@ A touch panel alone does not identify an Alpha. Find the radio, the card slot an
 
 | Observed layout | Evidence to compare | Scope |
 |---|---|---|
+| Raspberry Pi supplied with the printer, USB Wi-Fi adapter and reported Super Mini controller | [Original Pi application](Toybox%20Alpha%20-%20Raspberry%20Pi/README.md) | Separate motion and LCD serial ports. The Jailbreak project adds a Pi to a different setup. |
 | Front button, separate ESP12F board with a microSD slot | [Tuorum’s controller and radio photographs](Tuorum/README.md#identify-the-boards) | Hardware research on two older units. The chip references disagree. |
 | Basic display with a separate ESP beside a VET6 board | [ToyBox-Riot Jailbreak build](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) | Pi-hosted OctoPrint experiment. A separate radio alone does not establish a match. |
 | ESP32 on touchscreen PCB `C-00072-X-X-15`, separate HC32F460 | [Stock application extracts and HC32 settings](Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) · [Alpha Link](../Alpha%20Link/README.md) | Alpha Link is an AI-assisted development project with no public loader. It is not ready for use. |

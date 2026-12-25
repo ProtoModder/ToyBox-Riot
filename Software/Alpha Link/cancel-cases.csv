@@ -1,0 +1,9 @@
+case_id,starting_state,synthetic_event,evidence_to_capture,review_criterion,status
+C01,Heating,Cancel during a temperature wait,Cancel time and next sender action,Check that no ordinary job line follows acceptance of cancel and record shutdown separately.,Proposed
+C02,Printing,Cancel with a reply outstanding,Last job line and ordered replies,An earlier reply cannot acknowledge heater-off.,Proposed
+C03,Paused,Cancel before resume,Phase transitions and queued lines,Cancel must not resume the job or start new motion.,Proposed
+C04,Stopping,Off request gets no acknowledgement,Request time and timeout and first fault,Retain the first failure and show unconfirmed shutdown.,Proposed
+C05,Stopping,A zero reading predates the off request,Sample timestamp and sequence,A stale zero does not count as confirmation.,Proposed
+C06,Stopping,Zero target with nonzero drive,Target and drive in the same sample,Do not report a clean cancel while demand remains.,Proposed
+C07,Stopping,Two missing readings followed by cooling,Sample ages and missing intervals and final fault,Recovery must not erase the original uncertainty.,Proposed
+C08,Stopping,Matched acknowledgement followed by a fresh valid zero-demand sample,Target and drive and timestamp and terminal phase,Check remaining cleanup and earlier faults before accepting a clean cancel.,Proposed

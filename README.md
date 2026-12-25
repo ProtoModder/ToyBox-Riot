@@ -11,6 +11,8 @@ ToyBox-Riot: mods and guides for Toybox printers.
 
 Check where the Wi-Fi module sits. Both a front-button printer with a separate radio and the ESP32 display model can have a touchscreen.
 
+**Was a Raspberry Pi already inside?** [Identify the original Pi host](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20Raspberry%20Pi/README.md) before choosing the OctoPrint modification. The original software drives the display separately from the motion controller.
+
 ### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) <img align="right" src="docs/register.svg" alt="">
 
 Basic LCD and a separate ESP Wi-Fi module beside the controller? Run OctoPrint on a Raspberry Pi. **No printer firmware changes required.** The guide is preliminary; switching between hosts still needs testing.

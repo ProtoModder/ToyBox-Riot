@@ -38,6 +38,8 @@ The [reason enum](versions/0.8.2/source/src/job.h) supplies the numbers. The pla
 - **7** is a composite temperature, target or output validation failure. It does not by itself mean that the 220 °C threshold was crossed.
 - **9** records a time limit. **10** requires treating shutdown as unconfirmed. **11** is a failed home check.
 
+The [earlier Pi software review](cancel-review.md) separates the UI state change, sender stop and controller evidence. Its warmup warning suggests an offline test case. It does not diagnose this printer.
+
 ### Work remaining before another heated trial
 
 Instrument the order of the off request, acknowledgement and fresh heater reports, including drive output and sample age. Replay a stale response, delayed output transition, link loss and real nonzero demand in the offline harness. Require a clear distinction between a canceled job and a fault. Preserve the existing warning when shutdown is uncertain. Independent power isolation and thermal protection remain unverified. No public use or deployment is supported.

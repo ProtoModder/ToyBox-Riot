@@ -15,6 +15,8 @@ A supervised test of 0.8.2 produced a physical print. The operator paused, resum
 
 [Read the incident timeline](incident.md) · [Review the ordered samples](versions/0.8.2/logs/Trial/retry-082.jsonl) · [Trace the reply parser](versions/0.8.2/source/src/stream.h)
 
+[Compare cancellation on the original Pi host and Alpha Link](cancel-review.md) · [Proposed offline cases](cancel-cases.csv)
+
 ## Version archive
 
 The 12 rows below correspond to distinct saved ESP32 builds, oldest first. Each version has a separate sanitized source tree, a file comparison, development evidence and independent host rechecks. The 378 records include unsuccessful tests and repeated captures of the same work. They are not 378 independent trials.
