@@ -1,0 +1,18 @@
+PASS 201, Location, start=false, queue=false, SHA-256 [digest] bytes 1048576 seconds 1.438 KiB/s 712.1
+MiB 1 status samples 3 errors [] p95 ms 31.0 min sampled heap 149212 end {'firmware': '0.6.0', 'api': 'rust', 'uptime_ms': 66241, 'bridge_online': True, 'link_age_ms': 1200, 'store': 'laptop', 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 3, 'touch_adc': True, 'heap': {'free': 160544, 'minimum': 115372, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 181348, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 4680, 'link': 5060, 'http': 2860, 'upload': 2928}, 'draw_us': 78738, 'draw_max_us': 84241, 'frames': 4, 'wifi_sessions': 1}
+PASS 201, Location, start=false, queue=false, SHA-256 [digest] bytes 8388608 seconds 10.187 KiB/s 804.2
+MiB 8 status samples 22 errors [] p95 ms 32.0 min sampled heap 142832 end {'firmware': '0.6.0', 'api': 'rust', 'uptime_ms': 76615, 'bridge_online': True, 'link_age_ms': 851, 'store': 'laptop', 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 4, 'touch_adc': True, 'heap': {'free': 160648, 'minimum': 115092, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 181348, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 4680, 'link': 5028, 'http': 2860, 'upload': 2928}, 'draw_us': 194228, 'draw_max_us': 194228, 'frames': 5, 'wifi_sessions': 1}
+PASS 201, Location, start=false, queue=false, SHA-256 [digest] bytes 33554432 seconds 40.047 KiB/s 818.2
+MiB 32 status samples 86 errors [] p95 ms 47.0 min sampled heap 129784 end {'firmware': '0.6.0', 'api': 'rust', 'uptime_ms': 116929, 'bridge_online': True, 'link_age_ms': 3613, 'store': 'laptop', 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 1, 'files': 5, 'touch_adc': True, 'heap': {'free': 160464, 'minimum': 111548, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 181348, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 4680, 'link': 5028, 'http': 2844, 'upload': 2928}, 'draw_us': 196732, 'draw_max_us': 196732, 'frames': 7, 'wifi_sessions': 1}
+PASS 201, Location, start=false, queue=false, SHA-256 [digest] bytes 134217728 seconds 160.891 KiB/s 814.7
+Traceback (most recent call last):
+[private detail removed]
+    for arg in sys.argv[1:]:load(int(arg))
+                            ^^^^^^^^^^^^^^
+[private detail removed]
+    assert do('/server/files/metadata?filename='+path)['result']['size']==len(blob)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[private detail removed]
+    assert r.status==code,(path,code,r.status,b[:125])
+           ^^^^^^^^^^^^^^
+AssertionError: ('/server/files/metadata?filename=[digest]sample.gcode', 200, 502, b'{"error":{"code":502,"message":"Storage transaction failed. Check library before retrying"}}')
