@@ -1,0 +1,2 @@
+PASS real C save/load functions with simulated NVS, inverted sample, unavailable storage, low capacity, bad version, short record, zero span and failed commit
+The physical ESP32 has not been given synthetic calibration values.

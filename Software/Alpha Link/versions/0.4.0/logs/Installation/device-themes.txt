@@ -1,0 +1,8 @@
+PASS [time] check-in 5 dashboard 0 panel acknowledged 0 sensor detected
+PASS [time] check-in 7 dashboard 6 panel acknowledged 6 sensor detected
+PASS [time] check-in 9 dashboard 6 panel acknowledged 13 sensor detected
+PASS [time] check-in 10 dashboard 19 panel acknowledged 13 sensor detected
+PASS [time] check-in 12 dashboard 11 panel acknowledged 11 sensor detected
+PASS [time] check-in 14 dashboard 0 panel acknowledged 0 sensor detected
+PASS [time] check-in 15 dashboard 0 panel acknowledged 0 sensor detected
+PASS matched, panel-only, dashboard-only and classic reset verified on live ESP32

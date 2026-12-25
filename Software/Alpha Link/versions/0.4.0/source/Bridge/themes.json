@@ -1,0 +1,377 @@
+[
+  {
+    "id": 0,
+    "name": "Classic",
+    "family": "Original",
+    "colors": [
+      "#0d1623",
+      "#1d2c40",
+      "#65edbd",
+      "#86caff",
+      "#ffc069",
+      "#f5faff",
+      "#a6bcd3",
+      "#258c82"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Foundry",
+    "family": "Instrument",
+    "colors": [
+      "#171817",
+      "#282927",
+      "#ffa221",
+      "#ffd693",
+      "#ffc65d",
+      "#fff9ed",
+      "#c6c3b8",
+      "#e6631c"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Blueprint",
+    "family": "Instrument",
+    "colors": [
+      "#052655",
+      "#103c78",
+      "#62f5ff",
+      "#a8d5ff",
+      "#ffdf80",
+      "#f0fbff",
+      "#b2d7fc",
+      "#3d86ee"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Pit Lane",
+    "family": "Instrument",
+    "colors": [
+      "#121315",
+      "#232429",
+      "#ff625c",
+      "#ffe09a",
+      "#ffb966",
+      "#f5f5f6",
+      "#c5c8d1",
+      "#c72238"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Polar Lab",
+    "family": "Instrument",
+    "colors": [
+      "#eef2f5",
+      "#ffffff",
+      "#0056b5",
+      "#21646e",
+      "#924100",
+      "#101f32",
+      "#475568",
+      "#76c4e9"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Dusk Ridge",
+    "family": "Scenery",
+    "colors": [
+      "#191831",
+      "#302648",
+      "#ffa488",
+      "#ceb2ff",
+      "#ffd586",
+      "#fff5f8",
+      "#d2bfdc",
+      "#db557d"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Evergreen",
+    "family": "Scenery",
+    "colors": [
+      "#0b2425",
+      "#153739",
+      "#95dfb0",
+      "#ffda87",
+      "#ffe79b",
+      "#f4fff6",
+      "#b1cdc3",
+      "#388876"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Sandstone",
+    "family": "Scenery",
+    "colors": [
+      "#fff1dc",
+      "#fffbf1",
+      "#a63d1a",
+      "#804421",
+      "#864100",
+      "#3b1e19",
+      "#735448",
+      "#f1ae50"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Breakwater",
+    "family": "Scenery",
+    "colors": [
+      "#092339",
+      "#123952",
+      "#5ee0dc",
+      "#96ceff",
+      "#ffd08a",
+      "#effaff",
+      "#b4d4e4",
+      "#167caa"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Insert Coin",
+    "family": "Arcade",
+    "colors": [
+      "#1a1040",
+      "#30215e",
+      "#ffea52",
+      "#ff89cd",
+      "#ffd87a",
+      "#fff6ed",
+      "#dfc7ff",
+      "#8746ea"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Game Pocket",
+    "family": "Arcade",
+    "colors": [
+      "#cadd88",
+      "#ddea9b",
+      "#1d411f",
+      "#37502d",
+      "#4a3a0b",
+      "#162e1b",
+      "#365326",
+      "#83a645"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Laser Grid",
+    "family": "Arcade",
+    "colors": [
+      "#150b28",
+      "#291743",
+      "#ff7de0",
+      "#6ef3ff",
+      "#ffca65",
+      "#fff1ff",
+      "#cfbbe9",
+      "#622eab"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Block Party",
+    "family": "Arcade",
+    "colors": [
+      "#f5ebd7",
+      "#fff8e8",
+      "#9f251e",
+      "#184f9c",
+      "#883805",
+      "#191921",
+      "#5b5047",
+      "#f7be30"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Bauhaus",
+    "family": "Studio",
+    "colors": [
+      "#f6f1e5",
+      "#fffdf6",
+      "#b82c1d",
+      "#13479b",
+      "#8b3c09",
+      "#1a1917",
+      "#565149",
+      "#f4b928"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Ink & Paper",
+    "family": "Studio",
+    "colors": [
+      "#ffffff",
+      "#f0f0ee",
+      "#171717",
+      "#242424",
+      "#523625",
+      "#111111",
+      "#444444",
+      "#bbbbb8"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Lilac Bloom",
+    "family": "Studio",
+    "colors": [
+      "#f2eaf7",
+      "#fffaff",
+      "#6d329c",
+      "#963e67",
+      "#87400d",
+      "#311f45",
+      "#62536c",
+      "#e69ebb"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Matcha",
+    "family": "Studio",
+    "colors": [
+      "#eef1df",
+      "#f9faee",
+      "#315e3d",
+      "#745000",
+      "#874306",
+      "#1d3225",
+      "#53614c",
+      "#a9c476"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Saturn",
+    "family": "Celestial",
+    "colors": [
+      "#0c102a",
+      "#1b2146",
+      "#b6acff",
+      "#84dcff",
+      "#ffd88b",
+      "#f4f1ff",
+      "#c2c6ec",
+      "#745ce0"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Red Planet",
+    "family": "Celestial",
+    "colors": [
+      "#251218",
+      "#40232a",
+      "#ff946d",
+      "#ffe0ac",
+      "#ffd275",
+      "#fff3ea",
+      "#ecc2b4",
+      "#b94138"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Eclipse",
+    "family": "Celestial",
+    "colors": [
+      "#070b11",
+      "#151c27",
+      "#f7d27a",
+      "#c5d4e2",
+      "#ffd182",
+      "#fbf8f2",
+      "#bcc2cc",
+      "#e79f35"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Aurora",
+    "family": "Celestial",
+    "colors": [
+      "#061920",
+      "#102e39",
+      "#52efd4",
+      "#91baff",
+      "#ffd48a",
+      "#eaffff",
+      "#b6d4d5",
+      "#5360bd"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Hi-Fi",
+    "family": "Analog",
+    "colors": [
+      "#272320",
+      "#39312b",
+      "#ffc37b",
+      "#ffa393",
+      "#ffda95",
+      "#fff6e8",
+      "#d9c3a7",
+      "#c96431"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Poolside",
+    "family": "Analog",
+    "colors": [
+      "#fce7da",
+      "#fff7ea",
+      "#9e3344",
+      "#006372",
+      "#823200",
+      "#3b2228",
+      "#704e4e",
+      "#f7966f"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Saffron",
+    "family": "Analog",
+    "colors": [
+      "#ffd54a",
+      "#ffe785",
+      "#2e2415",
+      "#6f3114",
+      "#632904",
+      "#241a12",
+      "#5a3b24",
+      "#e95925"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "After Hours",
+    "family": "Analog",
+    "colors": [
+      "#191d2a",
+      "#282d41",
+      "#ff94a9",
+      "#88e3eb",
+      "#ffca83",
+      "#f8f4e7",
+      "#c6c8df",
+      "#a56dcd"
+    ]
+  }
+]

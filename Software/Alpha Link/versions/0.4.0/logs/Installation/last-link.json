@@ -1,0 +1,24 @@
+{
+  "link": {
+    "count": 26,
+    "age": 3,
+    "recent": true,
+    "touch": {
+      "screen": "Home",
+      "taps": 0,
+      "targets": 0,
+      "custom": false,
+      "adc": true,
+      "step": null,
+      "saved": false,
+      "received": 0,
+      "theme": 0
+    },
+    "version": "0.4.0"
+  },
+  "appearance": {
+    "web": 0,
+    "panel": 0,
+    "linked": true
+  }
+}
