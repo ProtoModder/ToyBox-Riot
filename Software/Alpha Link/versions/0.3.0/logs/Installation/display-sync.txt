@@ -1,0 +1,5 @@
+PASS [time] 0.3.0 15 check-ins, sensor active, display reports 0 files, first ID matches
+PASS [time] 0.3.0 17 check-ins, sensor active, display reports 1 files, first ID matches
+PASS [time] 0.3.0 19 check-ins, sensor active, display reports 2 files, first ID matches
+PASS [time] 0.3.0 21 check-ins, sensor active, display reports 0 files, first ID matches
+PASS laptop and physical panel in sync 0 -> 1 -> 2 -> 0, test files left in Archive

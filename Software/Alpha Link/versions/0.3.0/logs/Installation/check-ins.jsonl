@@ -1,0 +1,4 @@
+{"sample":1,"count":15,"age":0,"recent":true,"touch":{"screen":"Home","taps":0,"targets":0,"custom":false,"adc":true,"step":null,"saved":false,"received":0},"version":"0.3.0"}
+{"sample":2,"count":17,"age":0,"recent":true,"touch":{"screen":"Home","taps":0,"targets":0,"custom":false,"adc":true,"step":null,"saved":false,"received":1},"version":"0.3.0"}
+{"sample":3,"count":19,"age":0,"recent":true,"touch":{"screen":"Home","taps":0,"targets":0,"custom":false,"adc":true,"step":null,"saved":false,"received":2},"version":"0.3.0"}
+{"sample":4,"count":21,"age":0,"recent":true,"touch":{"screen":"Home","taps":0,"targets":0,"custom":false,"adc":true,"step":null,"saved":false,"received":0},"version":"0.3.0"}

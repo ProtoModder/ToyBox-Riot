@@ -1,0 +1,74 @@
+PASS private backup digest
+PASS candidate digest
+PASS app embedded digest
+PASS alternate slot boundary
+PASS OTA format and CRC match both original sectors
+PASS unique USB bridge on [local]
+PASS recognized operation update-local-ui
+Connecting.....
+Detecting chip type... ESP32
+PASS ESP32 rev 1 and exact target MAC
+PASS standard unencrypted board with no secure boot
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+PASS 4 MiB flash identification
+Configuring flash size...
+Read 20480 bytes from 0x00009000 in 0.5 seconds (339.3 kbit/s).
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (331.1 kbit/s).
+PASS existing app reference
+PASS current boot record for app1
+PASS existing bench app and surrounding sectors match
+PASS OEM settings preserved
+Protecting restart during update by temporarily selecting intact OEM app
+Configuring flash size...
+Flash will be erased from 0x0000f000 to 0x0000ffff...
+Compressed 4096 bytes to 40...
+Wrote 4096 bytes (40 compressed) at 0x0000f000 in 0.1 seconds (614.2 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (326.8 kbit/s).
+PASS temporary fallback selected
+Configuring flash size...
+Flash will be erased from 0x001f0000 to 0x002a9fff...
+Compressed 761856 bytes to 493253...
+Wrote 761856 bytes (493253 compressed) at 0x001f0000 in 11.9 seconds (511.9 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 761856 bytes from 0x001f0000 in 18.0 seconds (338.9 kbit/s).
+PASS UI image byte-for-byte verification
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Configuring flash size...
+Flash will be erased from 0x0000f000 to 0x0000ffff...
+Compressed 4096 bytes to 40...
+Wrote 4096 bytes (40 compressed) at 0x0000f000 in 0.1 seconds (491.3 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 4096 bytes from 0x0000f000 in 0.1 seconds (333.8 kbit/s).
+PASS boot selection and installed UI verified
+PASS boot region and partition table unchanged
+PASS NVS unchanged during flash operation
+PASS OEM boot record intact
+PASS entire OEM 5.1.3 slot intact
+PASS remaining slot tail and SPIFFS intact
+Hard resetting via RTS pin...
+USB boot indicator rst:0x1 (POWERON_RESET
+USB +0.8s Alpha Desk | READY | printing disabled
+USB +0.9s Alpha Desk | NET 1 | printing disabled
+USB +1.3s Alpha Desk | ADC 1
+USB +6.0s Alpha Desk | NET 2 | printing disabled

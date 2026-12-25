@@ -1,0 +1,13 @@
+{
+  "count": 467,
+  "age": 5,
+  "recent": true,
+  "touch": {
+    "screen": "Home",
+    "taps": 48,
+    "targets": 0,
+    "custom": true,
+    "adc": true,
+    "step": null
+  }
+}

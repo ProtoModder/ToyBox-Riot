@@ -1,0 +1,16 @@
+{
+  "count": 64,
+  "age": 1,
+  "recent": true,
+  "touch": {
+    "screen": "Home",
+    "taps": 0,
+    "targets": 0,
+    "custom": false,
+    "adc": true,
+    "step": null,
+    "saved": false,
+    "received": 0
+  },
+  "version": "0.3.0"
+}
