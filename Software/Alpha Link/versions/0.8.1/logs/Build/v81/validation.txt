@@ -1,0 +1,16 @@
+PASS both existing backup images match
+PASS reviewed PLA plan digest
+PASS entire file and 794 independent block digests present
+PASS version and project
+PASS slot capacity and image self check
+PASS no factory cloud or standalone SD start, resume or abort commands
+PASS local start, idle check, expected heating and shutdown strings
+PASS cold home and lift before request for heat
+PASS drain before heat off and final lift
+PASS exact temperature command set
+PASS only supported command families
+PASS all coordinates in bounded work area, extrusion strictly inside heated section
+PASS app slot from original partition table
+PASS mapped segments and image length
+image 1235776 [digest]
+Offline only. This does not demonstrate the machine can complete a print.

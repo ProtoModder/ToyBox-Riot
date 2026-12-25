@@ -1,0 +1,217 @@
+[
+  {
+    "firmware": "0.8.1",
+    "uptime_ms": 8433,
+    "screen": 7,
+    "touch_adc": true,
+    "bridge_online": true,
+    "printing_enabled": false,
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "monitor": {
+      "state": "live",
+      "samples": 8,
+      "stack_free": 9256,
+      "hotend_centi_c": 2031,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "stack_free_min": {
+      "ui": 2464,
+      "link": 12124,
+      "http": 5808,
+      "upload": 10964
+    },
+    "heap": {
+      "free": 100944,
+      "minimum": 98064,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "upload_busy": false
+  },
+  {
+    "firmware": "0.8.1",
+    "uptime_ms": 9580,
+    "screen": 7,
+    "touch_adc": true,
+    "bridge_online": true,
+    "printing_enabled": false,
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "monitor": {
+      "state": "live",
+      "samples": 9,
+      "stack_free": 9256,
+      "hotend_centi_c": 2000,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "stack_free_min": {
+      "ui": 2464,
+      "link": 12124,
+      "http": 2464,
+      "upload": 10964
+    },
+    "heap": {
+      "free": 100764,
+      "minimum": 85504,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "upload_busy": false
+  },
+  {
+    "firmware": "0.8.1",
+    "uptime_ms": 10686,
+    "screen": 7,
+    "touch_adc": true,
+    "bridge_online": true,
+    "printing_enabled": false,
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "monitor": {
+      "state": "live",
+      "samples": 10,
+      "stack_free": 9256,
+      "hotend_centi_c": 2000,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "stack_free_min": {
+      "ui": 2464,
+      "link": 12124,
+      "http": 2464,
+      "upload": 10964
+    },
+    "heap": {
+      "free": 100044,
+      "minimum": 85504,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "upload_busy": false
+  },
+  {
+    "firmware": "0.8.1",
+    "uptime_ms": 11827,
+    "screen": 7,
+    "touch_adc": true,
+    "bridge_online": true,
+    "printing_enabled": false,
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "monitor": {
+      "state": "live",
+      "samples": 11,
+      "stack_free": 9256,
+      "hotend_centi_c": 2000,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "stack_free_min": {
+      "ui": 2464,
+      "link": 12124,
+      "http": 2464,
+      "upload": 10964
+    },
+    "heap": {
+      "free": 99864,
+      "minimum": 85504,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "upload_busy": false
+  },
+  {
+    "firmware": "0.8.1",
+    "uptime_ms": 12943,
+    "screen": 7,
+    "touch_adc": true,
+    "bridge_online": true,
+    "printing_enabled": false,
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "monitor": {
+      "state": "live",
+      "samples": 12,
+      "stack_free": 9256,
+      "hotend_centi_c": 2031,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "stack_free_min": {
+      "ui": 2464,
+      "link": 12124,
+      "http": 2464,
+      "upload": 10964
+    },
+    "heap": {
+      "free": 99504,
+      "minimum": 80964,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "upload_busy": false
+  }
+]

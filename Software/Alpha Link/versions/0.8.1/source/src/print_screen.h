@@ -1,0 +1,234 @@
+// 320 x 240 status page. History only contains received samples.
+static PrintView reading;
+static int trend[60];
+static unsigned trend_count;
+
+bool ui_readings(PrintView v) {
+    bool valid=v.state==MON_LIVE||v.state==MON_TEMP;
+    bool changed=reading.state!=v.state || reading.samples!=v.samples;
+    if(!valid)trend_count=0;
+    if(valid && (reading.samples!=v.samples||!trend_count)){
+        if(trend_count&&v.samples!=reading.samples+1)trend_count=0;
+        if(trend_count==60){
+            for(int i=1;i<60;i++)trend[i-1]=trend[i];
+            trend_count--;
+        }
+        trend[trend_count++]=v.temp;
+    }
+    reading=v;
+    return changed && ui.screen==PRINT_STATUS && !net.setup;
+}
+static char *pair_digit(char *p,unsigned n){
+    *p++=(char)('0'+(n/10)%10);*p++=(char)('0'+n%10);return p;
+}
+static void duration_label(char *s,unsigned seconds){
+    unsigned h=seconds/3600;
+    if(h>999){
+        const char *a="999h+";
+        while(*a)*s++=*a++;
+    }else{
+        if(h>=100)*s++=(char)('0'+h/100);
+        s=pair_digit(s,h);*s++=':';
+        s=pair_digit(s,(seconds/60)%60);*s++=':';
+        s=pair_digit(s,seconds%60);
+    }
+    *s=0;
+}
+static void temperature_label(char *s,int centi){
+    int v=(mag(centi)+5)/10;
+    if(centi<0&&v)*s++='-';
+    const char *a=num(v/10);
+    while(*a)*s++=*a++;
+    *s++='.';*s++=(char)('0'+v%10);*s=0;
+}
+static void nozzle(int x,int y,Color c,Color bg){
+    box(x-5,y-9,11,3,1,c);box(x-3,y-6,7,3,0,c);
+    box(x-8,y-3,17,7,1,c);box(x-4,y-1,4,2,0,bg);
+    for(int i=0;i<5;i++)box(x-5+i,y+4+i,11-2*i,1,0,c);
+}
+static void clock_icon(int x,int y,Color c,Color bg){
+    ring(x,y,9,c,bg);stroke(x,y,x,y-4,1,c);stroke(x,y,x+3,y+2,1,c);
+}
+static void status_strip(int y){
+    box(10,y,300,26,6,blend(ink,mint,2));
+    clock_icon(29,y+13,mint,blend(ink,mint,2));
+    label(48,y+18,"Print status",0,mint);
+    right(279,y+18,"Open",0,white);chev(291,y+13,1,mint);
+}
+static void temperature_trend(void){
+    int x0=216,y0=147,w=84,h=25;
+
+    Color grid=blend(tile,dim,4);
+    for(int i=0;i<3;i++)for(int j=0;j<w;j+=5)box(x0+j,y0+i*12,2,1,0,grid);
+    if(!trend_count)return;
+    int low=trend[0],high=low;
+    for(unsigned i=1;i<trend_count;i++){low=min(low,trend[i]);high=max(high,trend[i]);}
+    int span=max(1000,high-low+300);
+    low=(low+high-span)/2;
+    int x=0,y=0;
+    for(unsigned i=0;i<trend_count;i++){
+        int px=x0+(60-(int)trend_count+(int)i)*(w-1)/59;
+        int py=y0+h-1-(trend[i]-low)*(h-1)/span;
+        if(i){
+            for(int j=x;j<px;j++){
+                int yy=y+(py-y)*(j-x)/(px-x);
+                box(j,yy,1,y0+h-yy,0,blend(tile,mint,2));
+            }
+            stroke(x,y,px,py,1,mint);
+        }
+        x=px;y=py;
+    }
+    disc(x,y,4,mint);disc(x,y,1,tile);
+}
+
+static void trim_label(int,int,int,const char*,int,Color);
+static void go(int screen,uint32_t now);
+static JobView job;
+static bool confirming,arming;
+static uint32_t confirm_until;
+bool ui_job(JobView v){
+    bool diff=job.phase!=v.phase || job.seq!=v.seq || job.percent!=v.percent ||
+      job.left!=v.left || job.elapsed!=v.elapsed || job.reason!=v.reason ||
+      job.total!=v.total || job.estimate!=v.estimate;
+    if(job.phase!=v.phase || job.seq!=v.seq)confirming=arming=false;
+    job=v;
+    return diff && !net.setup && (ui.screen==PRINT_STATUS || ui.screen==DETAIL);
+}
+static char *print_phase(void){
+    switch(job.phase){
+        case JOB_STARTING:return "Starting";
+        case JOB_HOMING:return "Homing";
+        case JOB_HEATING:return "Heating";
+        case JOB_RUNNING:return job.source==SOURCE_SCAN?"Checking":"Printing";
+        case JOB_PAUSING:return "Pausing";
+        case JOB_PAUSED:return "Paused";
+        case JOB_RESUMING:return "Resuming";
+        case JOB_STOPPING:return "Stopping";
+        case JOB_CANCELLED:return "Canceled";
+        case JOB_DONE:return job.source==SOURCE_SCAN?"Checked":"Complete";
+        case JOB_ERROR:return "Stopped";
+        default:return "Idle";
+    }
+}
+static void thermal_bar(void){
+    bool live=reading.state==MON_LIVE||reading.state==MON_TEMP;
+    Color c=live?mint:amber;
+    box(8,138,304,43,10,tile);
+    nozzle(26,159,c,tile);
+    if(!live){
+        label(47,165,reading.state==MON_FAULT?"Controller fault":reading.state==MON_LOST?"Controller offline":"Connecting...",1,c);
+        return;
+    }
+    char measured[16],goal[16]="Off";
+    temperature_label(measured,reading.temp);
+    if(reading.target)temperature_label(goal,reading.target);
+    label(44,154,"Hotend",0,dim);label(130,154,"Target",0,dim);
+    label(44,174,measured,1,mint);
+    int d=44+width(measured,1)+3;
+    ring(d,163,2,mint,tile);label(d+3,174,"C",0,mint);
+    label(130,174,goal,1,white);
+    if(reading.target){d=130+width(goal,1)+3;ring(d,163,2,white,tile);label(d+3,174,"C",0,white);}
+    temperature_trend();
+}
+static void job_button(int index,const char *name,unsigned action,Color accent){
+    int x=8+103*index;
+    bool on=job_allowed(job.phase,action) && job.reason==WHY_OK;
+    if(action==JOB_RESUME && reading.state!=MON_LIVE && reading.state!=MON_TEMP)on=false;
+    Color fg=on?accent:blend(tile,white,7);
+    box(x,188,98,45,11,on?blend(ink,accent,3):tile);
+    if(!index){
+        box(x+14,204,4,13,1,fg);box(x+21,204,4,13,1,fg);
+    }else if(index==1){
+        for(int j=0;j<10;j++)box(x+11+j,204+(j*2)/3,1,13-2*((j*2)/3),0,fg);
+    }else{
+        stroke(x+13,205,x+23,215,1,fg);stroke(x+13,215,x+23,205,1,fg);
+    }
+    mid(x+59,216,name,0,on?white:fg);
+}
+static void time_cell(int x,const char *title,uint32_t sec,Color color){
+    char value[16]="--:--:--";
+    if(sec!=UINT32_MAX)duration_label(value,sec);
+    label(x,104,title,0,dim);
+    label(x,126,value,2,sec==UINT32_MAX?dim:color);
+}
+static void print_status(void){
+    bool idle=job.phase==JOB_IDLE,scan=job.source==SOURCE_SCAN,ended=job_ended(job.phase);
+    bool error=job.phase==JOB_ERROR;
+    Color accent=error||job.phase==JOB_PAUSED?amber:mint;
+    box(8,4,41,35,9,tile);
+    for(int j=0;j<3;j++)box(19,14+j*6,19,3,1,white);
+    label(58,28,scan?"File check":"Print status",1,white);
+    const char *phase=print_phase();
+    int w=width(phase,0)+14;
+    box(237-w,9,w,26,10,blend(ink,accent,2));
+    mid(237-w/2,27,phase,0,accent);
+    box(245,4,67,35,9,blend(ink,ice,3));
+    mid(279,27,"Files",0,ice);
+    if(job.source==SOURCE_LOCAL && !ended){
+        box(0,0,52,44,0,ink);layer(25,26,14,ice);layer(25,22,14,ink);layer(25,19,14,mint);
+        box(242,0,78,44,0,ink);mid(278,27,"SD",0,ice);
+    }
+    box(8,45,304,87,11,tile);
+    const char *name=idle?"No active print":job.name[0]?job.name:scan?"Reading SD card":"Controller job";
+    if(error){
+        name=job.reason==WHY_CUT?"CUT POWER NOW":job.reason==WHY_HOT?"Temperature fault":
+          job.reason==WHY_COLD?"Need idle printer":job.reason==WHY_HOME?"Check homing":
+          job.reason==WHY_BUSY?"SD card busy":job.reason==WHY_LOST?"Lost connection":
+          job.reason==WHY_RESPONSE?"Check controller":job.reason==WHY_TIMEOUT?"No confirmation":"File check failed";
+    }
+    trim_label(18,68,231,name,width(name,1)>231?0:1,white);
+    if(idle||error||!job.total)right(300,68,"--%",1,dim);
+    else{right(280,69,num(job.percent),job.percent==100?1:2,accent);right(300,68,"%",1,accent);}
+    box(19,78,282,6,3,blend(tile,dim,4));
+    if(!idle&&!error&&job.percent)box(19,78,max(4,(int)(282*job.percent/100)),6,3,accent);
+    box(158,94,1,30,0,blend(tile,dim,4));
+    time_cell(19,scan?"Check time":"Print time",idle?(reading.state==MON_LIVE?reading.seconds:UINT32_MAX):
+       error?UINT32_MAX:job.elapsed,mint);
+    bool estimate=scan&&job.phase==JOB_DONE;
+    time_cell(174,estimate?"Est. print time":"Est. time left",estimate?(job.estimate?job.estimate:UINT32_MAX):
+      (idle||error||job.phase==JOB_CANCELLED?UINT32_MAX:job.left),ice);
+    if(job.reason==WHY_CUT){
+        box(8,138,304,43,10,amber);mid(160,165,"Check heater power!",1,ink);
+    }else if(estimate && job.flags){
+        box(8,138,304,43,10,blend(ink,amber,2));
+        mid(160,155,job.flags&WARN_ZERO?"Review Z0 travel":"Review motion limits",0,amber);
+        mid(160,173,(job.flags&(WARN_ZERO|WARN_LIMITS))==(WARN_ZERO|WARN_LIMITS)?
+           "File also raises speed limits":"Check slicer settings",0,white);
+    }else thermal_bar();
+    if((job.phase==JOB_PAUSED || job.phase==JOB_RESUMING) && job.source==SOURCE_LOCAL){
+        box(8,45,304,28,9,tile);mid(160,66,"60s pause limit. Resume or cancel.",0,amber);
+    }
+    if(ended){
+        box(8,188,304,45,11,blend(ink,ice,3));mid(160,217,"Dismiss",1,ice);
+    }else{
+        job_button(0,"Pause",JOB_PAUSE,mint);job_button(1,"Resume",JOB_RESUME,ice);
+        job_button(2,"Cancel",JOB_CANCEL,amber);
+    }
+    if(confirming){
+        box(0,44,320,196,0,ink);
+        box(8,49,304,123,12,tile);
+        mid(160,82,scan?"Cancel file check?":"Cancel this print?",2,white);
+        trim_label(22,112,276,name,0,ice);
+        mid(160,148,scan?"Your file stays on the card.":"You cannot resume after cancel.",0,dim);
+        box(8,185,146,48,10,blend(ink,ice,3));mid(81,215,"Go back",1,ice);
+        box(165,185,147,48,10,blend(ink,amber,3));mid(238,215,"Yes, cancel",1,amber);
+    }
+}
+static void status_tap(int x,int y,uint32_t now){
+    if(confirming){
+        if(y>=185 && y<234 && x>=165 && x<312 && (int32_t)(confirm_until-now)>0)
+            job_command(JOB_CANCEL,job.seq,0);
+        confirming=false;return;
+    }
+    if(y<44){
+        if(job.source==SOURCE_LOCAL && !job_ended(job.phase))return;
+        if(x<55||x>=240){ui.index=0;go(x<55?HOME:FILES,now);}
+        return;
+    }
+    if(y<186||y>235||x<7||x>312)return;
+    if(job_ended(job.phase)){job_command(JOB_CLEAR,job.seq,0);return;}
+    if(job.reason!=WHY_OK)return;
+    if(x<106 && job_allowed(job.phase,JOB_PAUSE))job_command(JOB_PAUSE,job.seq,0);
+    else if(x>=111 && x<209 && job_allowed(job.phase,JOB_RESUME))job_command(JOB_RESUME,job.seq,0);
+    else if(x>=214 && job_allowed(job.phase,JOB_CANCEL)){confirming=true;confirm_until=now+10000;}
+}

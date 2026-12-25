@@ -1,0 +1,76 @@
+PASS RAM-only build, both hashes
+PASS RAM region 3ff80000 bytes 28
+PASS RAM region 3ffb0000 bytes 28748
+PASS RAM region 3ffbb770 bytes 432
+PASS RAM region 40080000 bytes 87776
+PASS entry in IRAM
+PASS pure RAM configuration
+PASS no flash, SD or Wi-Fi API
+PASS unique USB bridge 1A86:7523 [local]
+PASS idle review mode
+PASS cold, idle, recent sample
+PASS fixed sequence
+PASS one attempt only
+Connecting....
+Detecting chip type... ESP32
+PASS exact ESP32 rev 1, ROM load
+PASS expected device in standard boot mode
+Loading image to RAM...
+Downloading 28 bytes at 0x3ff80000                                  0.0% 0/4 [0s]
+Downloading 28 bytes at 0x3ff80000 =======>                        25.0% 1/4 [0s]
+Downloading 28748 bytes at 0x3ffb0000 =======>                        25.0% 1/4 [0s]
+Downloading 28748 bytes at 0x3ffb0000 ===============                 50.0% 2/4 [2s]
+Downloading 432 bytes at 0x3ffbb770 ===============                 50.0% 2/4 [2s]
+Downloading 432 bytes at 0x3ffbb770 ======================>         75.0% 3/4 [2s]
+Downloading 87776 bytes at 0x40080000 ======================>         75.0% 3/4 [2s]
+Downloading 87776 bytes at 0x40080000 ============================== 100.0% 4/4 [10s]
+Loaded 4 segments from image to RAM, executing at 0x4008166c.
+   0.0s QUERY BOOT 250000 8N1
+   0.0s PASSIVE SELF pin=16 internal_edges=20
+   0.0s PASSIVE SELF pin=17 internal_edges=20
+   0.1s QUERY IDLE before16=1 before17=0
+   1.0s QUERY READY 0
+PASS correct order
+   1.0s QUERY USB accepted 0
+   1.0s QUERY TX bytes=5 drained=1
+   2.0s QUERY STATS pin=16 first_poll_us=9981 edges=330 bytes=50 frame=0 parity=0 breaks=0 over=0 kept=50
+   2.0s QUERY STATS pin=17 first_poll_us=9998 edges=34 bytes=5 frame=0 parity=0 breaks=0 over=0 kept=5
+   2.0s QUERY DONE 0
+PASS matched window
+PASS TX readback M115
+PASS 8N1 GPIO16
+PASS 8N1 GPIO17
+RX M115 50 bytes 2 lines
+PASS confirmed Toybox
+   2.0s QUERY READY 1
+PASS correct order
+   2.1s QUERY USB accepted 1
+   2.1s QUERY TX bytes=4 drained=1
+   7.1s QUERY STATS pin=16 first_poll_us=9982 edges=174 bytes=29 frame=0 parity=0 breaks=0 over=0 kept=29
+   7.1s QUERY STATS pin=17 first_poll_us=9999 edges=26 bytes=4 frame=0 parity=0 breaks=0 over=0 kept=4
+   7.1s QUERY DONE 1
+PASS matched window
+PASS TX readback M27
+PASS 8N1 GPIO16
+PASS 8N1 GPIO17
+RX M27 29 bytes 2 lines
+REPORT lines with G/M settings: 0
+REPORT command rejected: False
+   7.1s QUERY READY 2
+PASS correct order
+   7.1s QUERY USB accepted 2
+   7.1s QUERY TX bytes=5 drained=1
+  12.1s QUERY STATS pin=16 first_poll_us=9982 edges=72 bytes=12 frame=0 parity=0 breaks=0 over=0 kept=12
+  12.1s QUERY STATS pin=17 first_poll_us=10000 edges=28 bytes=5 frame=0 parity=0 breaks=0 over=0 kept=5
+  12.1s QUERY DONE 2
+PASS matched window
+PASS TX readback M400
+PASS 8N1 GPIO16
+PASS 8N1 GPIO17
+RX M400 12 bytes 1 lines
+REPORT lines with G/M settings: 0
+REPORT command rejected: False
+  12.1s QUERY END
+Hard resetting via RTS pin...
+PASS 0.8.0 back online, SD ready, printing disabled, no motion source
+PASS all status windows complete

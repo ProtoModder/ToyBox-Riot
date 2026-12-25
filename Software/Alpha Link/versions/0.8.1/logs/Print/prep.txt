@@ -1,0 +1,3 @@
+Verified model extents [[8.388, 66.403], [14, 56.904], [0.2, 30.4]] model moves 99796 progress records 172
+Lower bound, model motion without acceleration or communication 3689 s
+sample.gcode 3251336 [digest]

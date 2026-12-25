@@ -1,0 +1,72 @@
+PASS release selection
+PASS both existing backup images match
+PASS reviewed PLA plan digest
+PASS entire file and 794 independent block digests present
+PASS version and project
+PASS slot capacity and image self check
+PASS no factory cloud or standalone SD start, resume or abort commands
+PASS local start, idle check, expected heating and shutdown strings
+PASS cold home and lift before request for heat
+PASS drain before heat off and final lift
+PASS exact temperature command set
+PASS only supported command families
+PASS all coordinates in bounded work area, extrusion strictly inside heated section
+PASS app slot from original partition table
+PASS mapped segments and image length
+image 1235776 [digest]
+Offline only. This does not demonstrate the machine can complete a print.
+PASS flash.bin digest
+PASS AlphaMonitor.bin digest
+PASS AlphaPrint.bin digest
+PASS embedded image checksum
+PASS embedded image checksum
+PASS only ESP32 app1 covered
+PASS local response
+PASS cold, idle, responsive 0.8.0
+PASS one matching USB bridge
+PASS local response
+PASS sample.gcode digest
+PASS prepared cube uniquely identified
+PASS on-card cube exactly matches reviewed plan
+PASS local response
+PASS cold, idle, responsive 0.8.0
+PASS advancing status before USB reset
+Connecting....
+Detecting chip type... ESP32
+PASS exact target ESP32
+PASS expected boot configuration
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+PASS expected 4 MiB flash
+Configuring flash size...
+Read 20480 bytes from 0x00009000 in 0.5 seconds (334.5 kbit/s).
+PASS boot partition, NVS and calibration
+PASS existing app1 selectors, never written
+PASS unchanged entire OEM partition
+PASS unchanged slot tail and filesystem
+PASS installed predecessor and complete update region
+PASS fixed region and image
+Configuring flash size...
+Flash will be erased from 0x001f0000 to 0x0031dfff...
+Compressed 1236992 bytes to 693677...
+Wrote 1236992 bytes (693677 compressed) at 0x001f0000 in 19.4 seconds (510.3 kbit/s).
+Verifying written data...
+Hash of data verified.
+Configuring flash size...
+Read 1236992 bytes from 0x001f0000 in 29.7 seconds (333.1 kbit/s).
+PASS byte-for-byte application readback
+PASS boot partition, NVS and calibration
+PASS existing app1 selectors, never written
+PASS unchanged entire OEM partition
+PASS unchanged slot tail and filesystem
+PASS verified update of ESP32 app1 only
+Hard resetting via RTS pin...
+Alpha Moon | SD 2 | 115600 KiB free
+Alpha Moon | READY | touch start only
+Alpha Moon | ADC 1
+Alpha Moon | NET 1 | touch start only
+Alpha Moon | API 7125 | touch start only
+Alpha Moon | NET 2 | touch start only

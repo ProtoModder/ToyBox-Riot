@@ -1,0 +1,373 @@
+// Rust handles public API policy. The single worker owns all file transfers.
+#include "moon.h"
+#include "monitor.h"
+#include "card.h"
+#include "local_key.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdatomic.h>
+#include <unistd.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/queue.h"
+#include "esp_heap_caps.h"
+#include "esp_http_server.h"
+#include "esp_timer.h"
+#include "lwip/sockets.h"
+
+enum { API_INFO=1, STATUS, ROOTS, UPLOAD, LIST, METADATA, DOWNLOAD, REMOVE };
+typedef struct {
+    uint32_t uptime_ms,age_ms,store,screen,theme,files,adc;
+    uint32_t heap,low,largest,dma,ui_stack,link_stack,http_stack,upload_stack;
+    uint32_t draw_us,draw_max_us,frames,upload_busy;
+    uint32_t source,valid,motion_age_ms;
+    uint32_t baseline_heap,baseline_largest,baseline_dma,connects;
+    uint32_t sd,free,limit,entries;
+    PrintView monitor;
+    uint32_t job_phase,job_kind,progress,elapsed,remaining;
+} Snapshot;
+
+_Static_assert(sizeof(Snapshot)==164 && sizeof(PrintView)==24 && sizeof(Entry)==204,"Rust ABI");
+extern uint32_t alpha_route(uint32_t post,const char *uri,size_t len,uint32_t auth,uint32_t length);
+extern size_t alpha_render(uint32_t op,const Snapshot *s,const Entry *e,char *dst,size_t cap);
+
+static portMUX_TYPE guard=portMUX_INITIALIZER_UNLOCKED;
+static Snapshot stats;
+static int64_t last_good;
+static bool prev_online;
+static atomic_bool busy;
+bool take_store(void){return !atomic_exchange(&busy,true);}
+void release_store(void){atomic_store(&busy,false);}
+static QueueHandle_t inbox;
+static httpd_handle_t server;
+#define RAM (MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)
+static Snapshot snapshot(void){
+    Snapshot s;
+    portENTER_CRITICAL(&guard);
+    s=stats;
+    int64_t stamp=last_good;
+    portEXIT_CRITICAL(&guard);
+    int64_t now=esp_timer_get_time();
+    s.uptime_ms=(uint32_t)(now/1000);
+    int64_t age=(now-stamp)/1000;
+    s.age_ms=(stamp && age<UINT32_MAX)?age:UINT32_MAX;
+    s.heap=heap_caps_get_free_size(RAM);
+    s.low=heap_caps_get_minimum_free_size(RAM);
+    s.largest=heap_caps_get_largest_free_block(RAM);
+    s.dma=heap_caps_get_largest_free_block(MALLOC_CAP_DMA);
+    CardStatus cs=card_status();
+    s.sd=cs.state;s.free=cs.free;s.limit=cs.limit;s.entries=cs.count;
+    s.upload_busy=atomic_load(&busy);
+    s.monitor=monitor_snapshot();
+    JobView v=job_snapshot();
+    s.job_phase=v.phase;s.job_kind=v.source;s.progress=v.percent;
+    s.elapsed=v.elapsed;s.remaining=v.left;
+    return s;
+}
+void moon_ui(int screen,int theme,int files,int adc,uint32_t draw){
+    uint32_t free_stack=uxTaskGetStackHighWaterMark(NULL);
+    portENTER_CRITICAL(&guard);
+    stats.ui_stack=free_stack;
+    stats.screen=screen;stats.theme=theme;stats.files=files;stats.adc=adc;
+    if(draw){
+        stats.frames++;
+        stats.draw_us=draw;
+        if(stats.draw_max_us<draw)stats.draw_max_us=draw;
+    }
+    portEXIT_CRITICAL(&guard);
+}
+void moon_link(bool online,bool storage){
+    uint32_t free_stack=uxTaskGetStackHighWaterMark(NULL);
+    int64_t stamp=esp_timer_get_time();
+    portENTER_CRITICAL(&guard);
+    stats.link_stack=free_stack;
+    if(online){
+        if(!prev_online)stats.connects++;
+        last_good=stamp;
+    }
+    prev_online=online;
+    stats.store=online&&storage;
+    portEXIT_CRITICAL(&guard);
+}
+static const char *status_line(unsigned code){
+    switch(code){
+        case 200:return "200 OK";
+        case 201:return "201 Created";
+        case 400:return "400 Bad Request";
+        case 401:return "401 Unauthorized";
+        case 403:return "403 Forbidden";
+        case 404:return "404 Not Found";
+        case 409:return "409 Conflict";
+        case 411:return "411 Length Required";
+        case 413:return "413 Content Too Large";
+        case 415:return "415 Unsupported Media Type";
+        case 422:return "422 Unprocessable Content";
+        case 503:return "503 Service Unavailable";
+        case 504:return "504 Gateway Timeout";
+        case 507:return "507 Insufficient Storage";
+        default:return "502 Bad Gateway";
+    }
+}
+static void headers(httpd_req_t *r,unsigned status){
+    httpd_resp_set_status(r,status_line(status));
+    httpd_resp_set_type(r,"application/json");
+    httpd_resp_set_hdr(r,"Cache-Control","no-store");
+    httpd_resp_set_hdr(r,"X-Content-Type-Options","nosniff");
+    httpd_resp_set_hdr(r,"Connection","close");
+}
+static esp_err_t reply(httpd_req_t *r,unsigned op,const Entry *file){
+    char body[1440],location[248];
+    Snapshot s=snapshot();
+    size_t n=alpha_render(op,&s,file,body,sizeof(body));
+    if(!n){op=502;n=alpha_render(op,&s,NULL,body,sizeof(body));}
+    headers(r,op>=400?op:op==UPLOAD?201:200);
+    if(op==UPLOAD && file){
+        snprintf(location,sizeof(location),"/server/files/gcodes/%s",file->name);
+        httpd_resp_set_hdr(r,"Location",location);
+    }
+    return httpd_resp_send(r,body,n);
+}
+static bool send_all(int fd,const char *b,int n){
+    while(n>0){
+        int sent=send(fd,b,n,0);
+        if(sent<=0)return false;
+        b+=sent;n-=sent;
+    }
+    return true;
+}
+static bool read_all(int fd,void *data,int n){
+    char *b=data;
+    while(n>0){
+        int count=recv(fd,b,n,0);
+        if(count<=0)return false;
+        b+=count;n-=count;
+    }
+    return true;
+}
+// Private storage protocol. Only allow length-framed records from the fixed
+// LAN address. No redirects, no arbitrary URLs, no client headers forwarded.
+static int open_store(void){
+    int fd=socket(AF_INET,SOCK_STREAM,0);
+    if(fd<0)return -1;
+    const struct timeval t={.tv_sec=8};
+    const struct sockaddr_in peer={.sin_family=AF_INET,.sin_port=htons(80),
+        .sin_addr={.s_addr=inet_addr(BRIDGE)}};
+    if(setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&t,sizeof(t))||
+       setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&t,sizeof(t))||
+       connect(fd,(const struct sockaddr*)&peer,sizeof(peer))){
+        close(fd);return -1;
+    }
+    return fd;
+}
+static unsigned read_store_header(int fd,unsigned *len){
+    char h[512];
+    int64_t deadline=esp_timer_get_time()+12000000;
+    for(size_t i=0;i<sizeof(h)-1;i++){
+        if(esp_timer_get_time()>deadline || !read_all(fd,h+i,1))return 502;
+        if(i<3 || memcmp(h+i-3,"\r\n\r\n",4))continue;
+        h[i+1]=0;
+        if(strncmp(h,"HTTP/1.1 ",9))return 502;
+        int code=atoi(h+9);
+        switch(code){
+            case 400:case 404:case 409:case 413:case 422:case 503:case 507:return code;
+            case 200:break;
+            default:return 502;
+        }
+        const char *cl=strstr(h,"\r\nContent-Length: ");
+        if(!cl || strstr(h,"Transfer-Encoding:"))return 502;
+        char *end=NULL;
+        unsigned long n=strtoul(cl+18,&end,10);
+        if(end==cl+18 || *end!='\r'||n>1000*sizeof(Entry))return 502;
+        *len=n;return 200;
+    }
+    return 502;
+}
+#define STORE_HEADERS " HTTP/1.1\r\nHost: " BRIDGE "\r\nUser-Agent: AlphaStore/1\r\nConnection: close\r\n"
+static esp_err_t query_store(httpd_req_t *r,unsigned op,int fd){
+    char buf[520];
+    const char *param=op==METADATA?strchr(r->uri,'=')+1:"";
+    int n=snprintf(buf,sizeof(buf),"GET /alpha-link/store/%s%s" STORE_HEADERS "\r\n",
+        op==METADATA?"item/":"list",param);
+    if(n<=0||n>=sizeof(buf)||!send_all(fd,buf,n))return reply(r,503,NULL);
+    unsigned bytes=0,code=read_store_header(fd,&bytes);
+    if(code!=200)return reply(r,code,NULL);
+    if(bytes%sizeof(Entry))return reply(r,502,NULL);
+    Entry e;
+    if(op==METADATA){
+        if(bytes!=sizeof(e)||!read_all(fd,&e,sizeof(e))||strncmp(param,e.name,sizeof(e.name)))return reply(r,502,NULL);
+        return reply(r,op,&e);
+    }
+    headers(r,200);
+    Snapshot s=snapshot();
+    if(httpd_resp_sendstr_chunk(r,"{\"result\":[")!=ESP_OK)return ESP_FAIL;
+    for(unsigned offset=0;offset<bytes;offset+=sizeof(e)){
+        if(!read_all(fd,&e,sizeof(e)))return ESP_FAIL;
+        buf[0]=',';
+        size_t used=alpha_render(LIST,&s,&e,buf+1,sizeof(buf)-1);
+        if(!used||httpd_resp_send_chunk(r,offset?buf:buf+1,used+(offset!=0))!=ESP_OK)return ESP_FAIL;
+    }
+    if(httpd_resp_sendstr_chunk(r,"]}")!=ESP_OK)return ESP_FAIL;
+    return httpd_resp_send_chunk(r,NULL,0);
+}
+static char chunk[4096] __attribute__((aligned(16)));
+static unsigned upload(httpd_req_t *r,int fd,Entry *e){ // single upload worker
+    char type[160];
+    if(httpd_req_get_hdr_value_str(r,"Content-Type",type,sizeof(type))!=ESP_OK ||
+        strncmp(type,"multipart/form-data;",20) || !strstr(type,"boundary="))return 415;
+    for(char *p=type;*p;p++)if((unsigned char)*p<32 || (unsigned char)*p>126)return 415;
+    if(httpd_req_get_hdr_value_len(r,"Expect")){
+        static const char interim[]="HTTP/1.1 100 Continue\r\n\r\n";
+        if(!send_all(httpd_req_to_sockfd(r),interim,sizeof(interim)-1))return 502;
+    }
+    if(fd<0){
+        unsigned err=card_upload(r,type,e,(uint8_t*)chunk);
+        return err?err:UPLOAD;
+    }
+    int n=snprintf(chunk,sizeof(chunk),"POST /alpha-link/store/upload" STORE_HEADERS
+        "Content-Length: %u\r\nContent-Type: %s\r\n\r\n",(unsigned)r->content_len,type);
+    if(n<=0||n>=sizeof(chunk)||!send_all(fd,chunk,n))return 503;
+    size_t left=r->content_len;
+    int64_t end=esp_timer_get_time()+900000000LL;
+    while(left){
+        if(esp_timer_get_time()>end)return 504;
+        int got=httpd_req_recv(r,chunk,left>sizeof(chunk)?sizeof(chunk):left);
+        if(got<=0)return 504;
+        if(!send_all(fd,chunk,got))return 502;
+        left-=got;
+    }
+    unsigned bytes=0,code=read_store_header(fd,&bytes);
+    if(code!=200)return code;
+    if(bytes!=sizeof(*e)||!read_all(fd,e,sizeof(*e)))return 502;
+    return UPLOAD;
+}
+static void file_worker(void *arg){
+    httpd_req_t *r=NULL;
+    for(;;){
+        uint32_t free_stack=uxTaskGetStackHighWaterMark(NULL);
+        portENTER_CRITICAL(&guard);
+        stats.upload_stack=free_stack;
+        portEXIT_CRITICAL(&guard);
+        if(!xQueueReceive(inbox,&r,portMAX_DELAY))continue;
+        int sock=httpd_req_to_sockfd(r);
+        Entry e={0};
+        unsigned code=0;
+        if(r->method==HTTP_POST){
+            bool local=card_status().state==SD_READY;
+            int fd=local?-1:open_store();
+            code=fd<0&&!local?503:upload(r,fd,&e);
+            if(fd>=0)close(fd);
+        }else{
+            const char *name=strrchr(r->uri,'/')+1;
+            if(r->method==HTTP_GET)code=card_download(r,name,(uint8_t*)chunk);
+            else if(!card_lookup(name,&e))code=404;
+            else{code=card_remove(name);if(!code)code=REMOVE;}
+        }
+        if(code)reply(r,code,(code==UPLOAD||code==REMOVE)?&e:NULL);
+        shutdown(sock,SHUT_RDWR);
+        httpd_req_async_handler_complete(r);
+        atomic_store(&busy,false);
+    }
+}
+static bool authorized(httpd_req_t *r){
+    char key[sizeof(ALPHA_KEY)];
+    if(httpd_req_get_hdr_value_len(r,"X-Api-Key")!=sizeof(key)-1 ||
+       httpd_req_get_hdr_value_str(r,"X-Api-Key",key,sizeof(key))!=ESP_OK)return false;
+    unsigned diff=0;
+    for(unsigned i=0;i<sizeof(key)-1;i++)diff|=key[i]^ALPHA_KEY[i];
+    return !diff;
+}
+static esp_err_t card_query(httpd_req_t *r,unsigned op,const Snapshot *s){
+    Entry e;
+    if(op==METADATA){
+        if(!card_lookup(strchr(r->uri,'=')+1,&e))return reply(r,404,NULL);
+        return reply(r,op,&e);
+    }
+    char row[400];
+    headers(r,200);
+    if(httpd_resp_sendstr_chunk(r,"{\"result\":[")!=ESP_OK)return ESP_FAIL;
+    for(unsigned i=0;i<s->entries;i++){
+        if(!card_entry(i,&e))return ESP_FAIL;
+        row[0]=',';
+        size_t used=alpha_render(LIST,s,&e,row+1,sizeof(row)-1);
+        if(!used||httpd_resp_send_chunk(r,i?row:row+1,used+(i!=0))!=ESP_OK)return ESP_FAIL;
+    }
+    if(httpd_resp_sendstr_chunk(r,"]}")!=ESP_OK)return ESP_FAIL;
+    return httpd_resp_send_chunk(r,NULL,0);
+}
+static esp_err_t dispatch(httpd_req_t *r){
+    char host[40];
+    uint32_t remaining=uxTaskGetStackHighWaterMark(NULL);
+    portENTER_CRITICAL(&guard);
+    stats.http_stack=remaining;
+    portEXIT_CRITICAL(&guard);
+    unsigned op=alpha_route(r->method==HTTP_DELETE?2:r->method==HTTP_POST,r->uri,strlen(r->uri),authorized(r),r->content_len);
+    if(httpd_req_get_hdr_value_len(r,"Origin") || httpd_req_get_hdr_value_len(r,"Transfer-Encoding") ||
+       httpd_req_get_hdr_value_len(r,"Content-Encoding") ||
+       httpd_req_get_hdr_value_str(r,"Host",host,sizeof(host))!=ESP_OK || strcmp(host,PANEL ":7125"))op=403;
+    Snapshot s=snapshot();
+    if(s.sd!=SD_READY){
+        if(op==DOWNLOAD||op==REMOVE)op=503;
+        if((op==UPLOAD||op==LIST||op==METADATA)&&(s.sd==SD_FAULT||!s.store||s.age_ms>=20000))op=503;
+    }else if(op==UPLOAD && (!s.limit || r->content_len>s.limit+65536u))op=507;
+    if(op==UPLOAD||op==DOWNLOAD||op==REMOVE){
+        if(atomic_exchange(&busy,true))op=409;
+        else{
+            httpd_req_t *copy=NULL;
+            if(httpd_req_async_handler_begin(r,&copy)==ESP_OK){
+                if(xQueueSend(inbox,&copy,0)==pdTRUE)return ESP_OK;
+                httpd_req_async_handler_complete(copy);
+            }
+            atomic_store(&busy,false);op=503;
+        }
+    }
+    if((op==LIST||op==METADATA)&&s.sd==SD_READY){
+        card_query(r,op,&s);
+    }else if(op==LIST||op==METADATA){
+        int fd=open_store();
+        if(fd<0)reply(r,503,NULL);
+        else{query_store(r,op,fd);close(fd);}
+    }else reply(r,op,NULL);
+    // One request per connection. In particular, do not drain a rejected body.
+    return ESP_FAIL;
+}
+static esp_err_t open_session(httpd_handle_t h,int fd){
+    struct sockaddr_in peer={0};
+    socklen_t len=sizeof(peer);
+    if(getpeername(fd,(struct sockaddr*)&peer,&len) || peer.sin_family!=AF_INET ||
+       peer.sin_addr.s_addr!=inet_addr(BRIDGE))return ESP_FAIL;
+    int on=1;
+    setsockopt(fd,IPPROTO_TCP,TCP_NODELAY,&on,sizeof(on));
+    return ESP_OK;
+}
+void moon_start(void){
+    static bool started=false;
+    if(started)return;
+    Snapshot s=snapshot();
+    if(s.heap<65536 || s.largest<24576)return;
+    stats.baseline_heap=s.heap;stats.baseline_largest=s.largest;stats.baseline_dma=s.dma;
+    inbox=xQueueCreate(1,sizeof(httpd_req_t*));
+    if(!inbox)return;
+    TaskHandle_t worker=NULL;
+    if(xTaskCreate(file_worker,"review",11264,NULL,3,&worker)!=pdPASS){vQueueDelete(inbox);return;}
+    httpd_config_t cfg=HTTPD_DEFAULT_CONFIG();
+    cfg.stack_size=7168;cfg.server_port=MOON_PORT;cfg.max_open_sockets=3;cfg.max_uri_handlers=3;
+    cfg.recv_wait_timeout=5;cfg.send_wait_timeout=5;cfg.lru_purge_enable=false;
+    cfg.open_fn=open_session;cfg.uri_match_fn=httpd_uri_match_wildcard;
+    httpd_uri_t req={.uri="/*",.method=HTTP_GET,.handler=dispatch};
+    if(httpd_start(&server,&cfg)==ESP_OK){
+        if(httpd_register_uri_handler(server,&req)==ESP_OK){
+            req.method=HTTP_POST;
+            if(httpd_register_uri_handler(server,&req)==ESP_OK){
+                req.method=HTTP_DELETE;
+                if(httpd_register_uri_handler(server,&req)==ESP_OK){
+                    started=true;
+                    printf("Alpha Moon | API 7125 | touch start only\n");return;
+                }
+            }
+        }
+        httpd_stop(server);
+    }
+    vTaskDelete(worker);vQueueDelete(inbox);
+}
+

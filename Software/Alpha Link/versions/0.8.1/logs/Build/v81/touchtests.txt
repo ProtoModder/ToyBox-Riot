@@ -1,0 +1,2 @@
+Bytes 2991243, seconds 4308, M73 markers 172, flags 3
+PASS 49 themes, tap navigation, idle, active fixture, bounds, missing clock, stale history, disconnected, fault, numeric formatting, state-gated buttons, Cancel confirmation and stale identity.

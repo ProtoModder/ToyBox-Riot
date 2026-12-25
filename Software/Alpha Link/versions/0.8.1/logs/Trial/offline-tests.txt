@@ -1,0 +1,21 @@
+bench.c
+Offline only. The position + ack scenario reuses a stored M114 reply as a hypothetical G92 response.
+case | primary shutdown writes | fallback writes | unconsumed bytes | final reason | simulated heater
+ack only | 1 | 0 | 0 | OK | off
+position + ack | 0 | 1 | 12 | CUT | off
+error only | 1 | 0 | 0 | RESPONSE | off
+heat timeout | 1 | 0 | 0 | TIMEOUT | off
+insufficient rise | 1 | 0 | 0 | TIMEOUT | off
+above 222 C | 1 | 0 | 0 | HOT | off
+below 193 C during print | 1 | 0 | 0 | HOT | off
+wrong heat target | 1 | 0 | 0 | HOT | off
+nonzero output after stop | 1 | 1 | 0 | CUT | off
+lost temperature reply | 1 | 0 | 0 | LOST | off
+60s pause | 1 | 0 | 0 | TIMEOUT | off
+shutdown ack missing | 1 | 1 | 0 | CUT | off
+off request unconfirmed | 1 | 1 | 0 | CUT | on
+controller busy | 0 | 0 | 0 | COLD | off
+cancel during heating | 1 | 0 | 0 | OK | off
+normal final off acknowledged but still on | 1 | 0 | 0 | HOT | on
+normal final off acknowledged but no reading | 1 | 0 | 0 | LOST | on
+17 offline scenarios reproduced. Two normal end-of-job paths did not issue fallback or CUT. A simulated on state is a test input, not evidence that the real heater stayed on.
