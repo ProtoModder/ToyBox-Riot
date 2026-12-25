@@ -1,0 +1,2 @@
+PASS unauthenticated reads and deletes, foreign origin, path traversal, storage limit 507 and total cap 413 rejected without transferring full body
+PASS original test object still present, no print or motion requests sent by the limits test

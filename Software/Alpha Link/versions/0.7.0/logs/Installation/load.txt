@@ -1,0 +1,9 @@
+{'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 50305, 'bridge_online': False, 'link_age_ms': 21863, 'store': 'sd', 'sd': {'state': 'ready', 'free': 124489728, 'upload_limit': 115343360, 'count': 2, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 2, 'touch_adc': True, 'heap': {'free': 137096, 'minimum': 103688, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163200, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 3528, 'link': 5024, 'http': 2860, 'upload': 6908}, 'draw_us': 78415, 'draw_max_us': 82282, 'frames': 6, 'bridge_sessions': 1}
+PASS upload 201 and Location, bytes 1048576 seconds 5.078
+PASS download hash [digest] bytes 1048576 seconds 1.562
+PASS upload 201 and Location, bytes 8388608 seconds 40.344
+PASS download hash [digest] bytes 8388608 seconds 14.093
+PASS upload 201 and Location, bytes 33554432 seconds 161.234
+PASS download hash [digest] bytes 33554432 seconds 49.875
+Concurrent status 767 failures 0 p95 ms 94.0
+Final {'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 322914, 'bridge_online': False, 'link_age_ms': 294472, 'store': 'sd', 'sd': {'state': 'ready', 'free': 81485824, 'upload_limit': 79388672, 'count': 5, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 5, 'touch_adc': True, 'heap': {'free': 137108, 'minimum': 80108, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163200, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 3528, 'link': 4944, 'http': 2556, 'upload': 6908}, 'draw_us': 79369, 'draw_max_us': 82282, 'frames': 9, 'bridge_sessions': 1}

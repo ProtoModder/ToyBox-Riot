@@ -1,0 +1,18 @@
+{
+  "count": 11,
+  "age": 5,
+  "recent": true,
+  "touch": {
+    "screen": "Home",
+    "taps": 0,
+    "targets": 0,
+    "custom": false,
+    "adc": true,
+    "step": null,
+    "saved": false,
+    "received": 1,
+    "theme": 0,
+    "source": "SD card"
+  },
+  "version": "0.7.0"
+}

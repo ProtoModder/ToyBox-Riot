@@ -1,0 +1,8 @@
+{'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 8699, 'bridge_online': False, 'link_age_ms': None, 'store': 'sd', 'sd': {'state': 'ready', 'free': 81485824, 'upload_limit': 79388672, 'count': 5, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 5, 'touch_adc': True, 'heap': {'free': 140092, 'minimum': 138528, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163668, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 2840, 'link': 5216, 'http': 5816, 'upload': 10964}, 'draw_us': 77415, 'draw_max_us': 83375, 'frames': 3, 'bridge_sessions': 0}
+PASS download hash [digest] bytes 63516 seconds 0.125
+PASS download hash [digest] bytes 63516 seconds 0.125
+PASS download hash [digest] bytes 1048576 seconds 1.516
+PASS download hash [digest] bytes 8388608 seconds 12.14
+PASS download hash [digest] bytes 33554432 seconds 49.281
+PASS persistent files after hard reset
+Final {'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 72017, 'bridge_online': False, 'link_age_ms': None, 'store': 'sd', 'sd': {'state': 'ready', 'free': 81485824, 'upload_limit': 79388672, 'count': 5, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 5, 'touch_adc': True, 'heap': {'free': 138564, 'minimum': 95748, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163668, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 2840, 'link': 4944, 'http': 2856, 'upload': 8372}, 'draw_us': 77415, 'draw_max_us': 83375, 'frames': 3, 'bridge_sessions': 0}

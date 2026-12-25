@@ -1,0 +1,63 @@
+PASS private original card digest [digest]
+PASS zipped card identical
+PASS verified FAT16 layout [digest]
+PASS pure RAM image [digest]
+PASS both full-card digests pinned
+PASS RAM region 3ff80000 bytes 28
+PASS RAM region 3ffb0000 bytes 33924
+PASS RAM region 3ffc9d50 bytes 432
+PASS RAM region 40080000 bytes 94604
+PASS entry in IRAM
+PASS pure RAM configuration
+PASS bounded SD, no SD erase, SPI flash, NVS, Wi-Fi, OTA or UART motion API
+PASS unique USB bridge 1A86:7523 [local]
+PASS idle bench display
+PASS explicit SD-only operation
+Connecting......
+Detecting chip type... ESP32
+PASS exact ESP32 rev 1, built-in ROM loader
+PASS expected device in standard boot mode
+Loading image to RAM...
+Downloading 28 bytes at 0x3ff80000                                  0.0% 0/4 [0s]
+Downloading 28 bytes at 0x3ff80000 =======>                        25.0% 1/4 [0s]
+Downloading 33924 bytes at 0x3ffb0000 =======>                        25.0% 1/4 [0s]
+Downloading 33924 bytes at 0x3ffb0000 ===============                 50.0% 2/4 [3s]
+Downloading 432 bytes at 0x3ffc9d50 ===============                 50.0% 2/4 [3s]
+Downloading 432 bytes at 0x3ffc9d50 ======================>         75.0% 3/4 [3s]
+Downloading 94604 bytes at 0x40080000 ======================>         75.0% 3/4 [3s]
+Downloading 94604 bytes at 0x40080000 ============================== 100.0% 4/4 [11s]
+Loaded 4 segments from image to RAM, executing at 0x400818b0.
+   0.6s SDINIT BEGIN volatile provisioning
+   0.7s SDINIT memory SD slot=1 width=1 kHz=20000 CSD=0 sectors=245760 block=512
+   0.7s SDINIT MID=3 OID=5344 product=SS04G revision=80 date=103
+   0.7s SDINIT heap before=222952 after=222380 delta=572 excludes static buffers
+   0.7s SDINIT first 8 sectors repeat identical
+   0.7s SDINIT identified expected original, checking full source
+   0.7s SDINIT hash at sector 0
+  10.9s SDINIT hash at sector 32768
+  21.2s SDINIT hash at sector 65536
+  31.4s SDINIT hash at sector 98304
+  41.6s SDINIT hash at sector 131072
+  51.9s SDINIT hash at sector 163840
+  62.1s SDINIT hash at sector 196608
+  72.4s SDINIT hash at sector 229376
+  77.5s SDINIT PASS full 120 MiB matched saved original
+  80.2s SDINIT read back through 4103
+  82.8s SDINIT read back through 8199
+  85.5s SDINIT read back through 12295
+  88.0s SDINIT read back through 16391
+  90.6s SDINIT read back through 20487
+  93.2s SDINIT read back through 24583
+  94.4s SDINIT PASS immediate verification, checking entire provisioned card
+  94.4s SDINIT hash at sector 0
+ 104.6s SDINIT hash at sector 32768
+ 114.9s SDINIT hash at sector 65536
+ 125.1s SDINIT hash at sector 98304
+ 135.4s SDINIT hash at sector 131072
+ 145.6s SDINIT hash at sector 163840
+ 155.8s SDINIT hash at sector 196608
+ 166.1s SDINIT hash at sector 229376
+ 171.2s SDINIT PASS formatted image verified, 245760 sectors
+ 171.2s SDINIT END sectors_read=517984 changed=26448 denied=0
+Hard resetting via RTS pin...
+PASS all SD writes and complete readback verified, returning to installed firmware

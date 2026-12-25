@@ -1,0 +1,445 @@
+ninja: Entering directory `build'
+[1/444] Generating project_elf_src_esp32.c
+[2/444] Generating [local-path] linker script...
+[3/444] Generating [local-path] linker script...
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[90/444] Building C object esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_wrap.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[122/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/port/memory_layout_utils.c.obj
+[long identifier removed]
+[124/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps.c.obj
+[125/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_init.c.obj
+[126/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/multi_heap.c.obj
+[long identifier removed]
+[128/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/tlsf/tlsf.c.obj
+[129/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_sys.c.obj
+[130/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_crc.c.obj
+[131/444] Building ASM object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_longjmp.S.obj
+[132/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_print.c.obj
+[133/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_uart.c.obj
+[134/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_efuse.c.obj
+[135/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj
+[136/444] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_gpio.c.obj
+[137/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/hal_utils.c.obj
+[138/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/color_hal.c.obj
+[139/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/efuse_hal.c.obj
+[140/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/wdt_hal_iram.c.obj
+[141/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/mpu_hal.c.obj
+[142/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj
+[143/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/rtc_io_hal.c.obj
+[144/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/clk_tree_hal.c.obj
+[145/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/uart_hal.c.obj
+[146/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/i2c_hal.c.obj
+[147/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/gpio_hal.c.obj
+[148/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/uart_hal_iram.c.obj
+[149/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/rmt_hal.c.obj
+[150/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/timer_hal.c.obj
+[151/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/ledc_hal_iram.c.obj
+[152/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/i2c_hal_iram.c.obj
+[153/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/ledc_hal.c.obj
+[154/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/i2s_hal.c.obj
+[155/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/mcpwm_hal.c.obj
+[156/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/twai_hal.c.obj
+[157/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/pcnt_hal.c.obj
+[158/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/twai_hal_iram.c.obj
+[159/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_hal_common.c.obj
+[160/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/sdm_hal.c.obj
+[161/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_oneshot_hal.c.obj
+[162/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/sdmmc_hal.c.obj
+[163/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_hal.c.obj
+[164/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/aes_hal.c.obj
+[165/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/mpi_hal.c.obj
+[166/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_hal_iram.c.obj
+[167/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/brownout_hal.c.obj
+[168/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_hal.c.obj
+[169/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/sha_hal.c.obj
+[170/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/touch_sensor_hal.c.obj
+[171/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_slave_hal.c.obj
+[172/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/touch_sensor_hal.c.obj
+[173/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_slave_hal_iram.c.obj
+[174/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32/gpio_hal_workaround.c.obj
+[175/444] Building C object esp-idf/hal/CMakeFiles/__idf_hal.dir/sdio_slave_hal.c.obj
+[176/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_timestamp_common.c.obj
+[177/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_write.c.obj
+[178/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_lock.c.obj
+[179/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/log_level.c.obj
+[180/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/util.c.obj
+[181/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_timestamp.c.obj
+[182/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/tag_log_level/tag_log_level.c.obj
+[183/444] Building C object esp-idf/log/CMakeFiles/__idf_log.dir/src/buffer/log_buffers.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[188/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_base.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[229/444] Building C object esp-idf/heap/CMakeFiles/__idf_heap.dir/port/esp32/memory_layout.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[237/444] Building C object esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/heap_align_hw.c.obj
+[238/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_fields.c.obj
+[239/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_table.c.obj
+[240/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj
+[241/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj
+[long identifier removed]
+[243/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32/esp_efuse_utility.c.obj
+[244/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj
+[245/444] Building C object esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_startup.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[271/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/uart_periph.c.obj
+[272/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/lldesc.c.obj
+[long identifier removed]
+[long identifier removed]
+[275/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/gpio_periph.c.obj
+[276/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/dport_access_common.c.obj
+[277/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/interrupts.c.obj
+[278/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/ledc_periph.c.obj
+[279/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/adc_periph.c.obj
+[280/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/dport_access.c.obj
+[281/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/emac_periph.c.obj
+[282/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/spi_periph.c.obj
+[283/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/i2c_periph.c.obj
+[284/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/rmt_periph.c.obj
+[285/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/sdm_periph.c.obj
+[286/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/pcnt_periph.c.obj
+[287/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/timer_periph.c.obj
+[288/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/i2s_periph.c.obj
+[289/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/mcpwm_periph.c.obj
+[290/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/lcd_periph.c.obj
+[291/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/touch_sensor_periph.c.obj
+[292/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/mpi_periph.c.obj
+[293/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/wdt_periph.c.obj
+[294/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/sdmmc_periph.c.obj
+[295/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/dac_periph.c.obj
+[296/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/rtc_io_periph.c.obj
+[297/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/sdio_slave_periph.c.obj
+[long identifier removed]
+[299/444] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32/twai_periph.c.obj
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[long identifier removed]
+[332/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/app_startup.c.obj
+[333/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/heap_idf.c.obj
+[334/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_systick.c.obj
+[335/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/queue.c.obj
+[336/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_common.c.obj
+[337/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/list.c.obj
+[338/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/timers.c.obj
+[339/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj
+[340/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/stream_buffer.c.obj
+[341/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/event_groups.c.obj
+[342/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/xtensa/port.c.obj
+[343/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions_event_groups.c.obj
+[long identifier removed]
+[345/444] Building ASM object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/xtensa/portasm.S.obj
+[long identifier removed]
+[347/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/freertos_compatibility.c.obj
+[348/444] Building C object esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions.c.obj
+[349/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/abort.c.obj
+[350/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/assert.c.obj
+[351/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/random.c.obj
+[352/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/poll.c.obj
+[353/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/heap.c.obj
+[354/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/pthread.c.obj
+[355/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/flockfile.c.obj
+[356/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/locks.c.obj
+[357/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/getentropy.c.obj
+[358/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/syscalls.c.obj
+[359/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/reent_init.c.obj
+[360/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/termios.c.obj
+[361/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/newlib_init.c.obj
+[362/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/stdatomic.c.obj
+[363/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/sysconf.c.obj
+[364/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/scandir.c.obj
+[365/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/time.c.obj
+[366/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/realpath.c.obj
+[367/444] Building C object esp-idf/newlib/CMakeFiles/__idf_newlib.dir/port/esp_time_impl.c.obj
+[368/444] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_local_storage.c.obj
+[369/444] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_rwlock.c.obj
+[370/444] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_cond_var.c.obj
+[371/444] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread.c.obj
+[372/444] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_exception_stubs.cpp.obj
+[373/444] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_init.cpp.obj
+[374/444] Building C object esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_semaphore.c.obj
+[375/444] Building CXX object esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_guards.cpp.obj
+[376/444] Linking C static library esp-idf\cxx\libcxx.a
+[377/444] Linking C static library esp-idf\pthread\libpthread.a
+[378/444] Linking C static library esp-idf\newlib\libnewlib.a
+[379/444] Linking C static library esp-idf\freertos\libfreertos.a
+[380/444] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+[381/444] Linking C static library esp-idf\esp_security\libesp_security.a
+[382/444] Linking C static library esp-idf\soc\libsoc.a
+[383/444] Linking C static library esp-idf\heap\libheap.a
+[384/444] Linking C static library esp-idf\log\liblog.a
+[385/444] Linking C static library esp-idf\hal\libhal.a
+[386/444] Linking C static library esp-idf\esp_rom\libesp_rom.a
+[387/444] Linking C static library esp-idf\esp_common\libesp_common.a
+[388/444] Linking C static library esp-idf\esp_system\libesp_system.a
+[389/444] Linking C static library esp-idf\spi_flash\libspi_flash.a
+[390/444] Linking C static library esp-idf\esp_mm\libesp_mm.a
+[391/444] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+[392/444] Linking C static library esp-idf\efuse\libefuse.a
+[393/444] Linking C static library esp-idf\esp_partition\libesp_partition.a
+[394/444] Linking C static library esp-idf\app_update\libapp_update.a
+[395/444] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+[396/444] Linking C static library esp-idf\esp_app_format\libesp_app_format.a
+[397/444] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedtls.a
+[398/444] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedx509.a
+[399/444] Linking CXX static library esp-idf\mbedtls\mbedtls\library\libmbedcrypto.a
+[400/444] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\p256-m\libp256m.a
+[401/444] Linking CXX static library esp-idf\mbedtls\mbedtls\3rdparty\everest\libeverest.a
+[402/444] Generating x509_crt_bundle
+[403/444] Generating ../../x509_crt_bundle.S
+[404/444] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_trace.c.obj
+[405/444] Building ASM object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/__/__/x509_crt_bundle.S.obj
+[406/444] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_locks.c.obj
+[407/444] Building C object esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/esp_crt_bundle/esp_crt_bundle.c.obj
+[408/444] Building ASM object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xtensa_intr_asm.S.obj
+[409/444] Building ASM object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xtensa_context.S.obj
+[410/444] Building C object esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_impl.c.obj
+[411/444] Building C object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xt_trax.c.obj
+[412/444] Building C object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/eri.c.obj
+[413/444] Building ASM object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xtensa_vectors.S.obj
+[414/444] Linking C static library esp-idf\mbedtls\libmbedtls.a
+[415/444] Building C object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xtensa_intr.c.obj
+[long identifier removed]
+[417/444] Linking C static library esp-idf\esp_pm\libesp_pm.a
+[418/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_common.c.obj
+[419/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/system_time.c.obj
+[long identifier removed]
+[421/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_lac.c.obj
+[long identifier removed]
+[423/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_init.c.obj
+[424/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer.c.obj
+[425/444] Building C object esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/ets_timer_legacy.c.obj
+[426/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sd_pwr_ctrl/sd_pwr_ctrl.c.obj
+[427/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_mmc.c.obj
+[428/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_init.c.obj
+[429/444] Linking C static library esp-idf\esp_timer\libesp_timer.a
+[430/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_sd.c.obj
+[431/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_io.c.obj
+[432/444] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
+[long identifier removed]
+[434/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_cmd.c.obj
+[long identifier removed]
+[436/444] Linking C static library esp-idf\xtensa\libxtensa.a
+[437/444] Building C object esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_common.c.obj
+[438/444] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/copy.c.obj
+[439/444] Linking C static library esp-idf\sdmmc\libsdmmc.a
+[440/444] Linking C static library esp-idf\esp_driver_sdmmc\libesp_driver_sdmmc.a
+[441/444] Linking C static library esp-idf\main\libmain.a
+[442/444] Generating ld/sections.ld
+[443/444] Building C object CMakeFiles/sd_setup.elf.dir/project_elf_src_esp32.c.obj
+[444/444] Linking CXX executable sd_setup.elf

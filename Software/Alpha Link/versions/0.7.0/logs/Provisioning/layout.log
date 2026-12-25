@@ -1,0 +1,3 @@
+PASS full original raw card and original zipped card both match [digest]
+New formatted device digest [digest]
+PASS independent FAT16 parser, marker and job directory, clusters 4096

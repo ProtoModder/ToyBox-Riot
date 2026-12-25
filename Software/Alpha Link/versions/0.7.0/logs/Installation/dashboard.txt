@@ -1,0 +1,4 @@
+PASS browser download from physical SD matches Orca CLI output
+PASS remove 1280 native tab, capacity, search, laptop, archive, settings and page width
+PASS confirmed browser removal of a previously verified test fixture
+PASS remove 390 native tab, capacity, search, laptop, archive, settings and page width

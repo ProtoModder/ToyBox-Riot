@@ -1,0 +1,10 @@
+{'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 94929, 'bridge_online': True, 'link_age_ms': 4865, 'store': 'sd', 'sd': {'state': 'ready', 'free': 81555456, 'upload_limit': 79458304, 'count': 4, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 4, 'touch_adc': True, 'heap': {'free': 137364, 'minimum': 95672, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163668, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 2840, 'link': 4944, 'http': 2856, 'upload': 8004}, 'draw_us': 80950, 'draw_max_us': 83375, 'frames': 5, 'bridge_sessions': 1}
+PASS download hash [digest] bytes 63516 seconds 0.125
+PASS deleted owned test fixture [digest]sample.gcode
+PASS download hash [digest] bytes 1048576 seconds 1.546
+PASS deleted owned test fixture [digest]sample.gcode
+PASS download hash [digest] bytes 8388608 seconds 13.422
+PASS deleted owned test fixture [digest]sample.gcode
+PASS download hash [digest] bytes 33554432 seconds 56.922
+PASS deleted owned test fixture [digest]sample.gcode
+Final {'firmware': '0.7.0', 'api': 'rust', 'uptime_ms': 167421, 'bridge_online': True, 'link_age_ms': 3561, 'store': 'sd', 'sd': {'state': 'ready', 'free': 124628992, 'upload_limit': 115343360, 'count': 0, 'slots': 64}, 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 0, 'touch_adc': True, 'heap': {'free': 137280, 'minimum': 84760, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 163668, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 2840, 'link': 4944, 'http': 2632, 'upload': 8004}, 'draw_us': 81689, 'draw_max_us': 83375, 'frames': 9, 'bridge_sessions': 1}

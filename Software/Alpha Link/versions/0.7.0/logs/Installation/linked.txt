@@ -1,0 +1,8 @@
+40097428 A _iram_end
+[bytes] 00000f17 T alpha_form
+[bytes] 0000066c T alpha_render
+[bytes] 00000276 T alpha_route
+[bytes] 000000ce T card_download
+[bytes] 00000032 T card_init
+[bytes] 000003d7 T card_upload
+[bytes] 000001a7 T sdmmc_erase_sectors

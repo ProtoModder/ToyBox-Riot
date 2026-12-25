@@ -1,0 +1,18 @@
+Collecting pyfatfs
+  Downloading pyfatfs-1.1.0-py3-none-any.whl.metadata (7.8 kB)
+Collecting fs~=2.4 (from pyfatfs)
+  Downloading fs-2.4.16-py2.py3-none-any.whl.metadata (6.3 kB)
+Collecting appdirs~=1.4.3 (from fs~=2.4->pyfatfs)
+  Downloading appdirs-1.4.4-py2.py3-none-any.whl.metadata (9.0 kB)
+Collecting setuptools (from fs~=2.4->pyfatfs)
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting six~=1.10 (from fs~=2.4->pyfatfs)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading pyfatfs-1.1.0-py3-none-any.whl (37 kB)
+Downloading fs-2.4.16-py2.py3-none-any.whl (135 kB)
+   ---------------------------------------- 135.3/135.3 kB 2.0 MB/s eta 0:00:00
+Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Installing collected packages: appdirs, six, setuptools, fs, pyfatfs
+Successfully installed appdirs-1.4.4 fs-2.4.16 pyfatfs-1.1.0 setuptools-84.2.1 six-1.17.0

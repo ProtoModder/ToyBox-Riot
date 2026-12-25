@@ -1,0 +1,3 @@
+idf_component_register(SRCS "main.c" "panel.c" "ui.c" "moon.c" "card.c" INCLUDE_DIRS "." REQUIRES esp_wifi esp_netif esp_event nvs_flash esp_timer esp_driver_gpio esp_driver_spi lwip esp_http_server sdmmc esp_driver_sdmmc fatfs mbedtls esp_rom)
+target_link_libraries(${COMPONENT_LIB} PUBLIC "${CMAKE_CURRENT_LIST_DIR}/../api/target/xtensa-esp32-none-elf/release/libalpha_moon.a")
+
