@@ -1,24 +1,32 @@
 # ToyBox-Riot / Software
 
-[Project home](../README.md) · [Printable parts](../3D%20Models/README.md) · [Firmware notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides)
-
-## Factory board
-
-**Jailbreak mod (OctoPrint piggyback):** OctoPrint runs on a Raspberry Pi. No printer firmware changes or flashing are required.
-
-**Hardware:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed. This does not imply interchangeable firmware.
-
-**Smart LCD revision:** Custom firmware is in active development. Scope and release details are TBD.
-
-The [OctoPrint guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) describes the experimental Pi Zero 2 adapter. The [OrcaSlicer start](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end](OrcaSlicer%20Gcode/End%20Gcode.txt) snippets are not a full machine profile. Check coordinates, homing and temperatures against your machine before running any G-code.
+[Project home](../README.md) · [Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki) · [Printable parts](../3D%20Models/README.md)
 
 ## SKR Pico conversion
+
+`02 / Klipper` · The original build replaced the factory controller and used a Raspberry Pi Zero 2 as the host. Keeping the factory board? [Skip to the Jailbreak notes](#factory-board).
 
 The [Klipper example](Klipper%20Config/printer.cfg) is for a replacement BIGTREETECH SKR Pico V1.0, **not the factory controller**.
 
 - The header describes USB communication, but the active MCU path is `/dev/ttyAMA0` (UART). Match the firmware transport, wiring and host device. Copying a UF2 over USB is separate from the connection Klipper uses while printing.
 - The example includes `mainsail.cfg` and `macros.cfg`. Neither file ships here. Supply and review the matching files on your host before starting Klipper.
 - Check thermistor readings at room temperature, pin assignments, endstop states and motion limits before enabling heat or homing. Follow [Klipper’s configuration checks](https://www.klipper3d.org/Config_checks.html).
+
+## Factory board
+
+### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod)
+
+**No printer firmware changes required.** OctoPrint runs on a Raspberry Pi alongside the original controller. Write OctoPi only to the Pi’s microSD card. The Pi Zero 2 adapter is experimental. Never let two hosts drive the printer at once.
+
+Look for a basic ("dumb") LCD and a separate ESP Wi-Fi module beside the controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work for this mod. Testing on both chips has not been confirmed. That does not make their firmware interchangeable.
+
+### [03 / Smart LCD firmware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides)
+
+Custom firmware is in active development. Scope and release details are TBD. The Jailbreak guide does not establish compatibility with this layout.
+
+## OrcaSlicer
+
+The [start G-code](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end G-code](OrcaSlicer%20Gcode/End%20Gcode.txt) are snippets, not a full machine profile. Check coordinates, homing and temperatures against your machine before running any G-code.
 
 ## Board research
 

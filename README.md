@@ -1,32 +1,35 @@
-![ToyBox-Riot · ProtoModder’s avatar, Proto · Alpha](docs/riot.svg)
+# <a name="toybox-riot"></a>![ToyBox-Riot](docs/riot.svg "Proto, ProtoModder’s rabbit avatar")
 
-# ToyBox-Riot
+**You bought the printer. You should own it.**\
+ToyBox-Riot: mods and guides for Toybox printers.
 
-**You bought the printer. You should own it.**
+<a name="identify-your-hardware"></a>
 
-ToyBox-Riot collects printable parts, hardware mods and setup guides for Toybox printers.
+## Which controller do you have?
 
-## Identify your hardware
+### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) <img align="right" src="docs/register.svg" alt="">
 
-**Jailbreak mod (OctoPrint piggyback):** OctoPrint runs on a Raspberry Pi. No printer firmware changes or flashing are required.
+Basic LCD and a separate ESP Wi-Fi module beside the controller? Run OctoPrint on a Raspberry Pi. **No printer firmware changes required.** The guide is preliminary; switching between hosts still needs testing.
 
-**Hardware:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed.
+### [02 / Klipper](Software/readme.md) <img align="right" src="docs/register.svg" alt="">
 
-**Smart LCD revision:** Custom firmware is in active development. Scope and release details are TBD. The piggyback guide does not establish compatibility with this layout.
+Replace the factory controller with an SKR Pico. The original build used a Pi Zero 2. Check your wiring and tailor the sample configuration before use.
 
-**Replacement controller:** The Klipper build uses an SKR Pico instead of the original board.
+### [03 / Smart LCD firmware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides) <img align="right" src="docs/register.svg" alt="">
 
-| What you want | Where to start | What’s been tried |
-| --- | --- | --- |
-| Try local printing with the basic LCD and separate ESP | [Jailbreak mod: Pi Zero 2 + OctoPrint](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) | Preliminary guide. Switching between workflows still needs testing. |
-| Replace the controller and run Klipper | [SKR Pico + Pi Zero 2](Software/readme.md) | The original build ran Klipper. The sample config needs local setup. |
-| Print a mount or fit a larger spool | [Printable parts](3D%20Models/README.md) | Browse the adapter photos and pick the right insert style. |
+Custom firmware is in active development. Scope and release details are TBD. The Jailbreak guide does not establish compatibility with this layout.
+
+### [04 / Printable hardware](3D%20Models/README.md) <img align="right" src="docs/register.svg" alt="">
+
+Find mounts, adapters and spool-holder parts. Check fit and insert style before printing.
+
+The original Jailbreak build used a VET6 board. [Check the board markings and display layout](https://github.com/ProtoModder/ToyBox-Riot/wiki) before you order parts.
 
 ## Before you take it apart
 
 Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/ToyBox-Riot/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
 
-A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md) cover a specific controller, not a universal firmware download.
+A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md#board-research) cover a specific controller, not a universal firmware download.
 
 ## From the bench
 
