@@ -1,4 +1,4 @@
-![Toybox Riot Mod · ProtoModder · Alpha V1 rabbit logo](docs/riot.svg)
+![Toybox Riot Mod · Proto the rabbit · Alpha V1](docs/riot.svg)
 
 # Toybox Riot Mod
 
@@ -16,7 +16,7 @@ Want to slice your own parts on a Toybox Alpha V1? Start with the board under th
 
 Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/Project-I.M.P/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/Project-I.M.P/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
 
-The guides cover the **Alpha V1**. A bracket that fits a V2 doesn't establish that its wiring or firmware matches. Stock-board Klipper and Marlin are research topics, not supported firmware downloads.
+The guides cover the **Alpha V1**. A bracket that fits a V2 doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md) cover a specific controller, not a universal firmware download.
 
 ## From the bench
 

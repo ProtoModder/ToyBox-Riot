@@ -16,4 +16,4 @@ The [Klipper example](Klipper%20Config/printer.cfg) is for a replacement BIGTREE
 
 ## Board research
 
-[OEM hardware references](OEM%20Hardware%20Resource%20Repos/) include MKS material and tuorum’s Marlin work. These are reference files, not a verified image for your printer. Identify the exact board and establish a recovery path before considering a flash.
+[OEM hardware references](OEM%20Hardware%20Resource%20Repos/) include MKS material and tuorum’s Marlin work. The [bundled Marlin notes](OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md) report testing on a GD32F303VET6. That does not establish compatibility with an STM32F303VET6. Identify the exact board and establish a recovery path before considering a flash.

@@ -47,7 +47,7 @@ This repository contains **Marlin firmware configuration files** (`Configuration
 
 ## 💡 Tips & Troubleshooting
 - Backup your firmware before flashing.
-- Verify your mainboard processor (STM32F303VET6) before flashing.
+- Check the chip marking first. These notes report testing on the GD32F303VET6, not the STM32F303VET6. Do not treat these instructions as approval to flash a different chip.
 - If flashing via SD card fails, use the USB method as a fallback.
 - Check the `Robin_nano35.cur` file to confirm successful firmware flashing.
 
@@ -61,13 +61,13 @@ This repository contains **Marlin firmware configuration files** (`Configuration
 
 ## 🤝 Credits
 - **Firmware Configurations by:** [Tuorum](https://github.com/tuorum)
-- Integrated with permission into **Project: I.M.P**
+- Integrated with permission into **Toybox Riot Mod**
 
 ---
 
 ## 💬 Community Support
-- Join our [Discord Server](https://discord.gg/MRNPytp6)
-- Explore the [Project: I.M.P Wiki](https://github.com/ProtoModder/Project-I.M.P/wiki)
+- [Report a problem on GitHub](https://github.com/ProtoModder/Project-I.M.P/issues)
+- Explore the [Toybox Riot Mod field manual](https://github.com/ProtoModder/Project-I.M.P/wiki)
 
 ## 🔗 Useful Links
 - [Marlin Firmware Documentation](https://marlinfw.org/docs/)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" role="img" viewBox="0 0 1200 320">
 <title>Toybox Riot Mod</title>
-<desc>ProtoModder Alpha V1. A cream robot rabbit with a glitched pink visor.</desc>
+<desc>ProtoModder Alpha V1. Proto, a cream robot rabbit with a glitched pink visor.</desc>
 <defs>
 <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
 <circle cx="4" cy="4" r="1.5" fill="#46162f"/>
