@@ -1,0 +1,2 @@
+Input lines: 12
+USB serial device CH340, VID/PID 1A86:7523.

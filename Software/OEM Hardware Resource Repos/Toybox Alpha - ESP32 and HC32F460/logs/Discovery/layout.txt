@@ -1,0 +1,16 @@
+SHA256 [digest]
+ROM first sector match True
+0x9000 0x5000 nvs 1 2 0
+NVS key names and types only [(0, 'dhcp_state', '0x1'), (0, 'eeprom', '0x1'), (0, 'misc', '0x1'), (0, 'nimble_bond', '0x1'), (0, 'nvs.net80211', '0x1'), (0, 'phy', '0x1'), (1, 'eeprom', '0x42'), (1, 'eeprom', '0x48'), (2, 'cal_data', '0x42'), (2, 'cal_data', '0x48'), (2, 'cal_mac', '0x42'), (2, 'cal_mac', '0x48'), (2, 'cal_version', '0x4'), (4, 'log', '0x42'), (4, 'log', '0x48'), (5, 'ap.authmode', '0x1'), (5, 'ap.chan', '0x1'), (5, 'ap.hidden', '0x1'), (5, 'ap.mac', '0x42'), (5, 'ap.mac', '0x48'), (5, 'ap.max.conn', '0x1'), (5, 'ap.passwd', '0x42'), (5, 'ap.passwd', '0x48'), (5, 'ap.phybw', '0x1'), (5, 'ap.phym', '0x1'), (5, 'ap.pmk', '0x42'), (5, 'ap.pmk', '0x48'), (5, 'ap.sndchan', '0x1'), (5, 'ap.ssid', '0x42'), (5, 'ap.ssid', '0x48'), (5, 'auto.conn', '0x1'), (5, 'bcn.interval', '0x2'), (5, 'bssid.set', '0x1'), (5, 'lorate', '0x1'), (5, 'opmode', '0x1'), (5, 'sta.apinfo', '0x42'), (5, 'sta.apinfo', '0x48'), (5, 'sta.apsw', '0x42'), (5, 'sta.apsw', '0x48'), (5, 'sta.authmode', '0x1'), (5, 'sta.bssid', '0x42'), (5, 'sta.bssid', '0x48'), (5, 'sta.chan', '0x1'), (5, 'sta.lis_intval', '0x2'), (5, 'sta.mac', '0x42'), (5, 'sta.mac', '0x48'), (5, 'sta.minauth', '0x1'), (5, 'sta.minrssi', '0x11'), (5, 'sta.phybw', '0x1'), (5, 'sta.phym', '0x1'), (5, 'sta.pmk', '0x42'), (5, 'sta.pmk', '0x48'), (5, 'sta.pswd', '0x42'), (5, 'sta.pswd', '0x48'), (5, 'sta.scan_method', '0x1'), (5, 'sta.sort_method', '0x1'), (5, 'sta.ssid', '0x42'), (5, 'sta.ssid', '0x48'), (6, 'IF_STA', '0x4')]
+0xe000 0x2000 otadata 1 0 0
+OTA 1 0x2 CRC OK True
+OTA 2 0xffffffff CRC OK True
+0x10000 0x1e0000 app0 0 16 0
+Header [digest]
+version,project,time,date,idf 9c56a96-dirty esp32-arduino-lib-builder [time] Jun  1 2021 v3.3.5
+Appended SHA256 OK True
+0x1f0000 0x1e0000 app1 0 17 0
+Header [digest]
+version,project,time,date,idf 9c56a96-dirty esp32-arduino-lib-builder [time] Jun  1 2021 v3.3.5
+Appended SHA256 OK True
+0x3d0000 0x30000 spiffs 1 130 0

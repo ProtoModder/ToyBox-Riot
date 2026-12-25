@@ -1,0 +1,26 @@
+New SHA256 [digest]
+Partition table identical True
+OTA 0xe000 sequence 3 state 0xffffffff CRC OK True
+OTA 0xf000 sequence 2 state 0xffffffff CRC OK True
+app0 0x10000 header [digest]
+image bytes 1310928 embedded sha256 True image hash [digest]
+descriptor 5.1.3b707-2-ga278bd0b-dirty ALPHA [time] Aug 22 2025 5.4.1
+version literal 0x10090 5.4.1 near MAC Address False
+version literal 0x13413 3.2.0 near MAC Address False
+version literal 0x15069 5.4.1 near MAC Address False
+client markers present print.make.toys /websocket toyPrints
+app1 0x1f0000 header [digest]
+image bytes 1582240 embedded sha256 True image hash [digest]
+descriptor 9c56a96-dirty esp32-arduino-lib-builder [time] Jun  1 2021 v3.3.5
+version literal 0x1f0090 v3.3.5 near MAC Address False
+version literal 0x1f02f4 4.0.5 near MAC Address True
+version literal 0x225b1c v3.3.5 near MAC Address False
+client markers present print.make.toys /websocket toyPrints hardwareStates gCodeRootUrl printer_requests
+First sector 0 of 1 sectors differ
+Bootloader region 0 of 7 sectors differ
+Partition table 0 of 1 sectors differ
+nvs 5 of 5 sectors differ
+otadata 1 of 2 sectors differ
+app0 321 of 480 sectors differ
+app1 0 of 480 sectors differ
+spiffs 2 of 48 sectors differ

@@ -1,0 +1,23 @@
+echo:  G21 ; Units in mm
+
+
+echo:Filament settings: Disabled
+echo:  M200 D3.00
+echo:  M200 D0
+echo:Steps per unit:
+echo:  M92 X94.12 Y94.12 Z400.00 E92.62
+echo:Maximum feedrates (units/s):
+echo:  M203 X200.00 Y200.00 Z10.00 E100.00
+echo:Maximum Acceleration (units/s2):
+echo:  M201 X1000 Y1000 Z100 E5000
+echo:Acceleration (units/s2): P<print_accel> R<retract_accel> T<travel_accel>
+echo:  M204 P1000.00 R1000.00 T1000.00
+echo:Advanced: S<min_feedrate> T<min_travel_feedrate> B<min_segment_time_ms> X<max_xy_jerk> Z<max_z_jerk> E<max_e_jerk>
+echo:  M205 S0.00 T0.00 B20000 X10.00 Y10.00 Z0.40 E5.00
+echo:Home offset:
+echo:  M206 X0.00 Y0.00 Z0.00
+echo:PID settings:
+echo:  M301 P35.56 I3.99 D79.28
+echo:Z-Probe Offset (mm):
+echo:  M851 Z0.00
+ok P15 B31

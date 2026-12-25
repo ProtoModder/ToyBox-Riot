@@ -1,0 +1,36 @@
+Toybox Alpha USB inspection | USB discovery
+The first snapshot (usb.csv) had only Bluetooth [local]/[local]. Windows recorded
+brief USB serial arrivals and staged the CH341 driver through Windows Update.
+connected.csv and connected-properties.txt show the returning CH340, [local],
+USB VID 1A86 PID 7523, serial bridge.
+Hardware reported by ESP ROM on [local]
+ESP32-D0WD rev v1.0, 240 MHz dual core, 40 MHz crystal, Wi-Fi + Bluetooth.
+SPI NOR 5E 40 16, 4 MiB, 3.3 V. Likely Zbit ZB25VQ32 family per
+[private detail removed]
+Board C-00072-X-X-15, module marking and separate HC32F460 are user-supplied.
+No independent motion-controller USB endpoint identified.
+Local Python 3.11 environment in work/diag, esptool 5.7.0 and pyserial 3.5.
+listen.py listened at 115200 8N1 for 9 seconds without sending bytes.
+The initial empty capture is retained. Identification, eFuse summary and
+a 4096-byte ROM read were followed by standard esptool read-flash over
+460800 baud using the temporary serial loader in RAM. Serial resets were
+used. No erase, flash write, eFuse programming or configuration commands.
+FLASH_CRYPT_CNT zero, secure boot flags unset. Treat raw files and logs
+as private. The SPI flash image excludes eFuses, ROM and other controllers.
+Results
+toybox.bin contains all 4,194,304 bytes. Transfer completed, first sector
+matched the ROM probe, both embedded app SHA-256 hashes verified. See
+checksums.txt, backup.txt, layout.txt and config.txt. No restore attempted.
+OTA sequence 2 points to app1 (4.0.5), sequence 1 to app0 (4.0.2).
+Both records passed CRC. Versions appear beside MAC Address in UI strings.
+These are inferred versions. Both ESP app descriptors list framework build
+9c56a96-dirty, esp32-arduino-lib-builder, ESP-IDF v3.3.5, Jun 1 2021.
+[private detail removed]
+NVS includes 512-byte EEPROM emulation, network settings and calibration.
+Raw stored settings are not necessarily current. SPIFFS contains web and
+display assets. /ver.txt contains a single digit 1 at flash offset 0x3e4705.
+Two passive listens saw zero bytes. Two RTS resets captured identical
+327-byte ROM boot banners at 115200 8N1 through entry 0x400806b4.
+Both reads then failed with Windows access denied, and [local] temporarily
+disappeared. It returned for the last passive listen. Cause undetermined.
+The running app version and HC32F460 firmware remain unconfirmed.

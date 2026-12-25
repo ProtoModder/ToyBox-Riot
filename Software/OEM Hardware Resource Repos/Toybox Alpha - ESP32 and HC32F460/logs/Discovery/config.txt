@@ -1,0 +1,1 @@
+UI versions 4.0.2 and 4.0.5 detected in the two ESP32 application slots. EEPROM emulation blob 512 bytes. Station, access point and connection history omitted.

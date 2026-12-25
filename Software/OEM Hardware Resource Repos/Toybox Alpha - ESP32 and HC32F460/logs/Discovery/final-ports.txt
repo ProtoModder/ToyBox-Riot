@@ -1,0 +1,2 @@
+Input lines: 7
+USB serial inspection completed. Port assignment withheld.

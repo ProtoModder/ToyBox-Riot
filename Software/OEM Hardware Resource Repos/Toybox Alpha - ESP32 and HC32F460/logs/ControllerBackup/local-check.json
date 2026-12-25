@@ -1,0 +1,79 @@
+{
+  "images": [
+    {
+      "file": "toybox.bin",
+      "bytes": 4194304,
+      "hash_matches": true,
+      "loose_matches": 38,
+      "typical_tables": [],
+      "matches_with_both_nmi_and_hardfault": 0,
+      "ihx_markers": 0,
+      "arm_elf_headers": 0,
+      "valid_streams": 0,
+      "stream_vector_candidates": 0,
+      "controller_names": {
+        "hc32f460": 0,
+        "marlin.bin": 0,
+        "firmware.bin": 0,
+        "requestedMarlin": 0
+      }
+    },
+    {
+      "file": "PostUpdate/toybox-post-wifi.bin",
+      "bytes": 4194304,
+      "hash_matches": true,
+      "loose_matches": 19,
+      "typical_tables": [],
+      "matches_with_both_nmi_and_hardfault": 0,
+      "ihx_markers": 0,
+      "arm_elf_headers": 0,
+      "valid_streams": 0,
+      "stream_vector_candidates": 0,
+      "controller_names": {
+        "hc32f460": 0,
+        "marlin.bin": 0,
+        "firmware.bin": 0,
+        "requestedMarlin": 1
+      }
+    },
+    {
+      "file": "pre-change-esp32/flash.bin",
+      "bytes": 4194304,
+      "hash_matches": true,
+      "loose_matches": 19,
+      "typical_tables": [],
+      "matches_with_both_nmi_and_hardfault": 0,
+      "ihx_markers": 0,
+      "arm_elf_headers": 0,
+      "valid_streams": 0,
+      "stream_vector_candidates": 0,
+      "controller_names": {
+        "hc32f460": 0,
+        "marlin.bin": 0,
+        "firmware.bin": 0,
+        "requestedMarlin": 1
+      }
+    },
+    {
+      "file": "SD-Backup/Toybox-Alpha-SD-private.img",
+      "bytes": 125829120,
+      "hash_matches": true,
+      "loose_matches": 0,
+      "typical_tables": [],
+      "matches_with_both_nmi_and_hardfault": 0,
+      "ihx_markers": 0,
+      "arm_elf_headers": 0,
+      "valid_streams": 0,
+      "stream_vector_candidates": 0,
+      "controller_names": {
+        "hc32f460": 0,
+        "marlin.bin": 0,
+        "firmware.bin": 0,
+        "requestedMarlin": 0
+      }
+    }
+  ],
+  "esp_filesystem_names": 27,
+  "largest_esp_file": 10437,
+  "esp_firmware_named_files": []
+}

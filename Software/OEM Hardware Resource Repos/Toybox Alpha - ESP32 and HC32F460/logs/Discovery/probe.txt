@@ -1,0 +1,18 @@
+esptool v5.7.0
+Serial port [local]:
+Connecting....
+Detecting chip type... ESP32
+Connected to ESP32 on [local]:
+Chip type:          ESP32-D0WD (revision v1.0)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                [adapter]
+Enabling default SPI flash mode...
+Configuring flash size...
+NOTE: In case of failure, please set a specific flash size.
+Reading from 0x00000400 =======>                        25.0% 1.00kB/4.00kB [0s]
+Reading from 0x00000800 ===============                 50.0% 2.00kB/4.00kB [0s]
+Reading from 0x00000c00 ======================>         75.0% 3.00kB/4.00kB [0s]
+Reading from 0x00001000 ============================== 100.0% 4.00kB/4.00kB [0s]
+Read 4096 bytes from 0x00000000 in 0.7 seconds (45.9 kbit/s) to 'outputs/probe.bin'.
+Hard resetting via RTS pin...

@@ -1,0 +1,2 @@
+Input lines: 6
+ESP32 connected over CH340 USB serial. Port assignment withheld.

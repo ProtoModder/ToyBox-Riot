@@ -1,0 +1,2 @@
+Input lines: 90
+Raw eFuse values and per-board identifiers omitted. This record cannot determine the state of a different board.

@@ -1,0 +1,2 @@
+Input lines: 68
+Relevant USB bridge 1A86:7523. Host inventory omitted.

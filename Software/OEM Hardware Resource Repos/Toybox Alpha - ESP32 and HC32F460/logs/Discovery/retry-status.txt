@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+[private detail removed]
+    while time.monotonic()<end:f.write(s.read(4096))
+                                       ^^^^^^^^^^^^
+[private detail removed]
+    raise SerialException("GetOverlappedResult failed ({!r})".format(ctypes.WinError()))
+serial.serialutil.SerialException: GetOverlappedResult failed (PermissionError(13, 'Access is denied.', None, 5))

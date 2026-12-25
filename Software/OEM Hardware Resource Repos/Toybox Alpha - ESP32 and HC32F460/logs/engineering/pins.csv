@@ -1,0 +1,19 @@
+gpio,role,confidence,reference_405,notes
+0,TFT select,high,400ff409,active low and boot strap
+1,USB console TX,expected,400ec186,UART0 default
+2,SD D0,probable,400d2928,slot 1 and boot strap
+3,USB console RX,expected,400ec186,UART0 default
+4,SD pull configuration,possible,400d298f,no evidence of four-bit transfers
+5,TFT data command,high,400ff422,low command and high data
+12,SPI clock,high,400ff64a,boot strap and SD D2 conflict
+13,SD D3 pull or other function,unresolved,400d2583,high write observed
+14,SD CLK,probable,400d2928,slot 1
+15,SD CMD,probable,400d2928,slot 1
+16,ESP RX from printer,high,400dbaff,UART1 250000 8N1
+17,ESP TX to printer,high,400dbb08,UART1 250000 8N1
+18,button candidate,probable,400d25a7,pull-up and edge timing
+19,indicator candidate,probable,400d2b1e,timed toggles
+22,SPI MOSI,high,400ff646,shared display and touch
+23,backlight or display enable candidate,probable,400d64bd,high after initialization
+32,touch select,high,401005f0,active low
+39,SPI MISO,high,400ff648,input only

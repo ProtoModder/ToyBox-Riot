@@ -1,0 +1,2 @@
+Input lines: 15
+Host setup output withheld to remove machine and tool paths.

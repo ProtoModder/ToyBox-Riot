@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+[private detail removed]
+    dev,=[x.device for x in serial.tools.list_ports.comports() if (x.vid,x.pid)==(0x1a86,0x7523)]
+    ^^^^
+ValueError: not enough values to unpack (expected 1, got 0)

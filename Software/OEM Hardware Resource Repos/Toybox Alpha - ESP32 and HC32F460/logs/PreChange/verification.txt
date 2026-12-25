@@ -1,0 +1,16 @@
+USB CH340 [local] | ESP32-D0WD rev 1 | 4194304 bytes
+SHA-256 [digest]
+Changed sectors compared to 22:44 post-WiFi backup
+boot region 0 of 8
+partition table 0 of 1
+NVS 2 of 5
+OTA records 0 of 2
+app0 0 of 480
+app1 0 of 480
+SPIFFS 0 of 48
+OTA 0xe000 sequence 3 state 0xffffffff CRC passed
+OTA 0xf000 sequence 2 state 0xffffffff CRC passed
+Image at 0x10000 embedded SHA-256 passed
+Image at 0x1f0000 embedded SHA-256 passed
+[private detail removed]
+No motion controller, SD or eFuse backup. Restore not tested.

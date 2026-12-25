@@ -1,0 +1,38 @@
+[
+  {
+    "software": "4.0.2",
+    "slot": "app0",
+    "source_offset": "0x10000",
+    "length": 1579872,
+    "sha256": "c036070bc97bb74e10a890ccdd9add556614d73afd70495e177f802cd1ec54a9",
+    "segments": 5,
+    "project": "esp32-arduino-lib-builder",
+    "descriptor": "9c56a96-dirty",
+    "sdk": "v3.3.5",
+    "file": "Toybox-Alpha-4.0.2-app.bin"
+  },
+  {
+    "software": "4.0.5",
+    "slot": "app1",
+    "source_offset": "0x1f0000",
+    "length": 1582240,
+    "sha256": "ba30965d40a1e83047338e0b5a706b54a7a16d94caa25c106102bf812aec9a26",
+    "segments": 5,
+    "project": "esp32-arduino-lib-builder",
+    "descriptor": "9c56a96-dirty",
+    "sdk": "v3.3.5",
+    "file": "Toybox-Alpha-4.0.5-app.bin"
+  },
+  {
+    "software": "5.1.3b707",
+    "slot": "app0",
+    "source_offset": "0x10000",
+    "length": 1310928,
+    "sha256": "5a6d7c53212c521d8b528ee3c391cd7017427467103d47e4fd6f14f647d5a3d7",
+    "segments": 6,
+    "project": "ALPHA",
+    "descriptor": "5.1.3b707-2-ga278bd0b-dirty",
+    "sdk": "5.4.1",
+    "file": "Toybox-Alpha-5.1.3b707-app.bin"
+  }
+]

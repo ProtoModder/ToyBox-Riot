@@ -1,0 +1,9 @@
+Region,Start,Bytes,Changed_4KiB_sectors,Total_sectors,Original_SHA256,New_SHA256
+First sector,0x0,4096,0,1,[digest],[digest]
+Bootloader region,0x1000,28672,0,7,[digest],[digest]
+Partition table,0x8000,4096,0,1,[digest],[digest]
+nvs,0x9000,20480,5,5,[digest],[digest]
+otadata,0xe000,8192,1,2,[digest],[digest]
+app0,0x10000,1966080,321,480,[digest],[digest]
+app1,0x1f0000,1966080,0,480,[digest],[digest]
+spiffs,0x3d0000,196608,2,48,[digest],[digest]

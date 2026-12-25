@@ -1,0 +1,2 @@
+Input lines: 106
+CH340 serial bridge used for the ESP32 display. Host inventory omitted.
