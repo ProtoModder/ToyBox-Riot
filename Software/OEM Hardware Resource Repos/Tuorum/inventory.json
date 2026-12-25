@@ -203,5 +203,13 @@
       "sha256": "00b6873c9bfcc61a94bea56c42ead563c8782915c2822d7ff417113d092e3a04"
     }
   ],
-  "snapshot_directory": "source"
+  "snapshot_directory": "source",
+  "research_copy": {
+    "source": "Wifi Module/toybox-wifimodule-esp12f-rom.bin",
+    "path": "redacted/esp12f-research-redacted.bin",
+    "bytes": 4194304,
+    "sha256": "72ee4352ba6cc36f23cf0cd9f0d032df8d4f39b094d5daa651d05cd147b6c5e8",
+    "layout_sha256": "0b6d74b475cc0807ccd8b2e7d1556da41f980b18076c4e1c64100d3023e7ae8e",
+    "status": "Redacted program sections only. Do not flash."
+  }
 }

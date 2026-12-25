@@ -2,13 +2,13 @@
 
 [Research guide](README.md) · [Board comparison](../README.md) · [Checksums and provenance](inventory.json)
 
-The [bundled folder](source/) contains 21 of the 22 files from [tuorum’s revision `7a8fcb4`](https://github.com/tuorum/Toybox-3D-Printer-Info/tree/7a8fcb488ad08ef759131c606cd70c5a31f163ba). Each linked filename opens the local copy. The original filenames, file contents and directory layout are preserved. The full ESP12F capture is excluded because a device image can contain private configuration.
+The [bundled folder](source/) contains 21 of the 22 files from [tuorum’s revision `7a8fcb4`](https://github.com/tuorum/Toybox-3D-Printer-Info/tree/7a8fcb488ad08ef759131c606cd70c5a31f163ba). Each linked filename opens the local copy. The original filenames, file contents and directory layout are preserved. The remaining entry has a [redacted research copy](redacted/README.md) outside the original source folder. The raw flash capture is excluded for privacy.
 
 Seven of the eight older controller files in ToyBox-Riot match byte for byte. The legacy settings text differs only in line endings. The comparison column links those earlier copies.
 
 **Historical material only.** The controller binary has no verified recovery target. The sample job requests heat. The blank card image contains no partitions, filesystem or recovery data.
 
-| Local file or excluded path | Contents and provenance | Older ToyBox-Riot copy |
+| Local file or research copy | Contents and provenance | Older ToyBox-Riot copy |
 |---|---|---|
 | [README.md](source/README.md) | Project notes and early hardware observations · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/README.md) | — |
 | [Front-Cooling-Fan.jpg](source/Front-Cooling-Fan.jpg) | Front fan identification photo · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Front-Cooling-Fan.jpg) | — |
@@ -26,7 +26,7 @@ Seven of the eight older controller files in ToyBox-Riot match byte for byte. Th
 | [Wifi Module/Toybox-Wifi-Module-Top.jpg](source/Wifi%20Module/Toybox-Wifi-Module-Top.jpg) | Wi-Fi board component side · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Wifi%20Module/Toybox-Wifi-Module-Top.jpg) | — |
 | [Wifi Module/Toybox-Wifi-Module-Bottom.jpg](source/Wifi%20Module/Toybox-Wifi-Module-Bottom.jpg) | Wi-Fi board underside · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Wifi%20Module/Toybox-Wifi-Module-Bottom.jpg) | — |
 | [Wifi Module/ESP3D-3.x-configuration.h](source/Wifi%20Module/ESP3D-3.x-configuration.h) | ESP3D configuration experiment · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Wifi%20Module/ESP3D-3.x-configuration.h) | — |
-| `Wifi Module/toybox-wifimodule-esp12f-rom.bin` | **Excluded for privacy.** Full device capture, checksum only. | — |
+| [ESP12F redacted copy](redacted/README.md) | Derived from `Wifi Module/toybox-wifimodule-esp12f-rom.bin`. Selected program ranges only. **Do not flash.** | — |
 | [Toybox print settings - from g-code log.txt](source/Toybox%20print%20settings%20-%20from%20g-code%20log.txt) | Print observations from multiple jobs · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Toybox%20print%20settings%20-%20from%20g-code%20log.txt) | — |
 | [Toybox-gcode-list-2.txt](source/Toybox-gcode-list-2.txt) | Candidate commands, including conditional features · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/Toybox-gcode-list-2.txt) | — |
 | [tb2.gcode](source/tb2.gcode) | Historical print job that requests heat on the first line. Inspect as text only. · [Original](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/tb2.gcode) | — |

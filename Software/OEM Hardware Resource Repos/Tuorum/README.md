@@ -4,7 +4,7 @@
 
 Tuorum documented two front-button Toybox printers and a later repair using a replacement board. Use these records to identify hardware, compare observations and understand where a setting came from. The three relevant pieces are the original controller, a separate Wi-Fi board and the Robin Nano used for the repair.
 
-**Included in the [ToyBox-Riot ZIP](https://github.com/ProtoModder/ToyBox-Riot/archive/refs/heads/main.zip).** Browse the [local source files](source/) or use the [annotated index](files.md). The only excluded file is the full ESP12F flash capture, which may retain private settings.
+**Included in the [ToyBox-Riot ZIP](https://github.com/ProtoModder/ToyBox-Riot/archive/refs/heads/main.zip).** Browse the [local source files](source/) or use the [annotated index](files.md). The [redacted ESP12F copy](redacted/README.md) preserves selected program code at its original offsets. The raw device image is excluded for privacy. **Never flash the redacted file.**
 
 ## Identify the boards
 
@@ -57,7 +57,7 @@ The [source folder](source/) is part of ordinary clones and GitHub ZIP downloads
 python "Software/OEM Hardware Resource Repos/Tuorum/verify.py"
 ```
 
-The [verifier](verify.py) checks the exact file set, sizes and SHA-256 digests against the [inventory](inventory.json). It also compares the eight older controller copies, allowing for line-ending differences in text. It never opens a printer connection or executes the sample job. A successful check confirms file integrity only.
+The [verifier](verify.py) checks the exact file set, sizes and SHA-256 digests against the [inventory](inventory.json). It checks that the omitted ranges in the research copy contain only erased bytes. It also compares the eight older controller copies, allowing for line-ending differences in text. It never opens a printer connection or executes the sample job. A successful check confirms file integrity only.
 
 ## Source and permission
 

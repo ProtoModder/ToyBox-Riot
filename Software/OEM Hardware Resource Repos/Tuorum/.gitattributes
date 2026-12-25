@@ -1,2 +1,4 @@
 # Preserve upstream bytes on Windows and in ZIP extracts.
 source/** -text
+redacted/*.bin -text
+redacted/layout.json text eol=lf
