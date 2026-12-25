@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320" role="img">
+<title>Toybox Riot Mod rabbit</title>
+<rect x="0" y="0" width="320" height="320" fill="#ff2865"/>
+<g transform="translate(52 47) rotate(-9 118 118)" stroke="#100d19" stroke-width="12" stroke-linejoin="round">
+<path d="M65 74L28 7L65 0L105 70M139 72L178 0L209 11L175 92" fill="#fef0d8"/>
+<path d="M0 110L32 63H184L217 95V180L177 227H46L0 186Z" fill="#fef0d8"/>
+<path d="M17 124L41 93H180L200 116V165L178 184H39L17 161Z" fill="#160d1c"/>
+<path d="M48 115L86 154M48 154L86 115M126 148L172 120" stroke="#ff2865"/>
+<path d="M76 207H141"/>
+<path d="M97 196V217M120 196V217" stroke="#fef0d8" stroke-width="5"/>
+</g>
+</svg>

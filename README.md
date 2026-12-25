@@ -1,4 +1,4 @@
-![Toybox Riot Mod · ProtoModder · Alpha V1 field manual](docs/riot.svg)
+![Toybox Riot Mod · ProtoModder · Alpha V1 rabbit logo](docs/riot.svg)
 
 # Toybox Riot Mod
 
