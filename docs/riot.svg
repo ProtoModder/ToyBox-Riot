@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" role="img" viewBox="0 0 1200 320">
-<title>Toybox Riot Mod</title>
-<desc>ProtoModder Alpha V1. Proto, a cream robot rabbit with a glitched pink visor.</desc>
+<title>ToyBox-Riot</title>
+<desc>ProtoModder’s personal avatar, Proto, a cream robot rabbit with a glitched pink visor.</desc>
 <defs>
 <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
 <circle cx="4" cy="4" r="1.5" fill="#46162f"/>
@@ -18,7 +18,7 @@
 <path d="M76 207H141"/>
 <path d="M97 196V217M120 196V217" stroke="#fef0d8" stroke-width="5"/>
 </g>
-<text x="405" y="53" fill="#ff4f85" font-family="Consolas,monospace" font-weight="bold" font-size="21" letter-spacing="4">PROTOMODDER   //   ALPHA V1</text>
+<text x="405" y="53" fill="#ff4f85" font-family="Consolas,monospace" font-weight="bold" font-size="19" letter-spacing="4">PROTOMODDER   //   MODS + FIRMWARE</text>
 <g transform="translate(405 74) scale(0.78) skewX(-11)" fill="#ff336c" fill-rule="evenodd">
 <path transform="translate(0 0)" d="M0 0H70V21H47V90H23V21H0Z"/>
 <path transform="translate(78 0)" d="M13 0H58L71 13V77L58 90H13L0 77V13ZM24 21V69H47V21Z"/>
@@ -27,14 +27,11 @@
 <path transform="translate(316 0)" d="M13 0H58L71 13V77L58 90H13L0 77V13ZM24 21V69H47V21Z"/>
 <path transform="translate(394 0)" d="M0 0H26L37 25L50 0H76L51 44L76 90H50L37 64L25 90H0L24 44Z"/>
 </g>
-<g transform="translate(383 162) scale(1.43) skewX(-11)" fill="#ffeeda" fill-rule="evenodd">
+<g transform="translate(383 162) scale(2.84 1.43) skewX(-11)" fill="#ffeeda" fill-rule="evenodd">
 <path transform="translate(0 0)" d="M0 0H58L70 12V44L56 58L72 90H46L32 61H23V90H0ZM23 20V41H44L48 37V24L44 20Z"/>
 <path transform="translate(78 0)" d="M0 0H24V90H0Z"/>
 <path transform="translate(109 0)" d="M13 0H58L71 13V77L58 90H13L0 77V13ZM24 21V69H47V21Z"/>
 <path transform="translate(187 0)" d="M0 0H70V21H47V90H23V21H0Z"/>
-<path transform="translate(288 0)" d="M0 90V0H25L44 37L63 0H88V90H65V42L46 77H42L23 42V90Z"/>
-<path transform="translate(383 0)" d="M13 0H58L71 13V77L58 90H13L0 77V13ZM24 21V69H47V21Z"/>
-<path transform="translate(461 0)" d="M0 0H53L71 18V72L53 90H0ZM24 21V69H42L48 63V27L42 21Z"/>
 </g>
 <rect x="350" y="213" width="136" height="5" fill="#ff2865"/>
 <rect x="919" y="244" width="226" height="4" fill="#ff2865"/>

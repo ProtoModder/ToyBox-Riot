@@ -1,10 +1,10 @@
-# Toybox Riot Mod / Software
+# ToyBox-Riot / Software
 
-[Project home](../README.md) · [Printable parts](../3D%20Models/README.md) · [Firmware notes](https://github.com/ProtoModder/Project-I.M.P/wiki/firmware%E2%80%90guides)
+[Project home](../README.md) · [Printable parts](../3D%20Models/README.md) · [Firmware notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides)
 
 ## Factory board
 
-The [OctoPrint guide](https://github.com/ProtoModder/Project-I.M.P/wiki/Toybox-Alpha-Jail-Break-Mod) describes the experimental Pi Zero 2 adapter. The [OrcaSlicer start](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end](OrcaSlicer%20Gcode/End%20Gcode.txt) snippets are not a full machine profile. Check coordinates, homing and temperatures against your machine before running any G-code.
+The [OctoPrint guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) describes the experimental Pi Zero 2 adapter. The [OrcaSlicer start](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end](OrcaSlicer%20Gcode/End%20Gcode.txt) snippets are not a full machine profile. Check coordinates, homing and temperatures against your machine before running any G-code.
 
 ## SKR Pico conversion
 

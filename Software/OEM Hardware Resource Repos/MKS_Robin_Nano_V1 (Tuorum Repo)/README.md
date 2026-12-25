@@ -61,13 +61,13 @@ This repository contains **Marlin firmware configuration files** (`Configuration
 
 ## 🤝 Credits
 - **Firmware Configurations by:** [Tuorum](https://github.com/tuorum)
-- Integrated with permission into **Toybox Riot Mod**
+- Integrated with permission into **ToyBox-Riot**
 
 ---
 
 ## 💬 Community Support
-- [Report a problem on GitHub](https://github.com/ProtoModder/Project-I.M.P/issues)
-- Explore the [Toybox Riot Mod field manual](https://github.com/ProtoModder/Project-I.M.P/wiki)
+- [Report a problem on GitHub](https://github.com/ProtoModder/ToyBox-Riot/issues)
+- Explore the [ToyBox-Riot field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki)
 
 ## 🔗 Useful Links
 - [Marlin Firmware Documentation](https://marlinfw.org/docs/)

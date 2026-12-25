@@ -1,4 +1,4 @@
-# Toybox Riot Mod / Printable parts
+# ToyBox-Riot / Printable parts
 
 [Project home](../README.md) · [Software](../Software/readme.md)
 

@@ -1,4 +1,4 @@
-# Contributing to Toybox Riot Mod
+# Contributing to ToyBox-Riot
 
 A failed fit is useful. Give us enough detail to reproduce it.
 
