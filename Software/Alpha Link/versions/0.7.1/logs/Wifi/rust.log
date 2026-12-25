@@ -1,0 +1,4 @@
+   Compiling compiler_builtins v0.1.160 (local toolchain)
+   Compiling core v0.0.0 (local toolchain)
+   Compiling alpha_moon v0.7.1 ([local-path])
+    Finished `release` profile [optimized] target(s) in 19.58s

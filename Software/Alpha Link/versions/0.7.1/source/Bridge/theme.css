@@ -1,0 +1,117 @@
+[hidden]{display:none!important}
+:root{--pop:#65edbd;--round:16px;--key:9px}
+body{background-color:var(--bg)}
+header{background:var(--bg)}.brand path:nth-of-type(1){fill:var(--blue)}.brand path:nth-of-type(2){fill:var(--bg)}.brand path:nth-of-type(3){fill:var(--mint)}
+#themes{display:inline-flex;align-items:center;gap:9px;font-weight:600}#themes svg{color:var(--mint)}.empty svg path:nth-of-type(1){fill:var(--tile);stroke:var(--blue)}.empty svg path:nth-of-type(2){fill:var(--blue);stroke:var(--mint)}.empty svg path:nth-of-type(3){fill:var(--mint)}.empty svg path:nth-of-type(4){fill:var(--bg)}.empty svg circle{fill:var(--line)}
+.pill{background:color-mix(in srgb,var(--amber) 10%,var(--bg))}
+.online,.tabbar button[aria-selected=true]{background:color-mix(in srgb,var(--mint) 11%,var(--bg))}
+header>div,.tools{flex-wrap:wrap}button,input{border-radius:var(--key)}.card{border-radius:var(--round)}.card h2,.brand{letter-spacing:-.025em}
+#emblem{object-fit:contain;image-rendering:pixelated;flex-shrink:0;max-width:25%}
+#editLook,#favorite{min-height:32px;padding:4px 10px;font-size:14px}
+#favorite{font:24px "Segoe UI Symbol",sans-serif;color:var(--mint)}
+#studio{max-width:1400px;margin:0 auto;padding:30px 4vw 80px}
+.top{margin-bottom:20px}
+.edit-grid{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:25px;align-items:start}
+#filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+#filters button{font-size:13px;border-radius:99px;min-height:32px;padding:6px 12px}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px}
+#choices button{display:flex;align-items:stretch;flex-direction:column;gap:9px;padding:8px 8px 12px;min-width:0;background:var(--card);border-radius:13px;overflow:hidden}
+#choices img{border-radius:7px;display:block;width:100%;height:auto;image-rendering:pixelated}
+#choices button[aria-pressed=true]{outline:2px solid var(--mint);outline-offset:1px}
+#choices .row{gap:6px;padding:0 4px}#choices strong{font-size:15px}#choices small{font-weight:500;font-size:12px}
+#choices button:hover{border-color:var(--mint)}
+.inspector{position:sticky;top:10px;padding:16px;max-height:calc(100vh - 20px);overflow:auto}
+#dest{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:10px}
+#dest button{flex:1;padding:7px 8px;background:transparent;border-color:transparent;font-size:13px;min-height:36px}
+#dest [aria-pressed=true],#filters [aria-pressed=true],#apply,#setup{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+.pickname{margin:15px 0 11px}
+#large{display:block;width:100%;max-width:320px;height:auto;margin:auto;border:1px solid var(--line);border-radius:5px;image-rendering:pixelated}
+#assign div{padding:5px 0;font-size:14px}#help{font-size:13px;margin:9px 0;color:var(--dim)}
+#apply,#try{width:100%;margin-top:7px}#themeNote:empty{display:none}
+#tryBar{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:0 2px 10px #0002;display:flex;align-items:center;justify-content:center;gap:20px;padding:12px}
+#applied{color:var(--mint)}#applied.waiting{color:var(--amber)}
+[data-family=Instrument]{--round:3px;--key:2px}
+[data-family=Instrument] .card{border-top:3px solid var(--mint)}
+[data-family=Instrument] header,[data-family=Instrument] h1,[data-family=Instrument] h2,[data-family=Instrument] .label{font-family:Consolas,monospace;text-transform:uppercase}
+[data-family=Instrument] main{background-image:radial-gradient(var(--line) .75px,transparent .75px);background-size:18px 18px}
+[data-family=Scenery]{--round:24px;--key:16px}
+[data-family=Scenery] h1,[data-family=Scenery] .brand{font-family:Georgia,serif;letter-spacing:-1.1px}
+[data-family=Scenery] .card{box-shadow:0px 12px 36px #0001}
+[data-family=Arcade]{--round:0px;--key:0px;font-family:Consolas,monospace}
+[data-family=Arcade] h1,[data-family=Arcade] .brand{font-weight:900;text-transform:uppercase;letter-spacing:1px;text-shadow:2px 2px var(--pop)}
+[data-family=Arcade] .card{border:2px solid var(--white);box-shadow:5px 5px var(--pop)}
+[data-family=Arcade] .pill{border-radius:0}
+[data-family=Studio]{--round:3px;--key:3px;font-family:"Segoe UI",sans-serif}
+[data-family=Studio] .brand{font-weight:800}
+[data-family=Studio] h1{letter-spacing:-.06em;font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1.1}
+[data-family=Studio] .card{border-width:1px 0 0;border-color:var(--white)}
+[data-family=Studio] #desk .tabbar button[aria-selected=true]{color:var(--bg);background:var(--mint)}
+[data-family=Celestial]{--round:24px;--key:22px}
+[data-family=Celestial] .card{border-color:color-mix(in srgb,var(--mint) 35%,var(--tile));box-shadow:0 0 28px color-mix(in srgb,var(--mint) 6%,transparent)}
+[data-family=Celestial] h1{font-weight:400;letter-spacing:.02em}
+[data-family=Analog]{--round:12px;--key:6px}
+[data-family=Analog] .card{border-color:var(--line);box-shadow:0 4px var(--line)}
+[data-family=Analog] h1,[data-family=Analog] .brand{font-weight:800;font-style:italic}
+[data-family=Analog] header{border-bottom:4px solid var(--blue);box-shadow:0 4px var(--mint)}
+[data-family=Analog] #desk button{box-shadow:0 2px var(--line)}
+@media(max-width:950px){.edit-grid{grid-template-columns:1fr 310px;gap:15px}#choices{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}#emblem{max-width:20%}}
+@media(max-width:760px){.edit-grid{display:flex;flex-direction:column}.picker{width:100%}.inspector{order:-1;position:relative;top:0;width:100%;max-height:none;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#dest,.pickname,#themeNote,#help{grid-column:1/-1}#large{grid-row:3/6;align-self:center}#assign{margin-top:0;min-width:0}#assign div{display:block;font-size:12px}#assign dd{text-align:left}#choices{grid-template-columns:repeat(2,1fr)}#choices .row{flex-wrap:wrap}#choices strong{font-size:13px}.pickname{margin:2px 0}#apply,#try{font-size:13px;padding:5px}#emblem{display:none}#studio{padding-top:16px}.tools{gap:6px}#themes{padding:6px 9px;font-size:14px}#themes svg{display:none}.brand small{display:none}.top h1{font-size:25px}}
+@media(max-width:440px){header>div{gap:5px;padding:9px 3vw}.brand{font-size:17px;gap:4px}.brand svg{width:20px}#online{font-size:11px;padding:6px 8px}.inspector{padding:10px}#dest button{padding:5px 4px;font-size:12px}#choices{gap:9px}#choices button{padding:5px}#tryBar{font-size:13px}}
+/* Cyberpunk collection. All decorations are static and keep their source sizes on the panel. */
+#filters [value=Cyberpunk]{border-color:var(--mint);font-weight:700}
+#filters [value=Cyberpunk]:before{content:'// ';opacity:.8}
+#filters [value=Cyberpunk][aria-pressed=false]{color:var(--mint);background:var(--bg)}
+#filters button{padding:5px 11px}
+#choices [data-id] strong{font-size:14px;text-align:left}
+#choices [aria-pressed=true] strong:before{content:'✓ ';color:var(--mint)}
+.packnote{font-size:14px}
+[data-cyber=yes]{--round:4px;--key:3px;--edged:color-mix(in srgb,var(--mint) 48%,var(--bg));--edge2:color-mix(in srgb,var(--blue) 38%,var(--bg))}
+[data-cyber=yes] header{border-bottom:1px solid var(--edged);background:linear-gradient(114deg,var(--card),var(--bg) 72%);box-shadow:0 3px 20px color-mix(in srgb,var(--pop) 13%,transparent)}
+[data-cyber=yes] .brand{font-family:Consolas,monospace;letter-spacing:.065em;text-transform:uppercase;font-size:22px;color:var(--mint)}
+[data-cyber=yes] .brand small{font:600 14px 'Segoe UI';color:var(--dim);letter-spacing:1.5px}
+[data-cyber=yes] #desk{padding-top:24px}
+[data-cyber=yes] .lead{position:relative;border-bottom:1px solid var(--edged);padding:8px 0 18px;min-height:151px;gap:8px}
+[data-cyber=yes] .lead>div{max-width:45%}
+[data-cyber=yes] .lead p{max-width:395px;font-size:14px}
+[data-cyber=yes] #designName{font:700 15px Consolas;letter-spacing:2px;color:var(--blue)}
+[data-cyber=yes] #emblem{width:32%;max-width:355px;height:auto;image-rendering:pixelated;display:block}
+[data-cyber=yes] .pill{font:600 13px Consolas,monospace;border-radius:3px;border:1px solid currentColor}
+[data-cyber=yes] .online:before{box-shadow:0 0 8px var(--mint)}
+[data-cyber=yes] .layout{margin-top:20px}
+[data-cyber=yes] .lead h1{font-weight:800;font-size:clamp(29px,3.1vw,44px);letter-spacing:-.05em;line-height:1.16;margin:5px 0}
+[data-cyber=yes] #desk .card{border:1px solid var(--edged);position:relative}
+[data-cyber=yes] #desk .card:after{content:'';position:absolute;top:-1px;right:22px;width:56px;height:5px;background:repeating-linear-gradient(125deg,var(--mint) 0 4px,transparent 4px 7px);pointer-events:none}
+[data-cyber=yes] #desk aside .card:nth-child(2){border-color:var(--edge2)}
+[data-cyber=yes] #desk aside .card:nth-child(2):after{background:repeating-linear-gradient(125deg,var(--blue) 0 4px,transparent 4px 7px)}
+[data-cyber=yes] #desk h2{font-size:18px}
+[data-cyber=yes] #version,[data-cyber=yes] .tag{font:600 13px Consolas,monospace;letter-spacing:1px}
+[data-cyber=yes] #desk dt,[data-cyber=yes] #desk dd{font-size:14px}
+[data-cyber=yes] #desk .file>div:first-child{border:1px solid var(--line);font-family:Consolas;color:var(--blue);border-radius:var(--key)}
+[data-cyber=yes] #desk .tabbar button[aria-selected=true]{color:var(--bg);background:var(--mint)}
+[data-family=Skyline] .lead h1,[data-family=Nightlife] .lead h1{text-shadow:2px 2px 0 var(--pop),0 0 24px var(--edged)}
+[data-family=Skyline] #desk .card{background:linear-gradient(160deg,var(--card) 10%,color-mix(in srgb,var(--bg) 60%,var(--card)));box-shadow:inset 3px 0 var(--mint);border-radius:0 18px 0 18px}
+[data-family=Skyline] #desk aside .card{box-shadow:inset 3px 0 var(--blue)}
+[data-family=Skyline] #desk h2:before,[data-family=Nightlife] #desk h2:before{content:'// ';color:var(--blue);font-family:Consolas}
+[data-family=Transit] #desk .lead h1,[data-family=Transit] .brand,[data-family=Transit] #desk h2{font-weight:900;font-style:italic;text-transform:uppercase}
+[data-family=Transit] #desk .card{border:0;border-top:3px solid var(--mint);border-radius:0 0 24px 0}
+[data-family=Transit] #desk h2{color:var(--mint)}
+[data-family=Transit] #desk button{clip-path:polygon(9px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 10px)}
+[data-family=Visor] #desk .card{border-radius:14px;background:linear-gradient(125deg,var(--tile),var(--card) 30%);border:1px solid var(--line)}
+[data-family=Visor] #desk .lead h1{font-weight:400;letter-spacing:.04em}
+[data-family=Visor] #desk h2:before{content:'[ ';color:var(--mint)}[data-family=Visor] #desk h2:after{content:' ]';color:var(--mint)}
+[data-family=Visor] #desk button{border-radius:15px}
+[data-family=Signal] #desk,[data-family=Signal] #desk button,[data-family=Signal] #desk input{font-family:Consolas,monospace}
+[data-family=Signal] #desk .lead h1:before{content:'> ';color:var(--mint)}
+[data-family=Signal] #desk .card{border-radius:0;background:repeating-linear-gradient(var(--card) 0 3px,color-mix(in srgb,var(--card) 90%,var(--bg)) 3px 4px)}
+[data-family=Signal] #desk h2{color:var(--mint);text-transform:uppercase}
+[data-family=Nightlife]{--round:18px;--key:16px}
+[data-family=Nightlife] #desk .card{box-shadow:0 0 15px color-mix(in srgb,var(--mint) 15%,transparent),inset 0 0 0 4px var(--bg);border-color:var(--mint)}
+[data-family=Nightlife] #desk .card:after{display:none}
+[data-family=Nightlife] #desk .lead h1{font-style:italic;letter-spacing:-.03em}
+[data-family=Frontier] #desk .card{border-top:4px solid var(--mint);border-radius:0}
+[data-family=Frontier] #desk h2,[data-family=Frontier] #desk .lead h1{font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+[data-family=Frontier] #desk h2{background:var(--mint);color:var(--bg);padding:4px 12px;font-size:16px}
+@media(max-width:980px){[data-cyber=yes] #emblem{width:28%}[data-cyber=yes] .lead>div{max-width:40%}}
+@media(max-width:760px){[data-cyber=yes] .lead{flex-wrap:wrap;align-items:center}[data-cyber=yes] .lead>div{max-width:100%}[data-cyber=yes] #emblem{width:44%}[data-cyber=yes] .lead>div{width:100%}[data-cyber=yes] .lead p{max-width:none}[data-cyber=yes] .lead{flex-direction:row}[data-cyber=yes] .brand{font-size:17px}[data-cyber=yes] .pill{padding:6px 8px;font-size:11px}[data-cyber=yes] #desk .tabbar{flex-wrap:wrap}[data-cyber=yes] .lead h1{font-size:30px}}
+@media(max-width:480px){[data-cyber=yes] .lead{justify-content:center}[data-cyber=yes] #emblem{width:78%}[data-cyber=yes] .brand{font-size:15px;letter-spacing:0}[data-cyber=yes] #online{font-size:10px}[data-cyber=yes] .lead>div{text-align:center}.packnote{font-size:12px}}
+

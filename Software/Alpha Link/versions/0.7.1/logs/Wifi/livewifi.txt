@@ -1,0 +1,11 @@
+PASS USB boot trigger and one-time local setup details
+PASS joined the specific open setup AP
+PASS DHCP, HTTP directions only, port 7125 closed
+PASS certificate pinned via USB and HTTPS setup page matches release
+PASS bad PIN, wrong origin and malformed submission refused
+PASS 2.4 GHz scan, radio records 2
+PASS unreachable test network failed, browser endpoint available for retry
+PASS cancel accepted
+PASS temporary Wi-Fi profile removed
+PASS setup closed with previous settings
+PASS API available again on original network

@@ -1,0 +1,7 @@
+PASS panel and dashboard live, touch sensor detected, no motion source, review only, Klippy disconnected
+Native status {"firmware": "0.7.1", "api": "rust", "uptime_ms": 50089, "bridge_online": true, "link_age_ms": 4512, "store": "sd", "sd": {"state": "ready", "free": 124628992, "upload_limit": 115343360, "count": 0, "slots": 64}, "store_available": true, "upload_busy": false, "motion_source": "none", "mode": "review", "printing_enabled": false, "screen": 0, "theme": 0, "files": 0, "touch_adc": true, "heap": {"free": 131760, "minimum": 126652, "largest": 110592, "dma_largest": 110592}, "before_listener": {"free": 155256, "largest": 110592, "dma_largest": 110592}, "stack_free_min": {"ui": 3416, "link": 12264, "http": 5808, "upload": 10964}, "draw_us": 77495, "draw_max_us": 82740, "frames": 3, "bridge_sessions": 1}
+PASS Web, API and touch catalog empty, free space restored, linked Classic theme and 2 archived laptop files intact
+PASS installed OrcaSlicer preset matches release
+PASS firmware and source digests match build
+PASS original SD raw and archived image hashes verified
+PASS checked relative document links and absence of API key in logs, notes, HTML and JS

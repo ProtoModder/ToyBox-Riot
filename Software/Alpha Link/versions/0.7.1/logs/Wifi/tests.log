@@ -1,0 +1,13 @@
+   Compiling alpha_moon v0.7.1 ([local-path])
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.09s
+     Running unittests src\lib.rs (api\target\debug\build\alpha_moon/[digest]\out\alpha_moon-[digest].exe)
+running 8 tests
+test tests::ffi_layout ... ok
+test tests::flags_and_bounds ... ok
+test tests::local_card_survives_disconnect ... ok
+test tests::routes ... ok
+test tests::stale_store ... ok
+test tests::policy_across_adapters ... ok
+test form::tests::no_bad_commit ... ok
+test form::tests::fragmented_upload ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

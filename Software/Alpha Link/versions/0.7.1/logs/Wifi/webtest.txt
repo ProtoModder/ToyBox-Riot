@@ -1,0 +1,2 @@
+PASS Edge 390 unlock, scan, literal SSIDs, unsupported and open networks, validation, hidden UTF-8, retry, success and cancel
+PASS Edge 1180 unlock, scan, literal SSIDs, unsupported and open networks, validation, hidden UTF-8, retry, success and cancel

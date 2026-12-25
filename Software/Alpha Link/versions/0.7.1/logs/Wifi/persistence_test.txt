@@ -1,0 +1,2 @@
+harness.c
+PASS simulated NVS and station. Fresh boot, IP, link, SSID and security gates, save, readback, restart, low space, failed write and invalid data
