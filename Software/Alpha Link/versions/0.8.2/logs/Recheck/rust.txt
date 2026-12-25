@@ -1,0 +1,27 @@
+[private detail removed]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.06s
+     Running unittests src\lib.rs (test-target\0.8.2\debug\build\alpha_moon/[digest]\out\alpha_moon-[digest].exe)
+running 22 tests
+test factory::tests::panel_ffi ... ok
+[long identifier removed]
+test factory::tests::fault_retry_reset_and_unknown_do_not_replay ... ok
+test factory::tests::only_information_queries ... ok
+test factory::tests::reject_corrupt_reports_and_limits ... ok
+test factory::tests::no_synthetic_measurement_from_ack ... ok
+test factory::tests::signed_coordinates_and_changed_states ... ok
+test factory::tests::small_bounded_state ... ok
+test factory::tests::timer_and_disconnect ... ok
+test factory::tests::wrong_query_and_extra_data_never_publish ... ok
+test tests::ffi_layout ... ok
+test tests::flags_and_bounds ... ok
+test tests::job_status_is_read_only ... ok
+test tests::local_card_survives_disconnect ... ok
+test tests::routes ... ok
+test tests::policy_across_adapters ... ok
+test tests::stale_store ... ok
+test tests::status_never_invents_job_time ... ok
+test factory::tests::real_replies_at_every_boundary ... ok
+test form::tests::no_bad_commit ... ok
+[long identifier removed]
+test form::tests::fragmented_upload ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

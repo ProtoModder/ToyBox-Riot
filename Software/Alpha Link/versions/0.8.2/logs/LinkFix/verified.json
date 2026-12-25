@@ -1,0 +1,97 @@
+{
+  "initial": {
+    "firmware": "0.8.2",
+    "uptime_ms": 29727,
+    "bridge_online": true,
+    "touch_adc": true,
+    "monitor": {
+      "state": "live",
+      "samples": 29,
+      "stack_free": 9144,
+      "hotend_centi_c": 2297,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 0,
+      "acked": 0
+    },
+    "heap": {
+      "free": 98200,
+      "minimum": 68804,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "printing_enabled": false,
+    "upload_busy": false
+  },
+  "latest": {
+    "firmware": "0.8.2",
+    "uptime_ms": 36896,
+    "bridge_online": true,
+    "touch_adc": true,
+    "monitor": {
+      "state": "live",
+      "samples": 36,
+      "stack_free": 9080,
+      "hotend_centi_c": 2281,
+      "target_centi_c": 0,
+      "print_seconds": 0
+    },
+    "sd": {
+      "state": "ready",
+      "free": 118374400,
+      "upload_limit": 115343360,
+      "count": 2,
+      "slots": 64
+    },
+    "job": {
+      "state": "idle",
+      "kind": "none",
+      "percent": 0,
+      "elapsed": 0,
+      "remaining": null
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 0,
+      "acked": 0
+    },
+    "heap": {
+      "free": 98048,
+      "minimum": 62356,
+      "largest": 94208,
+      "dma_largest": 94208
+    },
+    "printing_enabled": false,
+    "upload_busy": false
+  },
+  "files": {
+    "sample_1": 3251336,
+    "sample_2": 2991243
+  },
+  "dashboard_monitor": {
+    "state": "live",
+    "hotend_centi_c": 2281,
+    "target_centi_c": 0,
+    "print_seconds": 0
+  },
+  "dashboard_version": "0.8.2"
+}

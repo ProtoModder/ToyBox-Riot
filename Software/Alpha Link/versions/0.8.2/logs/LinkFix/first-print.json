@@ -1,0 +1,19 @@
+{
+  "firmware": "0.8.2",
+  "confirmation": "The operator confirmed physical printing during the supervised cube retry.",
+  "job": {
+    "state": "running",
+    "kind": "print",
+    "percent": 4,
+    "elapsed": 282,
+    "remaining": 4058
+  },
+  "job_diagnostics": {
+    "reason": 0,
+    "first_fault": 0,
+    "plan_line": 3752,
+    "acked": 3740
+  },
+  "hotend_centi_c": 20984,
+  "target_centi_c": 21000
+}

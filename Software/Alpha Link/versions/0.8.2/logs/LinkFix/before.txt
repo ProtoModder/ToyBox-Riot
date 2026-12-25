@@ -1,0 +1,6 @@
+legacy.c
+Offline replay with captured G28 and G92 responses.
+case | primary shutdown writes | fallback writes | unconsumed bytes | final reason | simulated heater
+ack only | 1 | 0 | 0 | OK | off
+position + ack | 0 | 1 | 12 | CUT | off
+Reproduced on 0.8.1. The valid G92 leaves a pending acknowledgement, blocks the normal heater-off exchange and triggers CUT.

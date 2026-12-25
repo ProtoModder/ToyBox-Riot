@@ -1,0 +1,110 @@
+[
+  {
+    "uptime_ms": 117604,
+    "firmware": "0.8.2",
+    "monitor": {
+      "state": "temperature_only",
+      "samples": 118,
+      "stack_free": 8040,
+      "hotend_centi_c": 3458,
+      "target_centi_c": 21000,
+      "print_seconds": null
+    },
+    "job": {
+      "state": "heating",
+      "kind": "print",
+      "percent": 0,
+      "elapsed": 17,
+      "remaining": 4291
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 11,
+      "acked": 8
+    },
+    "screen": 7,
+    "bridge_online": true
+  },
+  {
+    "uptime_ms": 240861,
+    "firmware": "0.8.2",
+    "monitor": {
+      "state": "temperature_only",
+      "samples": 363,
+      "stack_free": 8040,
+      "hotend_centi_c": 20891,
+      "target_centi_c": 21000,
+      "print_seconds": null
+    },
+    "job": {
+      "state": "running",
+      "kind": "print",
+      "percent": 0,
+      "elapsed": 139,
+      "remaining": 4308
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 17,
+      "acked": 13
+    },
+    "screen": 7,
+    "bridge_online": true
+  },
+  {
+    "uptime_ms": 263796,
+    "firmware": "0.8.2",
+    "monitor": {
+      "state": "temperature_only",
+      "samples": 386,
+      "stack_free": 8040,
+      "hotend_centi_c": 21000,
+      "target_centi_c": 21000,
+      "print_seconds": null
+    },
+    "job": {
+      "state": "running",
+      "kind": "print",
+      "percent": 1,
+      "elapsed": 162,
+      "remaining": 4260
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 639,
+      "acked": 633
+    },
+    "screen": 7,
+    "bridge_online": true
+  },
+  {
+    "uptime_ms": 292981,
+    "firmware": "0.8.2",
+    "monitor": {
+      "state": "temperature_only",
+      "samples": 419,
+      "stack_free": 8040,
+      "hotend_centi_c": 21000,
+      "target_centi_c": 21000,
+      "print_seconds": null
+    },
+    "job": {
+      "state": "running",
+      "kind": "print",
+      "percent": 1,
+      "elapsed": 192,
+      "remaining": 4178
+    },
+    "job_diagnostics": {
+      "reason": 0,
+      "first_fault": 0,
+      "plan_line": 1175,
+      "acked": 1168
+    },
+    "screen": 7,
+    "bridge_online": true
+  }
+]
