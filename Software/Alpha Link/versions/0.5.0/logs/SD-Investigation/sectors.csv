@@ -1,0 +1,5 @@
+First LBA,Last LBA inclusive,Sectors,Byte length,Classification
+0,0,1,512,Partition table
+1,9,9,4608,All zero
+10,26441,26432,13533184,Mostly text matching G-code patterns
+26442,245759,219318,112290816,All FF

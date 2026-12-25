@@ -1,0 +1,10 @@
+PASS RAM diagnostic image [digest]
+PASS RAM region 3ff80000 bytes 28
+PASS RAM region 3ffb0000 bytes 31948
+PASS RAM region 3ffba570 bytes 432
+PASS RAM region 40080000 bytes 90148
+PASS entry in IRAM
+PASS pure RAM configuration
+PASS guarded read path, no linked SD write/erase, SPI flash, NVS, Wi-Fi, OTA or UART motion API
+PASS unique USB bridge 1A86:7523 [local]
+PASS Alpha Link 0.5.0 idle on Home, review mode

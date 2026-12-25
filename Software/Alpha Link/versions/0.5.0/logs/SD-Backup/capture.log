@@ -1,0 +1,123 @@
+[time] PASS RAM diagnostic image [digest]
+[time] PASS RAM region 3ff80000 bytes 28
+[time] PASS RAM region 3ffb0000 bytes 32100
+[time] PASS RAM region 3ffc9620 bytes 432
+[time] PASS RAM region 40080000 bytes 94220
+[time] PASS entry in IRAM
+[time] PASS pure RAM configuration
+[time] PASS guarded read path, no linked SD write/erase, SPI flash, NVS, Wi-Fi, OTA or UART motion API
+[time] PASS unique USB bridge 1A86:7523 [local]
+[time] PASS Alpha Link 0.5.0 idle on Home, review mode
+[time] PASS new local destination with sufficient free space
+[time] PASS unused checkpoint file
+[time] PASS exact ESP32 rev 1, built-in ROM loader
+[time] PASS device previously verified in standard boot mode
+[time] W (12289) boot: Unicore bootloader
+[time] SDRO BEGIN pure RAM read-only imaging
+[time] SDRO memory SD slot=1 width=1 kHz=20000 CSD=0 sectors=245760 block=512
+[time] SDRO MID=3 OID=5344 product=SS04G revision=80 date=103
+[time] SDRO heap before=224792 after=224220 delta=572 excludes static buffers
+[time] SDRO first 8 sectors repeat identical
+[time] SDRO READY SS04G 245760 x 512
+[time] PASS matching card, capacity, partition and initial duplicate reads
+[time] Retry P 0 short USB reply 65534 of 65536
+[time] Retry P 0 short USB reply 65534 of 65536
+[time] Reduced UART speed to 921600
+[time] Retry P 0 short USB reply 65534 of 65536
+[time] Retry P 0 short USB reply 65534 of 65536
+[time] Retry P 0 short USB reply 65534 of 65536
+[time] Returning to installed application by hardware reset
+[time] rst:0x1 (POWERON_RESET),boot:0x1b (SPI_FAST_FLASH_BOOT)
+[time] load:0x3fff0018,len:4
+[time] load:0x3fff001c,len:1192
+[time] load:0x40078000,len:11516
+[time] load:0x40080400,len:6388
+[time] entry 0x400806b4
+[time] Alpha Cyber | READY | printing disabled
+[time] Alpha Cyber | NET 1 | printing disabled
+[time] Alpha Cyber | ADC 1
+[time] Alpha Cyber | NET 2 | printing disabled
+[time] PASS Alpha Link 0.5.0 confirmed via fresh check-in, review mode, touch sensor, appearance preserved
+[time] PASS RAM diagnostic image [digest]
+[time] PASS RAM region 3ff80000 bytes 28
+[time] PASS RAM region 3ffb0000 bytes 32100
+[time] PASS RAM region 3ffc9620 bytes 432
+[time] PASS RAM region 40080000 bytes 94232
+[time] PASS entry in IRAM
+[time] PASS pure RAM configuration
+[time] PASS guarded read path, no linked SD write/erase, SPI flash, NVS, Wi-Fi, OTA or UART motion API
+[time] PASS unique USB bridge 1A86:7523 [local]
+[time] PASS Alpha Link 0.5.0 idle on Home, review mode
+[time] PASS new local destination with sufficient free space
+[time] PASS unused checkpoint file
+[time] PASS exact ESP32 rev 1, built-in ROM loader
+[time] PASS device previously verified in standard boot mode
+[time] W (12327) boot: Unicore bootloader
+[time] SDRO BEGIN pure RAM read-only imaging
+[time] SDRO memory SD slot=1 width=1 kHz=20000 CSD=0 sectors=245760 block=512
+[time] SDRO MID=3 OID=5344 product=SS04G revision=80 date=103
+[time] SDRO heap before=224792 after=224220 delta=572 excludes static buffers
+[time] SDRO first 8 sectors repeat identical
+[time] SDRO READY SS04G 245760 x 512
+[time] PASS matching card, capacity, partition and initial duplicate reads
+[time] PASS two 64 KiB all-byte link tests, baud 1500000
+[time] PASS first received block matches SD partition geometry
+[time] Image 1/1920 verified blocks, 0.06 MiB, elapsed 0.5s
+[time] Image 16/1920 verified blocks, 1.00 MiB, elapsed 7.7s
+[time] Image 64/1920 verified blocks, 4.00 MiB, elapsed 30.7s
+[time] Retry R 109 short USB reply 65340 of 65536
+[time] Image 128/1920 verified blocks, 8.00 MiB, elapsed 64.5s
+[time] Image 192/1920 verified blocks, 12.00 MiB, elapsed 95.2s
+[time] Image 208/1920 verified blocks, 13.00 MiB, elapsed 102.5s
+[time] Image 256/1920 verified blocks, 16.00 MiB, elapsed 104.8s
+[time] Image 512/1920 verified blocks, 32.00 MiB, elapsed 117.3s
+[time] Image 768/1920 verified blocks, 48.00 MiB, elapsed 129.8s
+[time] Image 1024/1920 verified blocks, 64.00 MiB, elapsed 142.3s
+[time] Image 1280/1920 verified blocks, 80.00 MiB, elapsed 154.8s
+[time] Image 1536/1920 verified blocks, 96.00 MiB, elapsed 167.4s
+[time] Image 1792/1920 verified blocks, 112.00 MiB, elapsed 179.9s
+[time] Image 1920/1920 verified blocks, 120.00 MiB, elapsed 186.1s
+[time] PASS full raw file saved, 245760 sectors
+[time] Re-read 1/1920 verified blocks, 0.06 MiB, elapsed 0.6s
+[time] Re-read 16/1920 verified blocks, 1.00 MiB, elapsed 1.2s
+[time] Re-read 64/1920 verified blocks, 4.00 MiB, elapsed 3.2s
+[time] Re-read 128/1920 verified blocks, 8.00 MiB, elapsed 5.9s
+[time] Re-read 192/1920 verified blocks, 12.00 MiB, elapsed 8.6s
+[time] Re-read 208/1920 verified blocks, 13.00 MiB, elapsed 9.2s
+[time] Re-read 256/1920 verified blocks, 16.00 MiB, elapsed 11.2s
+[time] Re-read 512/1920 verified blocks, 32.00 MiB, elapsed 22.0s
+[time] Re-read 768/1920 verified blocks, 48.00 MiB, elapsed 32.7s
+[time] Re-read 1024/1920 verified blocks, 64.00 MiB, elapsed 43.4s
+[time] Re-read 1280/1920 verified blocks, 80.00 MiB, elapsed 54.1s
+[time] Re-read 1536/1920 verified blocks, 96.00 MiB, elapsed 64.8s
+[time] Re-read 1792/1920 verified blocks, 112.00 MiB, elapsed 75.5s
+[time] Re-read 1920/1920 verified blocks, 120.00 MiB, elapsed 80.9s
+[time] PASS all 1920 reverse-read SD hashes match local disk. SHA256 [digest]
+[time] SDRO cmd=0 issued=1
+[time] SDRO cmd=2 issued=1
+[time] SDRO cmd=3 issued=1
+[time] SDRO cmd=5 issued=1
+[time] SDRO cmd=6 issued=1
+[time] SDRO cmd=7 issued=1
+[time] SDRO cmd=8 issued=1
+[time] SDRO cmd=9 issued=1
+[time] SDRO cmd=13 issued=61460
+[time] SDRO cmd=16 issued=1
+[time] SDRO cmd=18 issued=61458
+[time] SDRO cmd=41 issued=3
+[time] SDRO cmd=51 issued=2
+[time] SDRO cmd=55 issued=7
+[time] SDRO END sectors_read=491664 suppressed_io_reset=1 denied=0
+[time] Returning to installed application by hardware reset
+[time] rst:0x1 (POWERON_RESET),boot:0x1b (SPI_FAST_FLASH_BOOT)
+[time] load:0x3fff0018,len:4
+[time] load:0x3fff001c,len:1192
+[time] load:0x40078000,len:11516
+[time] load:0x40080400,len:6388
+[time] entry 0x400806b4
+[time] Alpha Cyber | READY | printing disabled
+[time] Alpha Cyber | NET 1 | printing disabled
+[time] Alpha Cyber | ADC 1
+[time] Alpha Cyber | NET 2 | printing disabled
+[time] PASS Alpha Link 0.5.0 confirmed via fresh check-in, review mode, touch sensor, appearance preserved
+[time] PASS read-only backup and verification completed

@@ -1,0 +1,4 @@
+[1/4] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/copy.c.obj
+[2/4] Linking C static library esp-idf\main\libmain.a
+[3/4] Generating ld/sections.ld
+[4/4] Linking CXX executable sd_copy.elf

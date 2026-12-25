@@ -1,0 +1,2 @@
+PASS studio, filtering, browser favorites, preview, cancel, matching, independent assignment and responsive sizes
+PASS 24 independent mobile width checks and paired screenshots from the dashboard and WebAssembly renderer

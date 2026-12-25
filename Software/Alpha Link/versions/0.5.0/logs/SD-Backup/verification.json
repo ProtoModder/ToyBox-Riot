@@ -1,0 +1,11 @@
+{
+  "finished": "[time]",
+  "size": 125829120,
+  "sectors": 245760,
+  "sectorSize": 512,
+  "verifiedBlocks": 1920,
+  "blockSize": 65536,
+  "deviceSectorReads": 491664,
+  "card": "SS04G",
+  "verification": "Second physical read in reverse order. All block SHA-256 values compared to saved image."
+}

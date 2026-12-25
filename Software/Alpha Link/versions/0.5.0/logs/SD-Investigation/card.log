@@ -1,0 +1,83 @@
+PASS RAM diagnostic image [digest]
+PASS RAM region 3ff80000 bytes 28
+PASS RAM region 3ffb0000 bytes 31948
+PASS RAM region 3ffba570 bytes 432
+PASS RAM region 40080000 bytes 90148
+PASS entry in IRAM
+PASS pure RAM configuration
+PASS guarded read path, no linked SD write/erase, SPI flash, NVS, Wi-Fi, OTA or UART motion API
+PASS unique USB bridge 1A86:7523 [local]
+PASS Alpha Link 0.5.0 idle on Home, review mode
+PASS exact ESP32 rev 1, built-in ROM loader
+PASS device previously verified in standard boot mode
+W (11940) boot: Unicore bootloader
+SDRO BEGIN pure RAM, guarded SD reads, no mount
+SDRO memory SD slot=1 width=1 kHz=20000 CSD=0 sectors=245760 block=512
+SDRO MID=3 OID=5344 product=SS04G revision=80 date=103
+SDRO heap before=286340 after=285768 delta=572 excludes static buffers
+SDRO first 8 sectors repeat identical
+SDRO partition=1 id=c start=124 count=243590
+SDRO LBA=0 sig=1 type=none zero=293 ff=2 ascii=111 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=1 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=2 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=3 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=4 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=5 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=6 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=7 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=8 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=9 sig=0 type=none zero=512 ff=0 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=10 sig=0 type=none zero=0 ff=0 ascii=512 lf=20 G=0 M=4 N=0 comment=16 Gword=0
+SDRO LBA=11 sig=0 type=none zero=0 ff=0 ascii=512 lf=23 G=13 M=3 N=0 comment=2 Gword=13
+SDRO LBA=16 sig=0 type=none zero=0 ff=0 ascii=512 lf=18 G=18 M=0 N=0 comment=0 Gword=18
+SDRO LBA=20 sig=0 type=none zero=0 ff=0 ascii=512 lf=18 G=18 M=0 N=0 comment=0 Gword=18
+SDRO LBA=31 sig=0 type=none zero=0 ff=0 ascii=512 lf=19 G=16 M=2 N=0 comment=1 Gword=15
+SDRO LBA=32 sig=0 type=none zero=0 ff=0 ascii=512 lf=22 G=15 M=7 N=0 comment=0 Gword=15
+SDRO LBA=63 sig=0 type=none zero=0 ff=0 ascii=512 lf=17 G=14 M=2 N=0 comment=1 Gword=14
+SDRO LBA=64 sig=0 type=none zero=0 ff=0 ascii=512 lf=20 G=16 M=4 N=0 comment=0 Gword=16
+SDRO LBA=128 sig=0 type=none zero=0 ff=0 ascii=512 lf=17 G=15 M=2 N=0 comment=1 Gword=15
+SDRO LBA=256 sig=0 type=none zero=0 ff=0 ascii=512 lf=17 G=17 M=0 N=0 comment=0 Gword=17
+SDRO LBA=512 sig=0 type=none zero=0 ff=0 ascii=512 lf=20 G=17 M=2 N=0 comment=1 Gword=17
+SDRO LBA=1024 sig=0 type=none zero=0 ff=0 ascii=512 lf=15 G=15 M=0 N=0 comment=0 Gword=15
+SDRO LBA=2048 sig=0 type=none zero=0 ff=0 ascii=512 lf=16 G=13 M=2 N=0 comment=1 Gword=13
+SDRO LBA=4096 sig=0 type=none zero=0 ff=0 ascii=512 lf=14 G=14 M=0 N=0 comment=0 Gword=13
+SDRO LBA=8192 sig=0 type=none zero=0 ff=0 ascii=512 lf=16 G=16 M=0 N=0 comment=0 Gword=16
+SDRO LBA=16384 sig=0 type=none zero=0 ff=0 ascii=512 lf=13 G=13 M=0 N=0 comment=0 Gword=13
+SDRO LBA=32768 sig=0 type=none zero=0 ff=512 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=65536 sig=0 type=none zero=0 ff=512 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=131072 sig=0 type=none zero=0 ff=512 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=204800 sig=0 type=none zero=0 ff=512 ascii=0 lf=0 G=0 M=0 N=0 comment=0 Gword=0
+SDRO LBA=124 sig=0 type=none zero=0 ff=0 ascii=512 lf=17 G=17 M=0 N=0 comment=0 Gword=17
+SDRO LBA=130 sig=0 type=none zero=0 ff=0 ascii=512 lf=16 G=16 M=0 N=0 comment=0 Gword=16
+SDRO timing pass=1 bytes=262144 batch=4096 us=129515
+SDRO timing pass=2 bytes=262144 batch=4096 us=129508
+SDRO final repeat identical
+SDRO cmd=0 issued=1
+SDRO cmd=2 issued=1
+SDRO cmd=3 issued=1
+SDRO cmd=5 issued=1
+SDRO cmd=6 issued=1
+SDRO cmd=7 issued=1
+SDRO cmd=8 issued=1
+SDRO cmd=9 issued=1
+SDRO cmd=13 issued=157
+SDRO cmd=16 issued=1
+SDRO cmd=17 issued=24
+SDRO cmd=18 issued=131
+SDRO cmd=41 issued=3
+SDRO cmd=51 issued=2
+SDRO cmd=55 issued=7
+SDRO END sectors_read=1072 suppressed_io_reset=1 denied=0
+Returning to installed application by hardware reset
+rst:0x1 (POWERON_RESET),boot:0x1b (SPI_FAST_FLASH_BOOT)
+load:0x3fff0018,len:4
+load:0x3fff001c,len:1192
+load:0x40078000,len:11516
+load:0x40080400,len:6388
+entry 0x400806b4
+Alpha Cyber | READY | printing disabled
+Alpha Cyber | NET 1 | printing disabled
+Alpha Cyber | ADC 1
+Alpha Cyber | NET 2 | printing disabled
+PASS Alpha Link 0.5.0 confirmed via fresh check-in, review mode, touch sensor, appearance preserved
+PASS RAM diagnostic completed

@@ -1,0 +1,3 @@
+PASS all 49 assignments, restart persistence, 432-byte empty library frame and panel reports
+PASS invalid values, unexpected fields, cross-origin requests and legacy panel compatibility
+PASS fallback to Classic for unreadable preferences

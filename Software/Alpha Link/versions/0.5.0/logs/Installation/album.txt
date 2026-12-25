@@ -1,0 +1,1 @@
+PASS all 24 full-size offline comparison images and collection navigation

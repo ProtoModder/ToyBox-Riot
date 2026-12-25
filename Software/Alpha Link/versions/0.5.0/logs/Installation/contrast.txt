@@ -1,0 +1,1 @@
+49 palettes. Minimum RGB565 contrast on base and tile 5.26

@@ -1,0 +1,4 @@
+PASS paging, details, missing image, long name, offline state and reconnection
+PASS saved calibration validation and rejection of zero span
+PASS actual renderer, all pages, back buttons, targets and calibration
+PASS long hold, invalid calibration, cancel timeout, swapped and flipped axes
