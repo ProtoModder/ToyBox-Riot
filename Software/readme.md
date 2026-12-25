@@ -22,7 +22,9 @@ Look for a basic ("dumb") LCD and a separate ESP Wi-Fi module beside the control
 
 ### [03 / Smart LCD firmware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides)
 
-Custom firmware is in active development. Scope and release details are TBD. The Jailbreak guide does not establish compatibility with this layout.
+[Alpha Link](Alpha%20Link/README.md) documents 12 experimental versions for the ESP32 smart LCD with a separate HC32F460. [Stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) are filed separately.
+
+**Not ready for use.** Alpha Link was built and compiled with AI assistance. There is no public loader. The first physical print was stopped at 5% and heater shutdown verification remains open.
 
 ## OrcaSlicer
 

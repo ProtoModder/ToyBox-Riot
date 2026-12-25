@@ -1,0 +1,55 @@
+# How Alpha Link divides the work
+
+[Archive](README.md) · [Trial timeline](incident.md) · [Publication and checks](archive.md)
+
+> [!WARNING]
+> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The most recent physical test ended with an unresolved heater shutdown warning.
+
+## Four boundaries
+
+```mermaid
+flowchart LR
+    O[OrcaSlicer] -->|file upload| H[ESP32 HTTP service]
+    H --> R[Rust routes and response formatting]
+    H -->|verified file transactions| D[LCD board SD card]
+    L[Laptop dashboard] <-->|appearance, files and status| H
+    D --> J[Local job reader]
+    T[Touchscreen] -->|operator confirmation| J
+    J --> U[UART owner]
+    U <-->|serial commands and reports| M[Factory motion controller]
+    U -->|samples and job state| T
+```
+
+This depicts the late experimental builds. In 0.3.0–0.5.0 the laptop received the upload. In 0.6.x the LCD handled discovery while the laptop stored the file. In 0.7.0 the SD slot took over file storage. Only the final two versions contain the supervised job stream.
+
+### Display and input
+
+The driver configures a 320 × 240 display. In the late [panel code](versions/0.8.2/source/src/panel.c), display selection uses GPIO0, data/command GPIO5, clock GPIO12, MOSI GPIO22, backlight GPIO23, touch selection GPIO32 and MISO GPIO39. The LCD and touch devices share SPI. The software configures 20 MHz for the LCD and 2 MHz for touch. These are values in the tested code, not a verified schematic or a wiring guide.
+
+The [UI](versions/0.8.2/source/src/ui.c) owns page transitions and action confirmation. The [print screen](versions/0.8.2/source/src/print_screen.h) renders an immutable view of the latest known job. Simulation can check target rectangles, formatting and transitions. It cannot measure physical alignment or establish whether a mechanical move succeeded.
+
+### File API
+
+The [Rust library](versions/0.8.2/source/api/src/lib.rs) and [C HTTP layer](versions/0.8.2/source/src/moon.c) share a fixed memory layout. Keep the C size checks and [Rust layout tests](versions/0.8.2/source/api/src/tests.rs) together. The reported service is a limited Moonraker-compatible subset. There is no Klipper host, general-purpose command console or full Moonraker implementation.
+
+| Surface | Meaning in the late builds |
+|---|---|
+| `/server/info` | Discovery and the limits of the subset |
+| `/server/files/roots`, `/server/files/list` | Storage visibility and records, dependent on store readiness |
+| `/server/files/metadata` | Lookup by the stored identity |
+| `/server/files/upload` | Multipart transfer and validation. Print and queue flags do not authorize a start. |
+| `/alpha/status` | UI, storage, controller and job snapshots. Version 0.8.2 adds fault provenance. |
+
+A client must distinguish an HTTP response, a stored file, a prepared selection, an active job and physical motion. Success at any one step leaves the others unproven.
+
+### Local storage and trust
+
+The [card implementation](versions/0.8.2/source/src/card.c) guards access to the LCD board’s store. Its available space, upload ceiling and 64 metadata slots are distinct limits. A download matching the original demonstrates byte preservation. It says nothing about whether the commands are appropriate for the machine.
+
+The original physical trial used one file with a whole-file identity and 794 block digests. The prepared plan differed from the original slicer submission. The two were kept as separate records. General G-code execution is outside the evidence here. The private job and generated identity table have been excluded.
+
+### Factory controller
+
+The [monitor](versions/0.8.2/source/src/monitor.c) owns the UART and publishes temperature and controller time. [Job control](versions/0.8.2/source/src/job.c) isolates user actions from progress updates. The [stream](versions/0.8.2/source/src/stream.h) keeps a single outstanding line and waits for explicit acknowledgement. The motion controller can queue accepted work, so accepted command count is not a position sensor.
+
+A future backend needs separate definitions for file readiness, homing state, active job, cancellation, heater demand and confirmed off. Keep the client contract independent of whether those facts came from the HC32 or another controller. A value that has not been measured must remain unknown. No alternate backend was validated here.
