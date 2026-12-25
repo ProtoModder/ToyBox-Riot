@@ -1,18 +1,22 @@
-![ToyBox-Riot · ProtoModder’s avatar, Proto · Alpha V1](docs/riot.svg)
+![ToyBox-Riot · ProtoModder’s avatar, Proto · Alpha](docs/riot.svg)
 
 # ToyBox-Riot
 
 **You bought the printer. You should own it.**
 
-ToyBox-Riot collects printable parts, hardware mods and setup guides for Toybox printers. We’re also developing custom firmware for a specific hardware revision. It isn’t ready to flash.
+ToyBox-Riot collects printable parts, hardware mods and setup guides for Toybox printers.
 
-## Alpha V1
+## Identify your hardware
 
-Want to slice your own parts on a Toybox Alpha V1? Start with the board under the printer. Keeping the factory controller and replacing it lead to different builds. The parts and firmware aren't interchangeable.
+**OctoPrint piggyback:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed.
+
+**Smart LCD revision:** Custom firmware is in active development. Scope and release details are TBD. The piggyback guide does not establish compatibility with this layout.
+
+**Replacement controller:** The Klipper build uses an SKR Pico instead of the original board.
 
 | What you want | Where to start | What’s been tried |
 | --- | --- | --- |
-| Keep the Toybox controls and try local printing | [Pi Zero 2 + OctoPrint](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) | Preliminary guide. Switching between workflows still needs testing. |
+| Try local printing with the basic LCD and separate ESP | [Pi Zero 2 + OctoPrint](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) | Preliminary guide. Switching between workflows still needs testing. |
 | Replace the controller and run Klipper | [SKR Pico + Pi Zero 2](Software/readme.md) | The original build ran Klipper. The sample config needs local setup. |
 | Print a mount or fit a larger spool | [Printable parts](3D%20Models/README.md) | Browse the adapter photos and pick the right insert style. |
 
@@ -20,7 +24,7 @@ Want to slice your own parts on a Toybox Alpha V1? Start with the board under th
 
 Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/ToyBox-Riot/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
 
-The guides cover the **Alpha V1**. A bracket that fits a V2 doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md) cover a specific controller, not a universal firmware download.
+A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Marlin notes](Software/readme.md) cover a specific controller, not a universal firmware download.
 
 ## From the bench
 

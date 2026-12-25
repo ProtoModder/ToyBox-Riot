@@ -4,6 +4,10 @@
 
 ## Factory board
 
+**OctoPrint piggyback:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed. This does not imply interchangeable firmware.
+
+**Smart LCD revision:** Custom firmware is in active development. Scope and release details are TBD.
+
 The [OctoPrint guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) describes the experimental Pi Zero 2 adapter. The [OrcaSlicer start](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end](OrcaSlicer%20Gcode/End%20Gcode.txt) snippets are not a full machine profile. Check coordinates, homing and temperatures against your machine before running any G-code.
 
 ## SKR Pico conversion
