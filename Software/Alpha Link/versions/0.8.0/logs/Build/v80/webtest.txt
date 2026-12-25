@@ -1,0 +1,4 @@
+PASS 1280 Hotend 19.8 °C Target Off Print time [time]
+PASS 390 Hotend 19.8 °C Target Off Print time [time]
+PASS simulated laptop connection failure clears all three readings
+PASS recovered on fresh data and no page errors

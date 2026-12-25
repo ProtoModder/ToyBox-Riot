@@ -1,0 +1,24 @@
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+fatal: not a git repository (or any of the parent directories): .git
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file [local-path]
+Loading defaults file [local-path]
+warning: unknown kconfig symbol 'VFS_SUPPORT_TERMIOS' assigned to 'n' in [local-path]
+warning: unknown kconfig symbol 'ESP_COREDUMP_ENABLE_TO_NONE' assigned to 'y' in [local-path]
+-- Compiler supported targets: xtensa-esp-elf
+-- App "alpha_observe" version: listen1
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Adding linker script [local-path]
+-- Components: app_update bootloader bootloader_support cxx efuse esp_app_format esp_bootloader_format esp_common esp_driver_gpio esp_driver_pcnt esp_driver_uart esp_hw_support esp_mm esp_partition esp_pm esp_ringbuf esp_rom esp_security esp_system esp_timer esptool_py freertos hal heap log main mbedtls newlib partition_table pthread soc spi_flash xtensa
+-- Component paths: [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path] [local-path]
+-- Configuring done
+-- Generating done
+-- Build files have been written to: [local-path]

@@ -1,0 +1,5 @@
+RAM:   [===       ]  27.0% (used 88388 bytes from 327680 bytes)
+Flash: [======    ]  60.7% (used 1192746 bytes from 1966080 bytes)
+Creating esp32 image...
+Successfully created esp32 image.
+========================= [SUCCESS] Took 10.74 seconds =========================

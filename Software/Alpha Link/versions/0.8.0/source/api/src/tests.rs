@@ -1,0 +1,168 @@
+use super::*;
+fn reply(op: u32, s: &Snapshot, e: Option<&Entry>) -> String {
+    let mut bytes = [0; 1024];
+    let mut b = Buffer {
+        dst: &mut bytes,
+        len: 0,
+    };
+    render(&mut b, op, s, e).unwrap();
+    str::from_utf8(&b.dst[..b.len]).unwrap().to_owned()
+}
+#[test]
+fn ffi_layout() {
+    assert_eq!(core::mem::size_of::<Snapshot>(), 144);
+    assert_eq!(core::mem::size_of::<Entry>(), 204);
+}
+#[test]
+fn policy_across_adapters() {
+    for source in [0, 1, 2, 9] {
+        let mut s = Snapshot {
+            source,
+            valid: 1,
+            store: 1,
+            ..Default::default()
+        };
+        let info = reply(INFO, &s, None);
+        assert_eq!(info.contains("\"klippy_connected\":true"), source == 2);
+        assert!(!info.contains("ready"));
+        assert!(reply(STATUS, &s, None).contains("\"printing_enabled\":false"));
+        for path in [
+            "/printer/print/start",
+            "/printer/gcode/script",
+            "/server/job_queue/job",
+            "/machine/reboot",
+        ] {
+            assert_eq!(route(true, path, true, 4), 403);
+        }
+        s.motion_age_ms = 5000;
+        assert!(reply(INFO, &s, None).contains("disconnected"));
+        assert!(reply(STATUS, &s, None).contains("\"motion_source\":\"none\""));
+    }
+}
+#[test]
+fn stale_store() {
+    for age_ms in [0, 19999, 20000, u32::MAX] {
+        let s = Snapshot {
+            age_ms,
+            store: 1,
+            ..Default::default()
+        };
+        assert_eq!(reply(ROOTS, &s, None).contains("gcodes"), age_ms < 20000);
+        assert_eq!(
+            reply(INFO, &s, None).contains("file_manager"),
+            age_ms < 20000
+        );
+        assert_eq!(
+            reply(STATUS, &s, None).contains("\"link_age_ms\":null"),
+            age_ms == u32::MAX
+        );
+    }
+}
+#[test]
+fn routes() {
+    for (p, n) in [
+        ("/server/info", INFO),
+        ("/alpha/status", STATUS),
+        ("/server/files/roots", ROOTS),
+        ("/server/files/list?root=gcodes", LIST),
+        ("/server/files/metadata?filename=ab.gcode", METADATA),
+    ] {
+        assert_eq!(route(false, p, true, 0), n);
+        assert_eq!(route(false, p, false, 0), if n > 2 { 401 } else { n });
+        assert_eq!(route(true, p, true, 2), 404);
+    }
+    let path = "/server/files/upload";
+    assert_eq!(route(true, path, false, 2), 401);
+    assert_eq!(route(true, path, true, 0), 411);
+    assert_eq!(route(true, path, true, MAX_BODY), UPLOAD);
+    assert_eq!(route(true, path, true, MAX_BODY + 1), 413);
+    for f in ["../x.gcode", "%2fxx.g", "/bad.g", "x?.g", "a\".g", ""] {
+        assert_eq!(
+            route(
+                false,
+                &format!("/server/files/metadata?filename={f}"),
+                true,
+                0
+            ),
+            400
+        );
+    }
+}
+#[test]
+fn flags_and_bounds() {
+    let s = Snapshot::default();
+    let mut e = Entry {
+        size: 99,
+        modified: 88,
+        layers: 3,
+        name: [0; 192],
+    };
+    e.name[..7].copy_from_slice(b"x.gcode");
+    let msg = reply(UPLOAD, &s, Some(&e));
+    assert_eq!(
+        msg,
+        r#"{"item":{"root":"gcodes","path":"x.gcode","modified":88,"size":99,"permissions":"r"},"action":"create_file","print_started":false,"print_queued":false}"#
+    );
+    let mut dst = [123; 8];
+    unsafe {
+        assert_eq!(alpha_render(UPLOAD, &s, &e, dst.as_mut_ptr(), 4), 0);
+    }
+    assert_eq!(dst[4..], [123; 4]);
+    e.name[0] = b'"';
+    unsafe {
+        assert_eq!(alpha_render(UPLOAD, &s, &e, dst.as_mut_ptr(), 8), 0);
+    }
+}
+
+#[test]
+fn local_card_survives_disconnect() {
+    let mut s = Snapshot {
+        sd: 2,
+        free: 9000000,
+        limit: 6000000,
+        age_ms: u32::MAX,
+        ..Default::default()
+    };
+    assert!(reply(STATUS, &s, None).contains("\"store\":\"sd\""));
+    assert!(reply(INFO, &s, None).contains("gcodes"));
+    assert!(reply(ROOTS, &s, None).contains("rwd"));
+    s.sd = 3;
+    s.store = 1;
+    s.age_ms = 0;
+    assert!(!reply(ROOTS, &s, None).contains("gcodes"));
+    for (p, auth, code) in [
+        ("/server/files/gcodes/x.gcode", 1, REMOVE),
+        ("/server/files/gcodes/x.gcode", 0, 401),
+        ("/server/files/gcodes/../file.gcode", 1, 403),
+        ("/printer/print/start", 1, 403),
+    ] {
+        assert_eq!(
+            unsafe { alpha_route(2, p.as_ptr(), p.len(), auth, 0) },
+            code
+        );
+    }
+}
+
+#[test]
+fn status_never_invents_job_time() {
+    for mode in 0..=4 {
+        let s = Snapshot {
+            monitor: mode,
+            temp: 1875,
+            target: 0,
+            seconds: 35,
+            upload_busy: 1,
+            ..Default::default()
+        };
+        let msg = reply(STATUS, &s, None);
+        assert_eq!(msg.contains("\"print_seconds\":35"), mode == 1);
+        assert_eq!(
+            msg.contains("\"hotend_centi_c\":1875"),
+            matches!(mode, 1 | 4)
+        );
+        assert!(
+            msg.contains("\"printing_enabled\":false")
+                && msg.contains("\"motion_source\":\"none\"")
+        );
+    }
+}

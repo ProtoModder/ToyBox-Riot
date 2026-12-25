@@ -1,0 +1,5 @@
+Reporting endstop status
+x_max: TRIGGERED
+y_max: TRIGGERED
+z_min: TRIGGERED
+ok P15 B31

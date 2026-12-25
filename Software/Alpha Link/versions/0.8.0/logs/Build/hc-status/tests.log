@@ -1,0 +1,45 @@
+   Compiling alpha_moon v0.7.1 ([local-path])
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
+     Running unittests src\lib.rs (target\debug\build\alpha_moon/[digest]\out\alpha_moon-[digest].exe)
+running 18 tests
+test factory::tests::no_synthetic_measurement_from_ack ... ok
+test factory::tests::reject_corrupt_reports_and_limits ... ok
+test factory::tests::fault_retry_reset_and_unknown_do_not_replay ... ok
+test factory::tests::only_information_queries ... ok
+[long identifier removed]
+test factory::tests::signed_coordinates_and_changed_states ... ok
+test factory::tests::small_bounded_state ... ok
+test factory::tests::real_replies_at_every_boundary ... ok
+test tests::ffi_layout ... ok
+test factory::tests::wrong_query_and_extra_data_never_publish ... ok
+test tests::flags_and_bounds ... ok
+test tests::local_card_survives_disconnect ... ok
+test tests::routes ... ok
+test tests::policy_across_adapters ... ok
+test tests::stale_store ... ok
+test form::tests::no_bad_commit ... ok
+[long identifier removed]
+test form::tests::fragmented_upload ... ok
+successes:
+---- factory::tests::small_bounded_state stdout ----
+Decoder size on host: 304 bytes
+successes:
+[long identifier removed]
+    factory::tests::fault_retry_reset_and_unknown_do_not_replay
+[long identifier removed]
+    factory::tests::no_synthetic_measurement_from_ack
+    factory::tests::only_information_queries
+    factory::tests::real_replies_at_every_boundary
+    factory::tests::reject_corrupt_reports_and_limits
+    factory::tests::signed_coordinates_and_changed_states
+    factory::tests::small_bounded_state
+    factory::tests::wrong_query_and_extra_data_never_publish
+    form::tests::fragmented_upload
+    form::tests::no_bad_commit
+    tests::ffi_layout
+    tests::flags_and_bounds
+    tests::local_card_survives_disconnect
+    tests::policy_across_adapters
+    tests::routes
+    tests::stale_store
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

@@ -1,0 +1,8 @@
+Firmware 0.8.0 state {'state': 'live', 'samples': 15, 'stack_free': 3944, 'hotend_centi_c': 1969, 'target_centi_c': 0, 'print_seconds': 0} screen 7 theme 39
+Samples 10 current C 19.69 timer 0
+Samples 20 current C 19.84 timer 0
+Samples 30 current C 19.53 timer 0
+Samples 40 current C 19.84 timer 0
+Samples 50 current C 19.37 timer 0
+Samples 60 current C 19.53 timer 0
+PASS fresh samples 60 window ms 58816 min monitor stack 3760
