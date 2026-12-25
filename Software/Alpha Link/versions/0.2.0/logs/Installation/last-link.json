@@ -1,0 +1,13 @@
+{
+  "count": 51,
+  "age": 2,
+  "recent": true,
+  "touch": {
+    "screen": "Touch test",
+    "taps": 43,
+    "targets": 4,
+    "custom": true,
+    "adc": true,
+    "step": null
+  }
+}

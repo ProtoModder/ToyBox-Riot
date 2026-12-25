@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Bridge · Device monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3ee;color:#133834;font:16px/1.55 system-ui}main{max-width:1020px;padding:4vw;margin:auto}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #b8cabc;padding-bottom:19px}b,small{font:700 13px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}header b{font-size:17px}em{border-radius:20px;font:600 13px system-ui;background:#ffe8ae;color:#6b4300;padding:7px 14px}h1{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1.6px;margin:30px 0 12px}p{margin:8px 0 18px}.hero{background:#113e36;color:#ecfcf1;border-radius:21px;padding:26px}.hero small{color:#aed7be}.hero h2{font-size:clamp(26px,4vw,39px);margin:8px 0;color:#d6f995;line-height:1.2}code{font-size:16px}section{padding:22px;border-radius:18px;background:white;border:1px solid #d3ded7;min-width:0}article{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}section .line,li{padding:11px 0;border-bottom:1px solid #e6ebe5}ul{list-style:none;padding:0;margin:6px 0;font-size:15px;overflow:auto;max-height:310px}time{font:14px monospace;color:#577369;margin-right:12px}footer{font-size:14px;color:#476660}strong{color:#156957}#gap{color:#904611} @media(max-width:650px){article{grid-template-columns:1fr}main{padding:18px}}
+button{border:0;border-radius:10px;padding:11px 15px;background:#156957;color:white;font:600 15px system-ui;cursor:pointer}button:hover{background:#113e36}button:focus-visible{outline:3px solid #9ba631;outline-offset:3px}button:disabled{opacity:.6}#sim{margin:16px 0}#sim li{display:flex;gap:14px}#sim strong{width:43px;flex-shrink:0}#sim ul:empty{display:none}.line strong{overflow-wrap:anywhere}#health div{font-variant-numeric:tabular-nums}#health strong{max-width:58%;text-align:right}#sim p{font-size:15px;margin:12px 0 0}#gap{max-width:60%;text-align:right}#sim .line{border:0;padding:0}
+</style><main><header><b>◈ Alpha Bridge</b><em>Diagnostic mode · No print commands</em></header>
+<h1>Device connection</h1><p>Alpha Link · Touchscreen diagnostics · Printing disabled</p>
+<div class="hero"><small id="listener">Checking listener</small><h2 id="state">Starting monitor</h2><div id="detail"></div></div>
+<article id="panel"><section><small>Display controller</small><div class="line">Check-ins<strong id="beacons">—</strong></div><div class="line">Last check-in<strong id="seen">—</strong></div>
+<div class="line">Screen<strong id="page">—</strong></div>
+<div class="line">Taps since boot<strong id="taps">—</strong></div>
+</section><section><small>Touch test</small>
+<div class="line">Sensor readings<strong id="adc">—</strong></div>
+<div class="line">Touch map<strong id="map">—</strong></div>
+<div class="line">Targets hit<strong id="targets">—</strong></div>
+<p id="hint"></p></section></article>
+<details><summary style="cursor:pointer">Factory protocol and simulator</summary><article><section>
+<small>Factory protocol</small><div class="line">WebSocket sessions<strong id="ws">—</strong></div><div class="line">DDP v1 handshakes<strong id="ddp">—</strong></div><div class="line">Heartbeats<strong id="ping">—</strong></div><div class="line">Last message<strong id="last">—</strong></div><div class="line">Last compatibility issue<strong id="gap">—</strong></div></section>
+<section><small>Recent events · Laptop time</small><ul id="events"></ul></section></article>
+<article id="health"><section><small>Live session</small>
+<div class="line">Registration<strong id="reg">—</strong></div>
+<div class="line">print_req_id<strong id="sub">—</strong></div>
+<div class="line">Last hardware report<strong id="reported">—</strong></div>
+</section><section><small>Device report · Current session only</small>
+<div class="line">Connected flag<strong id="flag">—</strong></div>
+<div class="line">Build number<strong id="build">—</strong></div>
+<div class="line">Filesystem version<strong id="spversion">—</strong></div></section></article>
+<section id="sim"><div class="line"><small>Offline simulation</small><button id="run" type="button">Run session test</button></div>
+<p id="summary" role="status">Exercise the client sequence with a fictional printer. This test uses no device, account or network connection to Toybox.</p><ul id="results"></ul></section>
+</details><footer style="margin-top:18px">The printer sends status only. Raw touch positions stay on the device. No print commands or motion controls.</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+async function refresh(){
+try{
+const d=await(await fetch('/status',{cache:'no-store'})).json()
+el('listener').textContent='Listening · '+d.listener
+el('state').textContent=d.ddp?'DDP connected':d.active?'WebSocket open':'Waiting for the printer'
+el('detail').textContent=d.ddp?'Monitoring messages. Registration and job delivery are unavailable.':d.active?'Waiting for the DDP handshake.':'Expected device · '+d.printer+' · No active session'
+el('beacons').textContent=d.link.count
+el('seen').textContent=d.link.last||'None'
+const ui=d.link.recent?d.link.touch:null
+el('page').textContent=ui?.screen||'—'
+el('taps').textContent=ui?.taps??'—'
+el('adc').textContent=ui?(ui.adc?'Signal detected':'Check sensor'):'—'
+el('map').textContent=ui?(ui.custom?'Calibrated':'Default'):'—'
+el('targets').textContent=ui?.screen==='Touch test'?ui.targets+' / 4':'—'
+el('hint').textContent=!ui?'Waiting for a touch-enabled controller.':ui.step?'Calibration target '+ui.step+' of 4.':ui.targets===4?'All four targets passed.':ui.screen==='Touch test'?'Tap each blue target on the display.':'Open Touch test on the physical screen.'
+if(!d.active && d.link.count){
+ el('state').textContent=d.link.recent?'Alpha Link active':'Alpha Link stale'
+ el('detail').textContent='Last local check-in '+d.link.age+' seconds ago · '+d.printer+' · No print controls'
+}
+for(const [key,name] of [['ws','WebSocket accepted'],['ddp','DDP v1 connected'],['ping','Heartbeat']])el(key).textContent=d.counts[name]||0
+el('last').textContent=d.last||'None';el('gap').textContent=d.gap||'None seen'
+const s=d.session,h=s?.health||{}
+el('reg').textContent=s?.registration_seen?'Blocked':s?'Not requested':'No active session'
+el('sub').textContent=s?(s.subscribed?'Ready · empty':'Waiting'):'—'
+el('reported').textContent=s?.report_time||'—'
+el('flag').textContent=typeof h.connected==='boolean'?(h.connected?'True':'False'):'—'
+for(const key of ['build','spversion'])el(key).textContent=h[key]??'—'
+el('events').replaceChildren(...d.events.map(([at,label])=>{let li=document.createElement('li'),t=document.createElement('time');t.textContent=at;li.append(t,label);return li}))
+}catch{el('state').textContent='Monitor unavailable';el('listener').textContent='Disconnected';el('detail').textContent='Last values may be stale.';document.querySelectorAll('#health strong').forEach(x=>x.textContent='—')}
+setTimeout(refresh,1800)
+}
+refresh()
+el('run').onclick=async()=>{
+ el('run').disabled=true;el('results').replaceChildren()
+ try{
+ const d=await(await fetch('/rehearsal',{cache:'no-store'})).json()
+ el('summary').textContent=d.passed+' of '+d.steps.length+' offline checks passed. This does not confirm a physical connection.'
+ for(const [name,ok] of d.steps){
+  const li=document.createElement('li'),mark=document.createElement('strong')
+  mark.textContent=ok?'Pass':'Fail';li.append(mark,name);el('results').append(li)
+ }
+ }catch{el('summary').textContent='Test unavailable. Check that the bridge is running.'}
+ finally{el('run').disabled=false}
+}
+</script></html>

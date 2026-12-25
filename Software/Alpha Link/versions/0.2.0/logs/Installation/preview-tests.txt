@@ -1,0 +1,2 @@
+PASS actual renderer, all pages, back buttons, targets and calibration
+PASS long hold, invalid calibration, cancel timeout, swapped and flipped axes

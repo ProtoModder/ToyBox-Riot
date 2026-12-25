@@ -1,0 +1,11 @@
+{"sample":1,"relative_s":0,"live":true,"screen":"Calibration","taps":21,"targets":0,"custom":false,"adc":true,"step":2}
+{"sample":2,"relative_s":5,"live":true,"screen":"Calibration","taps":23,"targets":0,"custom":false,"adc":true,"step":4}
+{"sample":3,"relative_s":7,"live":true,"screen":"Calibration","taps":24,"targets":0,"custom":false,"adc":true,"step":1}
+{"sample":4,"relative_s":9,"live":true,"screen":"Calibration","taps":25,"targets":0,"custom":false,"adc":true,"step":2}
+{"sample":5,"relative_s":11,"live":true,"screen":"Calibration","taps":26,"targets":0,"custom":false,"adc":true,"step":3}
+{"sample":6,"relative_s":13,"live":true,"screen":"Calibration","taps":27,"targets":0,"custom":false,"adc":true,"step":4}
+{"sample":7,"relative_s":14,"live":true,"screen":"Touch test","taps":28,"targets":0,"custom":true,"adc":true,"step":null}
+{"sample":8,"relative_s":18,"live":true,"screen":"Touch test","taps":29,"targets":1,"custom":true,"adc":true,"step":null}
+{"sample":9,"relative_s":20,"live":true,"screen":"Touch test","taps":30,"targets":2,"custom":true,"adc":true,"step":null}
+{"sample":10,"relative_s":22,"live":true,"screen":"Touch test","taps":31,"targets":3,"custom":true,"adc":true,"step":null}
+{"sample":11,"relative_s":24,"live":true,"screen":"Touch test","taps":32,"targets":4,"custom":true,"adc":true,"step":null}

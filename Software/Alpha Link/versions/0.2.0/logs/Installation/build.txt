@@ -1,0 +1,7 @@
+ - framework-espidf @ 3.50401.0 (5.4.1)
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Successfully created esp32 image.
+RAM:   [=         ]  12.2% (used 40140 bytes from 327680 bytes)
+Flash: [====      ]  38.5% (used 757462 bytes from 1966080 bytes)
+Successfully created esp32 image.
+======================== [SUCCESS] Took 114.79 seconds ========================
