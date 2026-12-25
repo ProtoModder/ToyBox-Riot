@@ -1,0 +1,2 @@
+PASS Edge 1280 display online, version, both presets and diagnostics links, fit, no JS failures
+PASS Edge 390 display online, version, both presets and diagnostics links, fit, no JS failures

@@ -1,0 +1,9 @@
+400973f8 A _iram_end
+40080000 A _iram_start
+[bytes] 00000535 T alpha_render
+[bytes] 000001e7 T alpha_route
+[bytes] 0000043c T app_main
+[bytes] 00000036 T esp_http_server_dispatch_event
+[bytes] 000001c2 t file_worker
+[bytes] 00000102 T moon_start
+[bytes] 00034800 d scenes

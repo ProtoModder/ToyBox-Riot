@@ -1,0 +1,13 @@
+[package]
+name = "alpha_moon"
+version = "0.6.1"
+edition = "2021"
+publish = false
+[lib]
+crate-type = ["staticlib"]
+doctest = false
+[profile.release]
+opt-level = "s"
+panic = "abort"
+codegen-units = 1
+lto = true

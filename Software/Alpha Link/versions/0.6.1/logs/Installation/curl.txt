@@ -1,0 +1,4 @@
+PASS Windows curl discovery, roots, native multipart upload of Orca CLI slice and metadata
+PASS dropped response after full body, exactly one stored record, no automatic retry
+PASS touchscreen acknowledged expected file count and newest ID with sensor online
+{'firmware': '0.6.1', 'api': 'rust', 'uptime_ms': 245687, 'bridge_online': True, 'link_age_ms': 516, 'store': 'laptop', 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 15, 'touch_adc': True, 'heap': {'free': 160668, 'minimum': 95736, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 181344, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 4680, 'link': 4948, 'http': 2780, 'upload': 2864}, 'draw_us': 77500, 'draw_max_us': 92875, 'frames': 19, 'bridge_sessions': 1}

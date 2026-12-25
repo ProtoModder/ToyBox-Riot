@@ -1,0 +1,14 @@
+theme 1 frame 5 ms 83.803 upload busy True ADC True
+theme 25 frame 6 ms 89.099 upload busy True ADC True
+theme 33 frame 7 ms 92.875 upload busy True ADC True
+theme 42 frame 8 ms 92.777 upload busy True ADC True
+theme 48 frame 9 ms 83.55 upload busy True ADC True
+theme 0 frame 10 ms 78.35 upload busy True ADC True
+theme 18 frame 11 ms 87.689 upload busy True ADC True
+theme 26 frame 12 ms 92.261 upload busy True ADC True
+theme 38 frame 13 ms 91.79 upload busy True ADC True
+theme 22 frame 14 ms 87.793 upload busy True ADC True
+theme 30 frame 15 ms 87.543 upload busy True ADC True
+theme 2 frame 16 ms 81.284 upload busy True ADC True
+median ms 87.793 max 92.875
+theme 0 frame 17 ms 81.077 upload busy True ADC True

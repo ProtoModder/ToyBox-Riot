@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Link · Review library</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121c;--card:#131f2d;--tile:#1d2c40;--line:#29394e;--white:#f2f7fc;--dim:#a6bcd3;--mint:#65edbd;--amber:#ffc069;--blue:#86caff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 "Segoe UI",system-ui,sans-serif}main,header>div{max-width:1260px;margin:auto;padding:0 4vw}header{background:#101b29;border-bottom:1px solid var(--line)}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:76px}.brand{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:700;letter-spacing:-.7px}.brand svg{width:36px}header small{border-left:1px solid var(--line);padding-left:18px;font-weight:500;letter-spacing:0}small,p,dt,time,.dim{color:var(--dim)}small,time{font-size:13px}main{padding-top:32px;padding-bottom:48px}h1,h2,p,h3{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px;overflow-wrap:anywhere}p{margin:4px 0}button,input{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:var(--tile);padding:9px 14px;min-height:40px}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--mint)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue)}button:disabled{opacity:.6}input{width:100%;background:var(--bg)}.pill{color:var(--amber);background:#392e21;display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}.online{color:var(--mint);background:#163b36}.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;margin-top:28px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0}aside{display:grid;gap:18px;align-content:start}dl{margin:12px 0 0}dl div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}dl div:last-child{border-bottom:none}dd{margin:0;font-weight:600;text-align:right}code,time{font-family:Consolas,monospace;font-size:14px}code{color:var(--blue);overflow-wrap:anywhere}.left{min-width:0}.tabbar{display:flex;gap:9px;margin:0 0 18px}.tabbar button{flex-shrink:0;border:0;color:var(--dim);background:transparent}.tabbar button[aria-selected=true]{background:#184349;color:var(--mint)}.empty{text-align:center;margin:36px 0 40px}.empty svg{width:150px;margin-bottom:10px}.empty h2{font-size:23px}.empty p{margin:6px auto 20px;max-width:390px}.file{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:15px;border-top:1px solid var(--line);padding:17px 0}.file>div:first-child,.file img{width:76px;height:76px;border-radius:12px;background:var(--tile);display:grid;place-items:center;color:var(--dim);font-size:13px}.file p{font-size:14px}.tag{color:var(--mint);font-size:13px;font-weight:600}.file button{font-size:13px}.fine{font-size:14px;margin-top:12px}.activity{padding:10px 0;display:flex;gap:12px;border-bottom:1px solid var(--line);font-size:14px}.activity:last-child{border:0;padding-bottom:0}.steps{border-top:1px solid var(--line);padding-top:18px;margin-top:12px}.steps summary{cursor:pointer;font-weight:650;color:var(--blue)}.steps p{margin:10px 0}ol{padding-left:19px;color:var(--dim)}li{margin:8px 0}.banner{color:var(--amber);margin:10px 0}.check{color:var(--mint)}.badge{color:var(--amber);font-size:13px}#notice:empty{display:none}.label{font-size:12px;color:var(--mint);letter-spacing:1.6px;font-weight:700;text-transform:uppercase}footer{padding-top:16px;color:var(--dim);font-size:13px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}}@media(max-width:670px){.card{padding:15px}main{padding-top:20px}.brand small{display:none}aside{grid-template-columns:1fr}.lead{align-items:flex-start;flex-direction:column}.tabbar{flex-wrap:wrap}.file{grid-template-columns:54px 1fr;gap:10px}.file>div:first-child,.file img{width:54px;height:54px}.file button{grid-column:2;justify-self:start}.brand{font-size:20px}.brand svg{width:28px}h1{font-size:28px}.pill{font-size:12px}}
+</style><link rel="stylesheet" href="/theme/theme.css"></head>
+<body><header><div><div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="#23877a" d="M1 24 20 14 39 24 20 34Z"/><path fill="#101b29" d="M1 17 20 7 39 17 20 27Z"/><path fill="#65edbd" d="M1 12 20 2 39 12 20 22Z"/></svg>Alpha Link <small>Toybox Alpha</small></div><div class="row tools"><button id="themes" aria-expanded="false" aria-controls="studio"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="9"/><circle cx="6.5" cy="10" r="1.1"/><circle cx="11" cy="6" r="1.1"/><circle cx="15.5" cy="10" r="1.1"/><path d="M7 16Q11 12 15 16"/></svg>Themes</button><span class="pill" id="online">Connecting</span></div></div></header>
+<section id="studio" hidden>
+ <div class="row top"><div><p class="label">Appearance</p><h1>Choose your theme</h1><p class="packnote">24 new cyberpunk designs &nbsp; / &nbsp; 49 themes in total</p></div><button id="cancel">Cancel</button></div>
+ <div class="edit-grid">
+  <div class="picker"><div id="filters" aria-label="Filter by collection"></div><div id="choices"></div></div>
+  <div class="inspector card">
+   <div id="dest" role="group" aria-label="Apply theme to"><button data-dest="both">Both</button><button data-dest="web">Dashboard</button><button data-dest="panel">Touchscreen</button></div>
+   <div class="row pickname"><h2 id="selection"></h2><button id="favorite" aria-label="Favorite theme">☆</button></div>
+   <img width="320" height="240" id="large" alt="Touchscreen preview with sample files">
+   <dl id="assign"><div><dt>Dashboard</dt><dd id="webLabel"></dd></div><div><dt>Touchscreen</dt><dd id="panelLabel"></dd></div></dl>
+   <p class="fine" id="help"></p>
+   <button id="apply">Apply theme</button><button id="try">Preview dashboard</button>
+   <p id="themeNote" class="fine" role="status"></p>
+  </div>
+ </div>
+</section>
+<div id="tryBar" hidden><b id="tryName"></b><button id="back">Back to themes</button></div>
+<main id="desk"><div class="row lead"><div><div class="label" id="designName">Local workspace</div><h1>Review library</h1><p>Browse OrcaSlicer files on this laptop and the printer display.</p></div><img id="emblem" width="216" height="76" alt="" hidden><span class="pill">USB bench · Printing disabled</span></div>
+<div class="layout"><div class="left"><section class="card"><div class="tabbar"><button id="active" aria-selected="true">Files</button><button id="hidden" aria-selected="false">Archived</button><input type="search" id="search" placeholder="Search filenames" aria-label="Search filenames"></div>
+<p id="notice" class="banner" role="status"></p><div id="list"></div>
+<template id="empty"><div class="empty"><svg viewBox="0 0 160 116" aria-hidden="true"><defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#365264"/></pattern></defs><rect width="160" height="116" fill="url(#dots)"/><path d="M20 77 80 48 140 77 80 108Z" fill="#184349" stroke="#268878"/><path d="M20 57 80 28 140 57 80 88Z" fill="#228778" stroke="#65edbd"/><path d="M20 37 80 8 140 37 80 68Z" fill="#65edbd"/><path d="M60 38 80 28 100 38 80 48Z" fill="#184349"/></svg><h2>Ready for your first file</h2><p>Send a sliced file directly from OrcaSlicer. Both upload options save it here for review.</p><button id="setup">Show connection settings</button></div></template>
+<details class="steps" id="steps"><summary>OrcaSlicer connection</summary>
+<ol>
+<li>Choose <strong>Alpha Moon - Review Only</strong>. The preset includes the local API key.</li>
+<li>Under <b>Moonraker (Klipper)</b>, test <code>http://192.0.2.20:7125</code>. Keep this laptop service running for storage.</li>
+<li>Choose <b>Upload</b> and the <b>gcodes</b> root. Send plain G-code with PNG or JPEG thumbnails for previews.</li>
+</ol>
+<p>The ESP32 receives the upload and saves it to this laptop. Printing is locked. If you choose Upload and Print, Orca may show a start error after saving. Check Files before sending again.</p>
+<p>For the direct laptop connection, choose <strong>Alpha Link - Review Only</strong> with OctoPrint at <code>http://127.0.0.1:8766</code>.</p>
+<p><a style="color:inherit" rel="noreferrer" target="_blank" href="http://192.0.2.20:7125/server/info">API information</a> · <a style="color:inherit" rel="noreferrer" target="_blank" href="http://192.0.2.20:7125/alpha/status">Live ESP32 memory and status</a></p>
+</details>
+</section><footer>Archiving hides an item on the display and keeps the original file on disk.</footer></div>
+<aside><section class="card"><div class="row"><h2>Touchscreen</h2><span class="tag" id="version"></span></div><dl id="metrics"></dl><p class="fine" id="cal"></p></section>
+<section class="card" id="currentLooks"><div class="row"><h2>Appearance</h2><button id="editLook">Edit</button></div><dl><div><dt>Dashboard</dt><dd id="webActive">Classic</dd></div><div><dt>Touchscreen</dt><dd id="panelActive">Classic</dd></div></dl><p class="fine" id="applied" role="status"></p></section>
+<section class="card"><h2>Recent activity</h2><div id="log"></div></section></aside></div></main>
+<script>
+const el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s
+function add(p,t,s,c){const n=document.createElement(t);if(c)n.className=c;n.textContent=s;p.append(n);return n}
+let archive=false,files=[],serial='',polling=false
+function show(){
+ const list=el('list'),q=el('search').value.toLowerCase()
+ list.replaceChildren()
+ const rows=files.filter(f=>f.archived===archive&&f.name.toLowerCase().includes(q))
+ set('active','Files  '+files.filter(f=>!f.archived).length);set('hidden','Archived  '+files.filter(f=>f.archived).length)
+ el('active').setAttribute('aria-selected',!archive);el('hidden').setAttribute('aria-selected',archive)
+ if(!rows.length){
+   if(q||archive)add(list,'p',q?'No matching files.':'No archived files.','empty')
+   else {list.append(el('empty').content.cloneNode(true));el('setup').onclick=()=>{el('steps').open=true;el('steps').scrollIntoView({block:'nearest'})}}
+ }
+ for(let f of rows){
+  let row=add(list,'article','','file')
+  if(f.preview){let img=add(row,'img','');img.alt='';img.src='/thumb/'+f.id;img.loading='lazy'}
+  else add(row,'div','G-code')
+  let data=add(row,'div','');add(data,'span',archive?'Archived':'Saved for review','tag')
+  add(data,'h3',f.name)
+  add(data,'p','Est. '+(f.duration||'—')+'  ·  '+(f.layers||'—')+' layers  ·  '+(f.filament||'—'))
+  add(data,'small',new Date(f.uploaded/1e6).toLocaleString()+'  ·  '+Math.ceil(f.size/1024)+' KB')
+  if(f.printIgnored)add(data,'div','Print request ignored','badge')
+  let btn=add(row,'button',archive?'Restore':'Archive')
+  btn.onclick=async()=>{btn.disabled=true;try{const r=await fetch('/files/'+f.id+'/'+(f.archived?'restore':'archive'),{method:'POST',headers:{'X-Api-Key':'example-only'}});if(!r.ok)throw Error();await poll()}catch{set('notice','Could not update the library. Check the connection.')}finally{btn.disabled=false}}
+ }
+}
+el('search').oninput=show;el('active').onclick=()=>{archive=false;show()};el('hidden').onclick=()=>{archive=true;show()}
+async function poll(){
+ if(polling)return
+ polling=true
+ try{
+  const r=await fetch('/status',{cache:'no-store',signal:AbortSignal.timeout(4000)});if(!r.ok)throw Error()
+  const d=await r.json(),l=d.link,t=l.touch||{}
+  window.refreshThemes?.(d)
+  set('notice',d.bench?'Bench tests are using a separate library. The usual files will return after testing.':'');set('online',l.recent?'Display online':'Display offline');el('online').className='pill'+(l.recent?' online':'')
+  set('version',l.version?'v'+l.version:'')
+  const m=el('metrics');m.replaceChildren()
+  for(let [k,v] of [['Printer',d.printer],['Last check-in',l.age==null?'Waiting':l.age+'s ago'],['Check-ins',l.count],['Screen',t.screen||'—'],['Files on display',t.received??'—'],['Touch sensor',!l.recent?'—':t.adc?'Detected':'Waiting'],['Touch map',!l.touch?'—':t.saved?'Saved':t.custom?'Session':'Default'],['Test targets',(t.targets||0)+' / 4']]){
+   let row=add(m,'div','');add(row,'dt',k);add(row,'dd',v)
+  }
+  set('cal',!l.recent?'Waiting for the display. Previous readings may be stale.':t.step?'Tap calibration target '+t.step+' of 4.':t.targets===4?'Touch test passed.':'Hold the display for two seconds to calibrate.')
+  const log=el('log');log.replaceChildren()
+  for(let [ts,msg] of d.events.slice(0,5)){let row=add(log,'div','','activity');add(row,'time',ts);add(row,'span',msg)}
+  let key=JSON.stringify(d.files.map(f=>[f.id,f.archived]))
+  if(serial!==key){serial=key;files=d.files;show()}
+ }catch{window.refreshThemes?.(null);set('notice','Laptop service unreachable. Retrying…');set('online','Service offline');el('online').className='pill'}
+ finally{polling=false}
+}
+poll();setInterval(poll,2500)
+</script><script src="/theme/theme.js"></script></body></html>

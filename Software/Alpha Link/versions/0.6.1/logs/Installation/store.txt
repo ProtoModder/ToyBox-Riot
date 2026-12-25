@@ -1,0 +1,3 @@
+PASS LAN endpoint requires panel origin, host, no browser origin, dedicated client
+PASS duplicates, checksum, late fields, identity, restart, metadata, visibility and print policy
+PASS full disk, busy store, invalid root, bad checksum, invalid names and bytes, no orphans

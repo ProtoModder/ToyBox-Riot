@@ -1,0 +1,4 @@
+PASS normal dashboard, legacy library, appearance, true ESP32 version, native roots/list and panel catalog, 2 original records, 0 active and 15 test records isolated
+Live status {'firmware': '0.6.1', 'api': 'rust', 'uptime_ms': 285420, 'bridge_online': True, 'link_age_ms': 3111, 'store': 'laptop', 'store_available': True, 'upload_busy': False, 'motion_source': 'none', 'mode': 'review', 'printing_enabled': False, 'screen': 0, 'theme': 0, 'files': 0, 'touch_adc': True, 'heap': {'free': 160488, 'minimum': 95736, 'largest': 110592, 'dma_largest': 110592}, 'before_listener': {'free': 181344, 'largest': 110592, 'dma_largest': 110592}, 'stack_free_min': {'ui': 4680, 'link': 4948, 'http': 2780, 'upload': 2864}, 'draw_us': 77474, 'draw_max_us': 92875, 'frames': 21, 'bridge_sessions': 2}
+PASS both presets present, exact native profile, OctoPrint compatibility service running
+PASS installed build and source match local build outputs, no preset key in diagnostic logs
