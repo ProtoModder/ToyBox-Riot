@@ -4,7 +4,9 @@
 
 ## Factory board
 
-**OctoPrint piggyback:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed. This does not imply interchangeable firmware.
+**Jailbreak mod (OctoPrint piggyback):** OctoPrint runs on a Raspberry Pi. No printer firmware changes or flashing are required.
+
+**Hardware:** Look for a basic (“dumb”) LCD and a separate ESP Wi-Fi module beside the factory controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work, but testing on both chips has not been confirmed. This does not imply interchangeable firmware.
 
 **Smart LCD revision:** Custom firmware is in active development. Scope and release details are TBD.
 
