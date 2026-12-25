@@ -1,52 +1,29 @@
-# **Project: I.M.P**
+![Toybox Riot Mod · ProtoModder · Alpha V1 field manual](docs/riot.svg)
 
-**Initial Modding Platform**
+# Toybox Riot Mod
 
----
+**You bought the printer. You should own it.**
 
-## **Introduction**
+Want to slice your own parts on a Toybox Alpha V1? Start with the board under the printer. Keeping the factory controller and replacing it lead to different builds. The parts and firmware aren't interchangeable.
 
-Welcome to **Project: I.M.P**, an open-source initiative to transform the Toybox Alpha V1 3D Printer into a versatile modding platform. This project explores hardware and firmware modifications to unlock the printer's full potential, empowering modders and tinkerers alike.  
+| What you want | Where to start | What’s been tried |
+| --- | --- | --- |
+| Keep the Toybox controls and try local printing | [Pi Zero 2 + OctoPrint](https://github.com/ProtoModder/Project-I.M.P/wiki/Toybox-Alpha-Jail-Break-Mod) | Preliminary guide. Switching between workflows still needs testing. |
+| Replace the controller and run Klipper | [SKR Pico + Pi Zero 2](Software/readme.md) | The original build ran Klipper. The sample config needs local setup. |
+| Print a mount or fit a larger spool | [Printable parts](3D%20Models/README.md) | Browse the adapter photos and pick the right insert style. |
 
-For an easier-to-digest and detailed breakdown of the project, visit the **[Wiki](https://github.com/ProtoModder/Project-Imp/wiki)**.
+## Before you take it apart
 
----
+Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/Project-I.M.P/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/Project-I.M.P/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
 
-## **Why Project: I.M.P?**
+The guides cover the **Alpha V1**. A bracket that fits a V2 doesn't establish that its wiring or firmware matches. Stock-board Klipper and Marlin are research topics, not supported firmware downloads.
 
-- 🚀 Unlock advanced features with custom firmware and hardware mods.  
-- 🛠️ Make the Toybox Alpha V1 a modder's dream while retaining compatibility with the V2's shared mechanical structure.  
-- 🌐 Build a community-driven resource for innovation and exploration.  
+## From the bench
 
----
+[Field manual](https://github.com/ProtoModder/Project-I.M.P/wiki) · [Build log](https://github.com/ProtoModder/Project-I.M.P/wiki/Completed%E2%80%90Task) · [Open work](https://github.com/ProtoModder/Project-I.M.P/wiki/to%E2%80%90do%E2%80%90list) · [Report a problem](https://github.com/ProtoModder/Project-I.M.P/issues)
 
-## **Getting Started**
+If you've tried a part, tell us which printer and board you used, what fit and what needed a file or a drill. [How to contribute](CONTRIBUTING.md).
 
-### 🔧 **First Steps**
-1. Visit the **[Wiki](https://github.com/ProtoModder/Project-Imp/wiki)** for detailed guides and technical documentation.  
-2. Check out the **[Jailbreak Mod](https://github.com/ProtoModder/Project-Imp/wiki/Toybox-Alpha-Jail-Break-Mod)** to get started with advanced slicing options like OctoPrint and OrcaSlicer.  
-3. Explore our resources and repositories to learn more about the hardware and firmware used in this project.
+Independent project by **ProtoModder**, not affiliated with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) for the original research and to the printer modding community. Some early documentation used AI assistance.
 
----
-
-## **Acknowledgments**
-
-A special thanks to **[tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info)** for their foundational work on the Toybox 3D Printer, which inspired this pursuit.  
-
-Additionally, this project is made possible by contributions from the 3D printing community and AI-powered brainstorming.  
-
----
-
-## **Get Involved**
-
-We welcome contributions and collaboration! Check out the **[Issues](https://github.com/ProtoModder/Project-Imp/issues)** or **[Pull Requests](https://github.com/ProtoModder/Project-Imp/pulls)** to join the development.  
-
----
-
-## **License**
-
-This project is licensed under the **GPL v3.0 License**. See the `LICENSE.md` file for more details.  
-
----
-
-Ready to dive in? Head over to the **[Wiki](https://github.com/ProtoModder/Project-Imp/wiki)** and start your modding journey! 🚀
+[GNU GPL v3](LICENSE). See the original notices in the bundled hardware references for third-party terms.
