@@ -20,7 +20,7 @@ The legacy text uses axis maxima. Both Marlin headers set X and Y maxima from th
 
 ## Which machine was tested?
 
-Earlier ToyBox-Riot notes reported a test on a GD32F303VET6. The [original project README](https://github.com/tuorum/Toybox-3D-Printer-Info/blob/7a8fcb488ad08ef759131c606cd70c5a31f163ba/README.md) and [controller wiki](https://github.com/tuorum/Toybox-3D-Printer-Info/wiki/Printer-Controller) mention different F103 and F303 parts. A build manifest connecting the controller image here to an exact chip, board and source revision is missing. The GD32 report cannot verify support for an STM32, or vice versa.
+Earlier ToyBox-Riot notes reported a test on a GD32F303VET6. The [original project README](../Tuorum/source/README.md) and [controller wiki](https://github.com/tuorum/Toybox-3D-Printer-Info/wiki/Printer-Controller) mention different F103 and F303 parts. A build manifest connecting the controller image here to an exact chip, board and source revision is missing. The GD32 report cannot verify support for an STM32, or vice versa.
 
 The [top](Toybox-Controller-Top.jpg) and [bottom](Toybox-Controller-Bottom.jpg) photographs are visual references. The [archived controller binary](Toybox-ALPHA-main-controller-firmeware.bin) has the same bytes as tuorum’s copy. The spelling in that filename is intentional. It is not a verified factory recovery image or an Alpha Link build.
 

@@ -7,7 +7,7 @@ ToyBox-Riot: mods and guides for Toybox printers.
 
 ## Which controller do you have?
 
-[Compare the board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [Controller and ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s 22 source files](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md)
+[Compare the board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [Controller and ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s research archive](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md)
 
 Check where the Wi-Fi module sits. Both a front-button printer with a separate radio and the ESP32 display model can have a touchscreen.
 

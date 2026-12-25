@@ -41,4 +41,4 @@ The [start G-code](OrcaSlicer%20Gcode/Start%20Gcode.txt) and [end G-code](OrcaSl
 - **Replacement Robin Nano.** [Compare the legacy text and both Marlin branches](OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md). The configurations disagree on dimensions, steps and serial speed. The board ID and serial connection matter.
 - **ESP32 display and HC32F460.** [Factory extracts](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) and [Alpha Link logs](Alpha%20Link/README.md) describe a different hardware path.
 
-The upstream source is pinned as an optional Git submodule. The [checkout and verification notes](OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#work-with-the-pinned-source) explain what a normal clone includes.
+The [bundled collection](OEM%20Hardware%20Resource%20Repos/Tuorum/files.md) includes 21 original files in Git clones and ZIP downloads. The full ESP12F flash capture is excluded for privacy. [Verify the files offline](OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#verify-the-bundled-files).

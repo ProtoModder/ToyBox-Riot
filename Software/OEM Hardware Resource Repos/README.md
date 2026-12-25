@@ -16,7 +16,7 @@ A touch panel alone does not identify an Alpha. Find the radio, the card slot an
 
 ## What is in this directory?
 
-- [Tuorum](Tuorum/README.md) connects [all 22 files](Tuorum/files.md) and the author’s wiki to the corresponding hardware. The submodule preserves the upstream project at a fixed revision.
+- [Tuorum](Tuorum/README.md) connects [all 22 files](Tuorum/files.md) and the author’s wiki to the corresponding hardware. The [local snapshot](Tuorum/source/) includes 21 original files. The full ESP12F capture is excluded for privacy.
 - [MKS Robin Nano V1 configuration notes](MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md) retain the original project paths for the configurations, controller photos and binary.
 - [Manufacturer reference collection](MKS-Robin-Nano-V1.X-master/) contains general MKS material. A matching board name is insufficient evidence for installing firmware.
 - [ESP32 and HC32F460](Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) contains three stock ESP32 application images. The HC32 record is a settings report. No complete controller recovery package is available.

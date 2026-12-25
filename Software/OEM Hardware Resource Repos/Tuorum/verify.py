@@ -1,78 +1,60 @@
-"""Verify the pinned source and retained controller copies. Read-only, offline, Python 3.9+."""
-from pathlib import Path, PurePosixPath
+"""Check the bundled tuorum snapshot in a Git checkout or an extracted ZIP. Python 3.9+."""
 from collections import Counter
+from hashlib import sha256
 import json
-import subprocess
+from pathlib import Path, PurePosixPath
 import sys
 
 HERE = Path(__file__).resolve().parent
-UPSTREAM = HERE / "upstream"
-ROOT = HERE.parents[2]
-LINK = UPSTREAM.relative_to(ROOT).as_posix()
+SOURCE = HERE / "source"
+OMITTED = "Wifi Module/toybox-wifimodule-esp12f-rom.bin"
 
 
-def need(condition, message):
+def check(condition, message):
     if not condition:
         raise ValueError(message)
 
 
-def git(path, *args):
-    data = subprocess.check_output(
-        ["git", "-C", str(path), *args], stderr=subprocess.PIPE
-    )
-    return data if args[0] == "cat-file" else data.rstrip(b"\n")
-
-
-def blobs(path, rev):
-    result = {}
-    for item in git(path, "ls-tree", "-rz", rev).split(b"\0"):
-        if not item:
-            continue
-        info, name = item.split(b"\t", 1)
-        mode, kind, oid = info.decode().split()
-        need(kind == "blob" and mode in ("100644", "100755"), "Unexpected upstream entry")
-        result[name.decode()] = oid
-    return result
+def local(root, name):
+    path = PurePosixPath(name)
+    check(not path.is_absolute() and ".." not in path.parts and "\\" not in name
+          and ":" not in name, f"Invalid path: {name}")
+    target = (root / path).resolve()
+    check(target.is_relative_to(root), f"Path outside snapshot: {name}")
+    return target
 
 
 def main():
-    data = json.loads((HERE / "inventory.json").read_text(encoding="utf-8"))
-    version = data["commit"]
-    need((UPSTREAM / ".git").exists(), "Initialize the upstream submodule first. See README.md.")
-    need(git(ROOT, "ls-files", "--stage", "--", LINK).split()[:2] ==
-         [b"160000", version.encode()], "ToyBox-Riot submodule pin differs")
-    need(git(ROOT, "config", "-f", ".gitmodules", "submodule.tuorum-info.url").decode()
-         == data["repository"], "Submodule URL differs")
-    need(git(UPSTREAM, "rev-parse", "HEAD").decode() == version, "Unexpected upstream HEAD")
-    need(not git(UPSTREAM, "status", "--porcelain"), "Local changes in upstream")
-    actual = blobs(UPSTREAM, version)
-    expected = {r["path"]: r["object"] for r in data["files"]}
-    need(len(data["files"]) == len(expected) and actual == expected, "Source inventory differs")
+    inventory = json.loads((HERE / "inventory.json").read_text(encoding="utf-8"))
+    rows = {row["path"]: row for row in inventory["files"]}
+    check(len(rows) == len(inventory["files"]) == 22, "Expected 22 unique source entries")
+    excluded = {name for name, row in rows.items() if row["included"] is False}
+    check(excluded == {OMITTED}, "Unexpected exclusion list")
+    expected = set(rows) - excluded
+    actual = {p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob("*") if p.is_file()}
+    check(expected == actual, f"Missing or extra files: {sorted(expected ^ actual)}")
     counts = Counter()
-    for record in data["files"]:
-        other = record["existing"]
-        status = "upstream"
-        if other:
-            path = PurePosixPath(other)
-            need(not path.is_absolute() and ".." not in path.parts, "Bad comparison path")
-            target = (HERE.parent / other).relative_to(ROOT).as_posix()
-            original = git(UPSTREAM, "cat-file", "blob", record["object"])
-            retained = git(ROOT, "cat-file", "blob", "HEAD:" + target)
-            if git(ROOT, "rev-parse", "HEAD:" + target).decode() == record["object"]:
-                status = "identical"
-            else:
-                need(original.replace(b"\r\n", b"\n") == retained.replace(b"\r\n", b"\n"),
-                     "Existing file differs beyond line endings: " + other)
-                status = "line-endings"
-        need(status == record["comparison"], "Comparison changed: " + record["path"])
-        counts[status] += 1
-    print(f"Verified {len(actual)} files at {version}")
-    print(f"{counts['identical']} identical, {counts['line-endings']} differing only in line endings,"
-          f" {counts['upstream']} available through the submodule")
+    for name in sorted(expected):
+        row = rows[name]
+        data = local(SOURCE, name).read_bytes()
+        check(len(data) == row["bytes"] and sha256(data).hexdigest() == row["sha256"],
+              f"Size or SHA-256 mismatch: {name}")
+        if row["existing"]:
+            # Git for Windows may translate line endings in the older directory.
+            other = local(HERE.parent, row["existing"]).read_bytes()
+            if name.endswith((".txt", ".h")):
+                data = data.replace(b"\r\n", b"\n")
+                other = other.replace(b"\r\n", b"\n")
+            check(data == other, f"Older controller reference differs: {name}")
+            counts["existing"] += 1
+    check(counts["existing"] == 8, "Expected eight older controller references")
+    print(f"Verified {len(expected)} bundled files against SHA-256.")
+    print("Checked 8 older controller files, allowing text line-ending differences.")
+    print("The full ESP12F capture is intentionally excluded.")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
-        sys.exit(str(error))
+    except (KeyError, OSError, TypeError, ValueError) as exc:
+        sys.exit(f"Verification failed: {exc}")

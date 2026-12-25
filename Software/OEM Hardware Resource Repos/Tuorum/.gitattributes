@@ -1,0 +1,2 @@
+# Preserve upstream bytes on Windows and in ZIP extracts.
+source/** -text

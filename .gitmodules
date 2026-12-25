@@ -1,3 +1,0 @@
-[submodule "tuorum-info"]
-	path = Software/OEM Hardware Resource Repos/Tuorum/upstream
-	url = https://github.com/tuorum/Toybox-3D-Printer-Info.git

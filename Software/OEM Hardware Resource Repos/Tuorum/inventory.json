@@ -6,134 +6,202 @@
     {
       "path": "Front-Cooling-Fan.jpg",
       "object": "bc419a7782a4d85041172d58db1f9f4ac843f558",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 1333465,
+      "sha256": "74ff6338c6a3e494f95cbe330d2b78501609097f39e3ac5b681af5510331da6e"
     },
     {
       "path": "Part-Cooling-Fan.jpg",
       "object": "35008ee653734fbc772b6094046b7e520bf9e5a5",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 917151,
+      "sha256": "f7dff1dc9158b960e3c25414a8ee5d3c175df9877ae88879ff2cf6512e3386c2"
     },
     {
       "path": "Printer Controller/MKS_Robin_Nano_V1/MKS_Marlin_2x/Configuration.h",
       "object": "d71d57985214de180d38505252c4f95009b2f8d5",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Marlin_2x/Configuration.h"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Marlin_2x/Configuration.h",
+      "included": true,
+      "bytes": 108360,
+      "sha256": "f696bba11d4aa95501a2d149813f2c3ce6b00e51987e0bc0d34c7a4115d8bc38"
     },
     {
       "path": "Printer Controller/MKS_Robin_Nano_V1/MKS_Marlin_2x/Configuration_adv.h",
       "object": "b60a0da712ba7dec79bf01beef00b930bb215de5",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Marlin_2x/Configuration_adv.h"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Marlin_2x/Configuration_adv.h",
+      "included": true,
+      "bytes": 168968,
+      "sha256": "94079553bef6e433e207b335f16f14a9fe8b851ba04dbb6cb28a2ce9691db71d"
     },
     {
       "path": "Printer Controller/MKS_Robin_Nano_V1/MKS_Robin_Nano_V1_old_firmware/robin_nano_cfg.txt",
       "object": "04f83628104a64b5977b71a4b6780cb84e723c57",
       "comparison": "line-endings",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Robin_Nano_V1_old_firmware/robin_nano_cfg.txt"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/MKS_Robin_Nano_V1_old_firmware/robin_nano_cfg.txt",
+      "included": true,
+      "bytes": 15022,
+      "sha256": "9f698dd64e463a440a73039e9c3f27b26e77d077bb2970069a2b5b4031a206ea"
     },
     {
       "path": "Printer Controller/MKS_Robin_Nano_V1/Marlin-2.1.2/Configuration.h",
       "object": "45cd6c1a22c56f08fcd50cc55984916043ff6dfc",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Marlin-2.1.2/Configuration.h"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Marlin-2.1.2/Configuration.h",
+      "included": true,
+      "bytes": 126939,
+      "sha256": "8adc82034dc6fd9fcfa36138730b1612dcc5f29983f1920a56ce673b8fe4dd85"
     },
     {
       "path": "Printer Controller/MKS_Robin_Nano_V1/Marlin-2.1.2/Configuration_adv.h",
       "object": "6bbe3a4d5a131cdd3ace2f9e482d98f797b4b553",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Marlin-2.1.2/Configuration_adv.h"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Marlin-2.1.2/Configuration_adv.h",
+      "included": true,
+      "bytes": 177454,
+      "sha256": "71c08708927768374c2178149f60c2acccce0bb7af67f554a3dff3a72fecadb9"
     },
     {
       "path": "Printer Controller/README.md",
       "object": "121e57f86080d671d48093698e50e3cfbd8c9954",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 137,
+      "sha256": "0a1ed7cb7c325f5f59430d7305d15eee9fe8309205f030f7f32329e4cc4b86aa"
     },
     {
       "path": "Printer Controller/Toybox-ALPHA-main-controller-firmeware.bin",
       "object": "09edc66969b26efe2a7dfee15459b9b3acce9415",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-ALPHA-main-controller-firmeware.bin"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-ALPHA-main-controller-firmeware.bin",
+      "included": true,
+      "bytes": 524288,
+      "sha256": "dad773443956590d94f3d156c61abbdfb1e3c4d03c60fdc70194669a00bb50b7"
     },
     {
       "path": "Printer Controller/Toybox-Controller-Bottom.jpg",
       "object": "38d4edf141866f59ce37eefd76e2e445d9f0dbe6",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-Controller-Bottom.jpg"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-Controller-Bottom.jpg",
+      "included": true,
+      "bytes": 395568,
+      "sha256": "45b26d94261f01814ad090d09617d1c523f851a2d25743c99bc6eab8118e8c61"
     },
     {
       "path": "Printer Controller/Toybox-Controller-Top.jpg",
       "object": "04207b732fa4b1fe2d64a9b5bbf4e1a45131c5c2",
       "comparison": "identical",
-      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-Controller-Top.jpg"
+      "existing": "MKS_Robin_Nano_V1 (Tuorum Repo)/Toybox-Controller-Top.jpg",
+      "included": true,
+      "bytes": 574117,
+      "sha256": "07da5615165182d9a6bcb567908964a00ad7074a535da2fa7bd8cb61dbea97bd"
     },
     {
       "path": "README.md",
       "object": "8c977f99d0d6aa3236189b5f3137737f207224bd",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 2253,
+      "sha256": "ef763406522e2cfa7c0aaa6da24f676645781be2d3d2799e535c763505bf3dae"
     },
     {
       "path": "Toybox print settings - from g-code log.txt",
       "object": "69668b167d9fa6b9cc700e385e59f795a5e3127b",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 7835,
+      "sha256": "e4e459f9e4360d1b51b7d653b1e3ea0a61db275fcb93f96ddff24495b73c3747"
     },
     {
       "path": "Toybox-gcode-list-2.txt",
       "object": "65767f41f6a84c87d688fa598285719789a877e2",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 12604,
+      "sha256": "2493c73aa1f03f57f3823b16e30de94cc756174f595b5cc6031d829c5c5ba26f"
     },
     {
       "path": "Wifi Module/ESP3D-3.x-configuration.h",
       "object": "2ccce0e7bc109ffc80f4945b1f2215bbe21b8b8b",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 7472,
+      "sha256": "b1d51fc3adbc25547d01acd76d7cd33c6d1a484e3bd60d2d8dc94996939d26d2"
     },
     {
       "path": "Wifi Module/README.md",
       "object": "86802f95f2f67635899ac3112d7ddf563651a093",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 1691,
+      "sha256": "7324d68b52dbe2d0642de3e0eefffd822b075d5c795b03f120e1cddd5ddab764"
     },
     {
       "path": "Wifi Module/Toybox-Wifi-Module-Bottom.jpg",
       "object": "9b73a587cf3031f06e6c46f1017a1f35149157e4",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 317663,
+      "sha256": "155cd05c26a21c7e8b48ec82295387c6cba15cb70519465a91315a11f5ebc9d4"
     },
     {
       "path": "Wifi Module/Toybox-Wifi-Module-Top.jpg",
       "object": "7e1ce9be3a6a3fc9bbb5e6970ca0f74fed35f1ef",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 445950,
+      "sha256": "aa15ffa9ac00ae412e2bb93e1faefa026dc72f48e0f89e2e984392bc797533e4"
     },
     {
       "path": "Wifi Module/toybox-wifimodule-esp12f-rom.bin",
       "object": "41a0eb4be76d8e1853bc67c6d6d8bb0af810ff42",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": false,
+      "bytes": 4194304,
+      "sha256": "78f64d779fb8964150308d0b5115cf8537faacf346bac36d5da7eefd10c099f0",
+      "reason": "Full device capture excluded for privacy"
     },
     {
       "path": "tb2.gcode",
       "object": "31a0df7b5081f0021bc9d0184d36881d398942a6",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 214501,
+      "sha256": "4366d3e0e8706ef8fc632508c972eb87ccff1aae89c19dec072aee225816a528"
     },
     {
       "path": "toybox-blank-sdcard.img.zip",
       "object": "d90972fae93f22b5e7f09b8a135cd5516076da46",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 122315,
+      "sha256": "8c8095f6e3ef65497b9a698ab28f92cf08b16c0d3a76908dbacd39ca6580ad3e"
     },
     {
       "path": "toybox.km",
       "object": "eb46d538b45acab7e8609fc4eb6a03f85f8a052d",
-      "comparison": "upstream",
-      "existing": null
+      "comparison": "no previous copy",
+      "existing": null,
+      "included": true,
+      "bytes": 4744,
+      "sha256": "00b6873c9bfcc61a94bea56c42ead563c8782915c2822d7ff417113d092e3a04"
     }
-  ]
+  ],
+  "snapshot_directory": "source"
 }
