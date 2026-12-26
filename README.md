@@ -34,7 +34,7 @@ Replace the factory controller with an SKR Pico. The original build used a Pi Ze
 
 **[Alpha Link 0.9.1](Software/Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Software/Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
 
-> **Research only.** The [20 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. [The 0.8.2 heater warning and later tests](Software/Alpha%20Link/incident.md#follow-up-tests) explain what remains unverified.
+> **Research only.** The [20 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. [The likely timing-related warning on 0.8.2 and later tests](Software/Alpha%20Link/incident.md#why-the-warning-was-likely-a-false-positive) explain what remains unverified.
 
 [![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Software/Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.1/media/README.md)
 

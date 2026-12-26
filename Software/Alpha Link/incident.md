@@ -30,6 +30,22 @@ Version 0.8.2 passed the previous failure point. A person observed physical prin
 | Two unavailable controller readings | A gap in telemetry | Peak temperature and electrical state during the gap |
 | Final sample 44.78 °C and idle | Observed cooling | Independent thermal protection, completed part and clean cancellation |
 
+### Why the warning was likely a false positive
+
+The operator canceled the print at 5%. The warning came **after** that stop request. A timing issue in the shutdown check best fits the evidence. There was no confirmed thermal runaway.
+
+The [0.8.2 cancellation path](versions/0.8.2/source/src/stream.h#L197-L209) cleared the hot state, requested heater-off and checked the first reply immediately after acknowledgment. It made the decision without waiting for a second drive reading. A nonzero drive reading with a zero target could trigger code 7, a fallback off request and code 10. The [panel](versions/0.8.2/source/src/print_screen.h#L190-L192) displayed **“Check heater power!”**
+
+The falling nozzle temperature was evidence of cooling. The [low-temperature check](versions/0.8.2/source/src/stream.h#L69-L81) required the hot state, which the cancellation path had already cleared.
+
+| Offline replay at 209.84 °C and zero target | First and final codes |
+|---|---|
+| Drive zero at first check | 0 and 0, canceled |
+| Drive 31 at first check, zero on the next poll | 7 and 10, warning retained |
+| Drive stayed at 31 | 7 and 10, warning retained |
+
+The replay used 31 as a simulated value. The original log omitted drive, so it cannot distinguish the last two cases. The [0.8.5 change](versions/0.8.5/source/src/stream.h#L151-L187) kept the immediate off request and first check. It added two timed rechecks only for an isolated early drive mismatch. The later hardware readings below show why that distinction mattered.
+
 ### How to read the diagnostics
 
 The [reason enum](versions/0.8.2/source/src/job.h) supplies the numbers. The plan line counts text lines, including comments. The acknowledgement counter includes accepted plan commands. Progress comes from slicer markers. Those three numbers need not agree.
