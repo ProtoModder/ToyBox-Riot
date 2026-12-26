@@ -1,0 +1,3 @@
+Installation record for 0.9.1-macros
+ESP32 display application update verified. Private installation identifiers, digests and deployment details withheld.
+The display reached READY and the local API started. This check does not establish physical motion.

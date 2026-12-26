@@ -1,0 +1,110 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
+#include <string.h>
+#define PREVIEW
+#undef min
+#undef max
+#include "../src/ui.c"
+#include "../src/slice.h"
+static MacroBank fixture;
+static unsigned panel_calls;
+void macro_snapshot(MacroBank *out){*out=fixture;}
+bool macro_matches(uint32_t rev,uint32_t crc){return rev==fixture.revision && crc==fixture.crc;}
+bool job_macro(uint32_t seq,const MacroBank *snap,unsigned slot,unsigned step){
+    assert(seq==job.seq && job.phase==JOB_IDLE && macro_valid(snap));
+    assert(slot<snap->count && step<snap->items[slot].count && macro_matches(snap->revision,snap->crc));
+    panel_calls++;return true;
+}
+static int action=-1;
+bool job_prepared(const char *id){return id && !strcmp(id,"0000000000000123");}
+bool job_command(unsigned a,uint32_t seq,const char *id){
+    assert(job.seq==seq && job_allowed(job.phase,a));
+    if(a==JOB_OPEN)assert(id && id[0]);
+    action=a;return true;
+}
+static uint32_t ms=600;
+static void click(int x,int y){
+ int ry=map.x0+(x*map.dx+318)/319,rx=map.y0+(y*map.dy+238)/239;
+ tick_ui(ms,1,rx,ry);tick_ui(ms+12,1,rx,ry);tick_ui(ms+30,0,0,0);assert(tick_ui(ms+50,0,0,0));
+ ms+=100;
+}
+static void dump(const char *name){
+ FILE *fp=fopen(name,"wb");assert(fp);
+ assert(fwrite((const void*)screen(),2,W*H,fp)==W*H);fclose(fp);
+}
+int main(int argc,char **argv){
+ preview();sdConnected=1;sdFree=118;
+ if(argc==5){
+    choose_theme(atoi(argv[1]));
+    for(int i=1;i<=60;i++){
+       int t;
+       if(scanf("%d",&t)!=1)break;
+       ui_readings((PrintView){MON_LIVE,t,atoi(argv[2]),0,atoi(argv[3]),i,0});
+    }
+    dump(argv[4]);return 0;
+ }
+ assert(page()==PRINT_STATUS);
+ for(int k=0;k<49;k++){
+  choose_theme(k);ui.screen=PRINT_STATUS;online(1);
+  ui_readings((PrintView){.state=MON_LOST});assert(!trend_count);screen();
+  if(k==39)dump("offline.raw");
+  for(int i=1;i<=61;i++)ui_readings((PrintView){MON_LIVE,1848+i%3*16,0,0,0,i,0});
+  assert(trend_count==60);screen();
+  if(k==39)dump("status.raw");if(k==0)dump("classic.raw");
+  for(int i=62;i<125;i++)ui_readings((PrintView){MON_LIVE,i<102?1800+(i-62)*463:20100+i%4*7,20500,90,3910,i,0});
+  screen();if(k==39)dump("test.raw");
+  ui_readings((PrintView){.state=MON_FAULT});assert(trend_count==0);screen();
+  ui_readings((PrintView){MON_TEMP,20523,20500,72,0,125,0});screen();
+  ui_readings((PrintView){MON_LIVE,-9999,99999,0,3599999,126,0});screen();
+  if(k==39)dump("max.raw");
+  click(60,204);click(168,206);click(259,208);assert(action==-1 && !confirming && !tools_prompt);
+  for(int i=127;i<187;i++)ui_readings((PrintView){MON_LIVE,20954+(i%9-6)*11,21000,78,1587,i,0});
+  JobView running={.phase=JOB_RUNNING,.seq=11,.source=SOURCE_LOCAL,.percent=37,.left=2721,.elapsed=1587,
+      .done=37000,.total=100000,.name="Alpha_OrcaCube_PLA.gcode"};
+  ui_job(running);screen();if(k==39)dump("running.raw");
+  click(159,210);assert(action==-1);
+  click(53,211);assert(action==JOB_PAUSE);action=-1;
+  running.phase=JOB_PAUSED;ui_job(running);if(k==39)dump("paused.raw");
+  click(48,204);assert(action==-1);click(157,212);assert(action==JOB_RESUME);action=-1;
+  click(261,204);assert(confirming);if(k==39)dump("cancel.raw");
+  click(89,202);assert(!confirming && action==-1);
+  click(261,204);click(231,204);assert(action==JOB_CANCEL);action=-1;
+  click(262,203);running.seq++;ui_job(running);assert(!confirming);
+  ui_job((JobView){.phase=JOB_IDLE});click(25,21);assert(page()==HOME);screen();
+  if(k==39)dump("menu.raw");
+  click(126,69);assert(page()==PRINT_STATUS);click(274,22);assert(page()==FILES);screen();
+  click(26,20);assert(page()==HOME);
+  click(249,122);assert(page()==NETWORK);click(30,23);assert(page()==HOME);
+  click(81,179);assert(page()==INFO);click(26,20);assert(page()==HOME);
+  click(217,175);assert(page()==TOUCH);click(26,20);assert(page()==HOME);
+  click(80,124);assert(page()==FILES);click(26,20);assert(page()==HOME);
+  ui.screen=DETAIL;strcpy(ui.file,"0000000000000123");catalog.detail=1;
+  strcpy(catalog.row[0].name,"Alpha_OrcaCube_PLA.gcode");strcpy(catalog.row[0].duration,"3176 KiB");
+  if(k==39)dump("detail.raw");
+  click(220,213);assert(arming && action==-1);if(k==39)dump("confirm.raw");
+  click(220,213);assert(action==-1);
+  ms+=1100;
+  click(60,203);assert(!arming && action==-1);
+  click(220,213);assert(arming);
+  ms+=1100;
+  click(221,209);assert(page()==PRINT_STATUS && action==JOB_START);
+  action=-1;catalog.detail=0;
+ }
+ char s[18];duration_label(s,0);assert(!strcmp(s,"00:00:00"));duration_label(s,3723);assert(!strcmp(s,"01:02:03"));
+ duration_label(s,3599999);assert(!strcmp(s,"999:59:59"));duration_label(s,3600000);assert(!strcmp(s,"999h+"));
+ temperature_label(s,1875);assert(!strcmp(s,"18.8"));
+ if(argc==2){
+    FILE *fp=fopen(argv[1],"rb");assert(fp);
+    JobView v={.phase=JOB_DONE,.source=SOURCE_SCAN,.percent=100,.name="Alpha_OrcaCube_PLA.gcode"};
+    SliceLine st={0};unsigned char b[4096];size_t n;
+    while((n=fread(b,1,sizeof(b),fp))){slice_feed(&st,&v,b,(unsigned)n);v.total+=(unsigned)n;}
+    fclose(fp);slice_feed(&st,&v,(const unsigned char*)"\n",1);
+    fprintf(stderr,"Bytes %u, seconds %u, M73 markers %u, flags %u\n",v.total,v.estimate,v.markers,v.flags);
+    assert(v.total==2991243 && v.estimate==4308 && v.markers==172 && v.flags==3);
+    v.done=v.total;strcpy(v.name,"OrcaCube_v2_PLA_1h12m.gcode");
+    choose_theme(39);ui.screen=PRINT_STATUS;ui_job(v);dump("checked.raw");
+ }
+ puts("PASS 49 themes, tap navigation, idle, active fixture, bounds, missing clock, stale history, disconnected, fault, numeric formatting, state-gated buttons, Cancel confirmation and stale identity.");
+ return 0;
+}
