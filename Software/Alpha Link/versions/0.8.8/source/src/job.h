@@ -1,0 +1,93 @@
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+// A job is identified by its SD record and an ephemeral sequence number.
+// Start and resume are distinct. No command or selection survives a reset.
+enum JobPhase {
+    JOB_IDLE, JOB_STARTING, JOB_HOMING, JOB_HEATING, JOB_RUNNING, JOB_PAUSING, JOB_PAUSED,
+    JOB_RESUMING, JOB_STOPPING, JOB_CANCELLED, JOB_DONE, JOB_ERROR
+};
+enum JobAction { JOB_OPEN, JOB_START, JOB_PAUSE, JOB_RESUME, JOB_CANCEL, JOB_CLEAR,
+    JOB_RELEASE, JOB_PREHEAT, JOB_FEED, JOB_RETRACT };
+enum JobReason {
+    WHY_OK, WHY_FILE, WHY_UNSUPPORTED, WHY_SIZE, WHY_BUSY, WHY_LOST,
+    WHY_RESPONSE, WHY_HOT, WHY_INVALID, WHY_TIMEOUT, WHY_CUT, WHY_HOME, WHY_COLD
+};
+enum { SOURCE_NONE, SOURCE_SCAN, SOURCE_LOCAL, SOURCE_MOTORS, SOURCE_FILAMENT };
+enum { TOOL_LOCKED, TOOL_READY, TOOL_FEED, TOOL_RETRACT, TOOL_MOVING };
+static inline bool is_tool(uint32_t src){
+    return src==SOURCE_MOTORS || src==SOURCE_FILAMENT;
+}
+// Filament service only. Keep the existing entry ceiling independent from
+// the movement window. All comparisons use unrounded centi-degrees.
+#define TOOL_TARGET_C 205
+#define TOOL_STRINGIFY_INNER(x) #x
+#define TOOL_STRINGIFY(x) TOOL_STRINGIFY_INNER(x)
+#define TOOL_TARGET_TEXT TOOL_STRINGIFY(TOOL_TARGET_C)
+enum {
+    TOOL_TARGET_CENTI=TOOL_TARGET_C*100, TOOL_START_MAX=20500,
+    TOOL_MOVE_MIN=20000, TOOL_MOVE_MAX=21000,
+    HOTEND_TRIP_CENTI_C=22000 // sampled fault threshold for both printing and manual service
+};
+_Static_assert(TOOL_MOVE_MIN < TOOL_TARGET_CENTI && TOOL_TARGET_CENTI < TOOL_MOVE_MAX &&
+               TOOL_MOVE_MAX < HOTEND_TRIP_CENTI_C,"filament temperature bounds");
+static inline bool tools_idle(int32_t temp,int32_t target,int32_t drive){
+    return temp>=500 && temp<HOTEND_TRIP_CENTI_C && !target && !drive;
+}
+static inline bool tool_move_temp(int32_t temp){
+    return temp>=TOOL_MOVE_MIN && temp<=TOOL_MOVE_MAX;
+}
+static inline bool tools_hot(int32_t temp,int32_t target){
+    return target==TOOL_TARGET_CENTI && tool_move_temp(temp);
+}
+enum { WARN_ZERO=1, WARN_LIMITS=2, WARN_TEMP=4 };
+// Monotonic uptime in ms, modulo 2^32. Age bounds local query time only.
+enum HeatChecks {
+    HEAT_LOW=1, HEAT_LIMIT=2, HEAT_TARGET=4, HEAT_DRIVE=8,
+    HEAT_DROP=16, HEAT_MISSING=32, HEAT_STALE=64, OFF_NO_ACK=128
+};
+typedef struct {
+    uint32_t checks,sample,at_ms,age_us;
+    int32_t temp,target,drive;
+} HeatCheck;
+typedef struct {
+    uint32_t request_ms,ack_ms,attempted;
+    HeatCheck prior,off;
+    // off always holds the decisive sample. Earlier observations survive.
+    uint32_t rechecks;
+    HeatCheck initial,intermediate;
+} Shutdown;
+typedef struct {
+    uint32_t phase, seq, elapsed, left, percent, done, total, reason;
+    uint32_t source, estimate, flags, markers;
+    uint32_t first_fault, plan_line;
+    uint32_t tool,tool_ms,tool_mm;
+    char name[72];
+    Shutdown shutdown;
+} JobView;
+JobView job_snapshot(void);
+bool job_command(unsigned action, uint32_t seq, const char *id);
+bool ui_job(JobView v);
+void job_init(void);
+bool job_progress(JobView v);
+void job_finish(JobView v);
+bool job_request(JobView *v,char *id);
+void job_close(JobView v);
+bool job_prepared(const char *id);
+bool job_scan_wait(JobView *v);
+static inline bool job_ended(unsigned p){
+    return p==JOB_DONE || p==JOB_CANCELLED || p==JOB_ERROR;
+}
+static inline bool job_allowed(unsigned p,unsigned action){
+    switch(action){
+        case JOB_RELEASE:case JOB_PREHEAT:
+        case JOB_START:case JOB_OPEN:return p==JOB_IDLE;
+        case JOB_FEED:case JOB_RETRACT:
+        case JOB_PAUSE:return p==JOB_RUNNING;
+        case JOB_RESUME:return p==JOB_PAUSED;
+        case JOB_CANCEL:return p>=JOB_STARTING && p<=JOB_RESUMING;
+        case JOB_CLEAR:return job_ended(p);
+        default:return false;
+    }
+}
