@@ -1,0 +1,114 @@
+#pragma once
+// Runs only in the UART owner's task. The panel can request one fixed
+// action at a time. Only the owner sends commands or verifies heater-off.
+enum { TOOL_PREHEAT_US=180000000, TOOL_SESSION_US=60000000 };
+
+static bool tool_line(JobView *j,const char *line){
+    if(send_line_mode(line,true))return true;
+    j->reason=WHY_RESPONSE;
+    return false;
+}
+static bool tool_move(JobView *j,Run *a,bool feed,int64_t until,bool *reset){
+    // The same absolute E mode as the cube. Require an actual E=0 report
+    // before using absolute distances. One short move can be in flight.
+    static const char *const forward[]={
+        "G1 E1 F120","G1 E2 F120","G1 E3 F120","G1 E4 F120","G1 E5 F120"};
+    static const char *const reverse[]={
+        "G1 E-1 F120","G1 E-2 F120","G1 E-3 F120","G1 E-4 F120","G1 E-5 F120"};
+    j->tool_mm=0;
+    for(unsigned i=0;i<5;i++){
+        if(cancelled() || esp_timer_get_time()>=until)return false;
+        int32_t t;
+        if(!read_heat(j,a,&t))return false;
+        if(!tools_hot(t,20000)){
+            // Drop the remainder of this tap. Never auto-resume a partial move.
+            if(*reset && !tool_line(j,"G92 E0"))return false;
+            *reset=false;
+            j->tool=TOOL_LOCKED;
+            job_progress(*j);
+            return true;
+        }
+        if(cancelled() || esp_timer_get_time()>=until)return false;
+        *reset=true;
+        if(!tool_line(j,feed?forward[i]:reverse[i]) || !tool_line(j,"M400"))return false;
+        j->done++;j->tool_mm++;
+    }
+    if(cancelled())return false;
+    if(!tool_line(j,"G92 E0"))return false;
+    *reset=false;
+    return true;
+}
+static void tool_session(JobView *j,Run *a,bool *reset){
+    if(cancelled() || !tool_line(j,"G21") || cancelled() || !tool_line(j,"M82") ||
+       cancelled() || !tool_line(j,"G92 E0") || cancelled())return;
+    a->heating=true;
+    if(!tool_line(j,"M104 S200"))return;
+    j->phase=JOB_HEATING;
+    job_progress(*j);
+    int32_t first=-1;
+    int64_t since=esp_timer_get_time(),until=0;
+    unsigned stable=0;
+    while(!cancelled()){
+        int32_t t;
+        if(!read_heat(j,a,&t))return;
+        int64_t now=esp_timer_get_time();
+        if(first<0)first=t;
+        if(!until && (now-since>=TOOL_PREHEAT_US ||
+           (now-since>20000000 && first<19500 && t<first+400))){
+            j->reason=WHY_TIMEOUT;return;
+        }
+        bool in_range=tools_hot(t,20000);
+        if(!in_range)stable=0;
+        else if(stable<4)stable++;
+        if(!until && stable==4){
+            until=now+TOOL_SESSION_US;
+            a->hot=true;
+            j->phase=JOB_RUNNING;
+        }
+        if(until && now>=until)return;
+        j->elapsed=(uint32_t)((now-a->begin)/1000000);
+        j->left=until?(uint32_t)((until-now+999999)/1000000):UINT32_MAX;
+        JobView input=job_snapshot();
+        if(input.seq!=j->seq || input.phase==JOB_STOPPING)return;
+        bool ready=until && stable==4 && until-now>=4000000;
+        if(ready && (input.tool==TOOL_FEED || input.tool==TOOL_RETRACT)){
+            bool fresh=(uint32_t)(now/1000)-input.tool_ms<700;
+            j->tool=TOOL_MOVING;
+            job_progress(*j);
+            if(fresh && !cancelled() && !tool_move(j,a,input.tool==TOOL_FEED,until,reset))return;
+            if(j->tool==TOOL_LOCKED)stable=0;
+            continue;
+        }
+        j->tool=ready?TOOL_READY:TOOL_LOCKED;
+        j->tool_ms=(uint32_t)(now/1000);
+        job_progress(*j);
+        wait_ms(until?140:360);
+    }
+}
+
+static void run_tool(JobView j){
+    Run a={.begin=esp_timer_get_time(),.filament=j.source==SOURCE_FILAMENT};
+    int32_t h[3];
+    bool reset=false;
+    if(query(115,h)!=1 || query(27,h)!=1 || !tool_line(&j,"M400") ||
+       query(105,h)!=1 || !tools_idle(h[0],h[1],h[2]) || (a.filament && h[0]>20500)){
+        if(!j.reason)j.reason=WHY_COLD;
+    }else if(!cancelled()){
+        if(a.filament)tool_session(&j,&a,&reset);
+        else if(j.source==SOURCE_MOTORS)tool_line(&j,"M84");
+        else j.reason=WHY_INVALID;
+    }
+    bool stop=cancelled();
+    j.first_fault=j.reason;
+    j.tool=TOOL_LOCKED;
+    if(a.heating){
+        j.phase=JOB_STOPPING;
+        job_progress(j);
+        shutdown_heat(&j,&a);
+    }
+    // On an interrupted step, heat-off takes precedence over zeroing E.
+    if(reset && !j.reason)tool_line(&j,"G92 E0");
+    if(!j.first_fault)j.first_fault=j.reason;
+    j.phase=j.reason?JOB_ERROR:stop?JOB_CANCELLED:JOB_DONE;
+    job_close(j);
+}
