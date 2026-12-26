@@ -30,6 +30,8 @@ The reported factory setup paired a Raspberry Pi host with a Super Mini motion b
 
 Look for the physical front button, a separate ESP8266 Wi-Fi controller and two sets of four mounting holes underneath. Both sets have screws. The secondary ventilation grille is present. Compare the [controller and ESP12F board photographs](Tuorum/README.md#identify-the-boards) with the actual unit.
 
+**[Original Jailbreak demo](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod#the-original-jailbreak-in-action).** ProtoModder confirmed that the printer in the video has a VET6 motion controller and a separate ESP8266. The front button and Wi-Fi layout match Gen 1. ProtoModder added the Raspberry Pi Zero 2 to run OctoPrint. The Beta shipped with a Pi.
+
 ### Gen 1.5
 
 The interface moved to an ESP32-WROOM paired with an HC32F460 motion controller. The enclosure retained the earlier tooling. The secondary ventilation grille remains and the second set of four mounting holes is empty.

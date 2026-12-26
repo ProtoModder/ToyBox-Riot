@@ -21,7 +21,15 @@ Check where the Wi-Fi module sits. Both a front-button printer with a separate r
 
 ### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) <img align="right" src="docs/register.svg" alt="">
 
-Basic LCD and a separate ESP Wi-Fi module beside the controller? Run OctoPrint on a Raspberry Pi. **No printer firmware changes required.** The guide is preliminary; switching between hosts still needs testing.
+**ProtoModder designed and installed the original Jailbreak** on a Toybox Alpha 1 with a **VET6 motion controller and a separate ESP8266 Wi-Fi module**. A Raspberry Pi Zero 2 under the display runs OctoPrint and sends G-code to the factory controller over USB. **No printer firmware changes required.**
+
+| Demo preview | Pi under the display | 3DBenchy at 20% |
+|:---:|:---:|:---:|
+| [<img src="docs/jailbreak/preview.gif" width="216" alt="Toybox printing, the Pi inside the case and OctoPrint reporting progress">](https://www.youtube.com/shorts/6WdmfVNmp5U) | [<img src="docs/jailbreak/pi-mount.jpg" width="216" alt="Pi Zero 2 on its mount beneath the display">](docs/jailbreak/pi-mount.jpg) | [<img src="docs/jailbreak/octoprint.jpg" width="216" alt="OctoPrint shows 3DBenchy printing at 20% after 9 minutes">](docs/jailbreak/octoprint.jpg) |
+
+[Watch the full 22 seconds on YouTube](https://www.youtube.com/shorts/6WdmfVNmp5U) · [Download the silent MP4](docs/jailbreak/original-jailbreak.mp4?raw=true) · [Read the build guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod)
+
+The front button and separate ESP8266 match the [Gen 1 layout](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#gen-1). Switching between the Toybox controls and OctoPrint still needs testing.
 
 ### [02 / Klipper](Software/readme.md) <img align="right" src="docs/register.svg" alt="">
 
@@ -71,7 +79,7 @@ Replace the factory controller with an SKR Pico. The original build used a Pi Ze
 
 Find mounts, adapters and spool-holder parts. Check fit and insert style before printing.
 
-The original Jailbreak build used a VET6 board. [Check the board markings and display layout](https://github.com/ProtoModder/ToyBox-Riot/wiki) before you order parts.
+[Check the board markings and display layout](https://github.com/ProtoModder/ToyBox-Riot/wiki) before you order parts for the Jailbreak build.
 
 ## Before you take it apart
 

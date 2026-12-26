@@ -18,7 +18,9 @@ The [Klipper example](Klipper%20Config/printer.cfg) is for a replacement BIGTREE
 
 **No printer firmware changes required.** OctoPrint runs on a Raspberry Pi alongside the original controller. Write OctoPi only to the Pi’s microSD card. The Pi Zero 2 adapter is experimental. Never let two hosts drive the printer at once.
 
-Look for a basic ("dumb") LCD and a separate ESP Wi-Fi module beside the controller. The original build used a VET6 board. With that layout, both GD32F303VET6 and STM32F303VET6 are expected to work for this mod. Testing on both chips has not been confirmed. That does not make their firmware interchangeable.
+[Watch ProtoModder’s original Jailbreak build](https://www.youtube.com/shorts/6WdmfVNmp5U) · [Download the 22-second demo](../docs/jailbreak/original-jailbreak.mp4?raw=true) (silent MP4). The video shows the Pi under the display and OctoPrint tracking a 3DBenchy print.
+
+ProtoModder confirmed the filmed build has a **VET6 motion controller and a separate ESP8266 Wi-Fi module**. Look for a basic LCD and compare the [Gen 1 layout](OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#gen-1). The VET6 suffix alone does not identify the exact chip. The mod is expected to work with GD32F303VET6 and STM32F303VET6 boards in this layout. Testing on both chips remains unconfirmed. Do not assume their firmware is interchangeable.
 
 <a name="03--smart-lcd-firmware"></a>
 <a name="alpha-link"></a>
