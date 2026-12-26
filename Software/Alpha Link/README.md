@@ -36,7 +36,7 @@ The 12 rows below correspond to distinct saved ESP32 builds, oldest first. Each 
 | [0.8.1](versions/0.8.1/README.md) | First supervised cube attempt | Stopped at 0% | [Source](versions/0.8.1/source/) · [45 records](versions/0.8.1/logs/README.md) |
 | [0.8.2](versions/0.8.2/README.md) | First confirmed physical print | Partial print, canceled at 5% | [Source](versions/0.8.2/source/) · [34 records](versions/0.8.2/logs/README.md) |
 
-## Start with a question
+## Explore by Feature
 
 - **Why did uploads change?** Compare [the laptop library](versions/0.3.0/README.md), [the native route layer](versions/0.6.0/README.md) and [SD storage](versions/0.7.0/README.md).
 - **How does the display read the machine?** See [the monitor](versions/0.8.0/README.md) and [the controller records](../OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/HC32F460/README.md).
