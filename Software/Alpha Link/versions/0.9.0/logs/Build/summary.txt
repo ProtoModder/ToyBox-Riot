@@ -1,0 +1,5 @@
+ESP32 application descriptor matched 0.9.0-macros
+Saved image length in bytes: 1255280
+Private checksum comparison: match
+Development build log: success
+Public image: withheld
