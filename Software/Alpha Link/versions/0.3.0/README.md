@@ -17,6 +17,8 @@ This was the first version where slicing a part could lead to a file on the LCD.
 | Public material | [Source snapshot](source/) · [All 18 records](logs/README.md) · [Checksums](SHA256SUMS.txt) |
 | Source file history | [Compared with 0.2.0, 2 added, 7 changed and 3 removed](changes.md) |
 
+[Alpha Moon · Original OctoPrint-compatible Bridge](../../moonraker.md)
+
 ## Design
 
 ### Data flow

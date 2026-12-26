@@ -17,6 +17,8 @@ This version removed the laptop from the primary file path. The ESP32 could acce
 | Public material | [Source snapshot](source/) · [All 38 records](logs/README.md) · [Checksums](SHA256SUMS.txt) |
 | Source file history | [Compared with 0.6.1, 5 added, 13 changed and 0 removed](changes.md) |
 
+[Alpha Moon · Moving the Moonraker file store to the display SD card](../../moonraker.md)
+
 ## Design
 
 ### A dedicated review store

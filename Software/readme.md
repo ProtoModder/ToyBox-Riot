@@ -35,6 +35,8 @@ The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-0007
 
 *Bridge UI with simulated readings and sample files.* [Browse the gallery](Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Alpha%20Link/versions/0.9.1/source/Bridge/)
 
+**[OrcaSlicer and the Rust Moonraker API](Alpha%20Link/moonraker.md)** · The first Bridge stored uploads on the laptop. In 0.6.0 the ESP32 took over discovery and file requests through a compact Rust library. In 0.7.0 the display could store uploads on its own SD card.
+
 **[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
 
 ## OrcaSlicer

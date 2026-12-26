@@ -17,6 +17,8 @@ The slicer-facing HTTP endpoint moved onto the ESP32 display controller. This ex
 | Public material | [Source snapshot](source/) · [All 19 records](logs/README.md) · [Checksums](SHA256SUMS.txt) |
 | Source file history | [Compared with 0.5.0, 7 added, 7 changed and 0 removed](changes.md) |
 
+[Alpha Moon · First Rust implementation of the Moonraker file API](../../moonraker.md)
+
 ## Design
 
 ### What ran where

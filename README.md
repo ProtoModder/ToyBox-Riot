@@ -59,6 +59,8 @@ Replace the factory controller with an SKR Pico. The original build used a Pi Ze
 
 </details>
 
+**[OrcaSlicer and the Rust Moonraker API](Software/Alpha%20Link/moonraker.md)** · The first Bridge stored uploads on the laptop. In 0.6.0 the ESP32 took over discovery and file requests through a compact Rust library. In 0.7.0 the display could store uploads on its own SD card.
+
 **[Emulator research](Software/Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
 
 ### [04 / Printable hardware](3D%20Models/README.md) <img align="right" src="docs/register.svg" alt="">

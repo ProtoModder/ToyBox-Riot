@@ -38,6 +38,8 @@ The [UI](versions/0.8.2/source/src/ui.c) owns page transitions and action confir
 
 ### File API
 
+[Alpha Moon and OrcaSlicer](moonraker.md) documents the original ESP32 resource budget, the C and Rust boundary and the move from the laptop library to SD storage. The design kept the slicer interface independent of the motion controller.
+
 The [Rust library](versions/0.8.2/source/api/src/lib.rs) and [C HTTP layer](versions/0.8.2/source/src/moon.c) share a fixed memory layout. Keep the C size checks and [Rust layout tests](versions/0.8.2/source/api/src/tests.rs) together. The reported service is a limited Moonraker-compatible subset. There is no Klipper host, general-purpose command console or full Moonraker implementation.
 
 | Surface | Meaning in the late builds |

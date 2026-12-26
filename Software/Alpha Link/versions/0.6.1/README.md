@@ -17,6 +17,8 @@ The follow-up evaluated the failure modes that matter after a successful upload.
 | Public material | [Source snapshot](source/) · [All 26 records](logs/README.md) · [Checksums](SHA256SUMS.txt) |
 | Source file history | [Compared with 0.6.0, 0 added, 10 changed and 0 removed](changes.md) |
 
+[Alpha Moon · OrcaSlicer preset and physical upload tests](../../moonraker.md)
+
 ## Design
 
 ### Follow the transaction

@@ -17,6 +17,8 @@ Twenty-four more themes extended the original catalog to 49 appearances. During 
 | Public material | [Source snapshot](source/) · [All 37 records](logs/README.md) · [Checksums](SHA256SUMS.txt) |
 | Source file history | [Compared with 0.4.0, 50 added, 9 changed and 0 removed](changes.md) |
 
+[Alpha Moon · ESP32 memory budget and the Rust design decision](../../moonraker.md)
+
 ## Design
 
 ### Preserve existing assignments
