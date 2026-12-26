@@ -1,0 +1,183 @@
+header,line,symbol,expression
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,35,BOARD_INFO_NAME,"""ESP32 HC V1.5"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,38,DEFAULT_MACHINE_NAME,"""ESP32 HC V1.5"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,45,BOARD_XTAL_FREQUENCY,8000000  // 8 MHz XTAL
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,67,IIC_EEPROM_SDA,PB7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,68,IIC_EEPROM_SCL,PB6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,69,MARLIN_EEPROM_SIZE,0x800 // 2K (24C16)
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,71,MARLIN_EEPROM_SIZE,0x800 // 2K
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,78,SERVO0_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,84,X_STOP_PIN,PC13
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,85,Y_STOP_PIN,PC0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,86,Z_STOP_PIN,PC12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,89,Z_MIN_PROBE_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,95,FIL_RUNOUT_PIN,"-1 //PB8  // ""Pulled-high"" *"
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,101,X_ENABLE_PIN,PC7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,102,X_STEP_PIN,PC6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,103,X_DIR_PIN,PB12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,105,Y_ENABLE_PIN,PB10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,106,Y_STEP_PIN,PC1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,107,Y_DIR_PIN,PB2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,109,Z_ENABLE_PIN,PB0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,110,Z_STEP_PIN,PB1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,111,Z_DIR_PIN,PC5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,113,E0_ENABLE_PIN,PA4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,114,E0_STEP_PIN,PC4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,115,E0_DIR_PIN,PA5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,120,TEMP_0_PIN,PA0   // HEATER1 ADC1_IN15
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,121,TEMP_BED_PIN,PA1   // HOT BED ADC1_IN14
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,126,HEATER_0_PIN,PC9   // HEATER1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,127,HEATER_BED_PIN,PC8  // HOT BED
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,129,FAN0_PIN,PA2   // FAN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,141,BOARD_USART1_TX_PIN,PA9   // LCD
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,142,BOARD_USART1_RX_PIN,PA10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,145,BOARD_USART2_TX_PIN,-1   // USB
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,146,BOARD_USART2_RX_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,150,LED_BUILTIN,PA3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,165,SD_SS_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,166,SDSS,PB15   // SPI3_NSS
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,167,SD_SCK_PIN,PB13   // SPI3_CLK
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,168,SD_MISO_PIN,PB14   // SPI3_MISO
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,169,SD_MOSI_PIN,PB15   // SPI3_MOSI
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V1_5.h,170,SD_DETECT_PIN,PC10   // SD_DETECT_PIN doesn't work with NO_SD_HOST_DRIVE disabled
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,36,BOARD_INFO_NAME,"""ESP32 HC V2.4"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,39,DEFAULT_MACHINE_NAME,"""ESP32 HC V2.4"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,46,BOARD_XTAL_FREQUENCY,8000000  // 8 MHz XTAL
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,68,IIC_EEPROM_SDA,PB7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,69,IIC_EEPROM_SCL,PB6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,70,MARLIN_EEPROM_SIZE,0x800 // 2K (24C16)
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,72,MARLIN_EEPROM_SIZE,0x800 // 2K
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,79,SERVO0_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,85,X_STOP_PIN,PC13
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,86,Y_STOP_PIN,PC0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,87,Z_STOP_PIN,PC12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,92,Z_MIN_PROBE_PIN,TB_FAKE_PROBE_PIN
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,94,CS1237_THRESHOLD,40                  // CS1237 trigger threshold in μV
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,100,FIL_RUNOUT_PIN,"-1 //PB8  // ""Pulled-high"" *"
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,106,X_ENABLE_PIN,PC7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,107,X_STEP_PIN,PC6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,108,X_DIR_PIN,PB12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,110,Y_ENABLE_PIN,PB10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,111,Y_STEP_PIN,PC1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,112,Y_DIR_PIN,PB2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,114,Z_ENABLE_PIN,PB0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,115,Z_STEP_PIN,PB1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,116,Z_DIR_PIN,PC5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,118,E0_ENABLE_PIN,PA4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,119,E0_STEP_PIN,PC4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,120,E0_DIR_PIN,PA5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,125,TEMP_0_PIN,PA0   // HEATER1 ADC1_IN15
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,126,TEMP_BED_PIN,PA1   // HOT BED ADC1_IN14
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,131,HEATER_0_PIN,PC9   // HEATER1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,132,HEATER_BED_PIN,PC8  // HOT BED
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,134,FAN0_PIN,PA2   // FAN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,146,BOARD_USART1_TX_PIN,PA9   // LCD
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,147,BOARD_USART1_RX_PIN,PA10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,150,BOARD_USART2_TX_PIN,-1   // USB
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,151,BOARD_USART2_RX_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,155,LED_BUILTIN,PA3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,170,SD_SS_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,171,SDSS,PB15   // SPI3_NSS
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,172,SD_SCK_PIN,PB13   // SPI3_CLK
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,173,SD_MISO_PIN,PB14   // SPI3_MISO
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,174,SD_MOSI_PIN,PB15   // SPI3_MOSI
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V2_4.h,175,SD_DETECT_PIN,PC10   // SD_DETECT_PIN doesn't work with NO_SD_HOST_DRIVE disabled
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,35,BOARD_INFO_NAME,"""ESP32-HC V4.0"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,38,DEFAULT_MACHINE_NAME,"""ASD multi_color"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,45,BOARD_XTAL_FREQUENCY,8000000  // 8 MHz XTAL
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,79,IIC_EEPROM_SDA,PA12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,80,IIC_EEPROM_SCL,PA11
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,81,MARLIN_EEPROM_SIZE,0x800 // 2K (24C16)
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,83,MARLIN_EEPROM_SIZE,0x800 // 2K
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,90,SERVO0_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,96,X_STOP_PIN,PC13
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,97,Y_STOP_PIN,PC0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,98,Z_STOP_PIN,PC12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,104,FIL_RUNOUT_PIN,"-1   // ""Pulled-high"" *"
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,110,X_ENABLE_PIN,PC7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,111,X_STEP_PIN,PC6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,112,X_DIR_PIN,PB12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,114,Y_ENABLE_PIN,PB10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,115,Y_STEP_PIN,PC1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,116,Y_DIR_PIN,PB2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,118,Z_ENABLE_PIN,PB0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,119,Z_STEP_PIN,PB1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,120,Z_DIR_PIN,PC5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,122,E0_ENABLE_PIN,PA4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,123,E0_STEP_PIN,PC4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,124,E0_DIR_PIN,PA5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,131,X_SERIAL_TX_PIN,PA11
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,132,Y_SERIAL_TX_PIN,PC2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,133,Z_SERIAL_TX_PIN,PA12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,134,E0_SERIAL_TX_PIN,PC3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,138,TMC_BAUD_RATE,19200
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,145,TEMP_0_PIN,PA0   // HEATER1 ADC1_IN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,146,TEMP_BED_PIN,-1   // HOT BED ADC1_IN14
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,151,HEATER_0_PIN,PC9   // HEATER1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,152,HEATER_BED_PIN,-1    // HOT BED
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,154,FAN0_PIN,PA2   // FAN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,163,BOARD_USART1_TX_PIN,PA9   // LCD
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,164,BOARD_USART1_RX_PIN,PA10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,167,BOARD_USART2_TX_PIN,PC10   // USB
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,168,BOARD_USART2_RX_PIN,PC11
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,172,LED_BUILTIN,PA3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,186,SD_SS_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,187,SDSS,PA15   // SPI3_NSS
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,188,SD_SCK_PIN,PB14   // SPI3_CLK
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,189,SD_MISO_PIN,PB13   // SPI3_MISO
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,190,SD_MOSI_PIN,PB12   // SPI3_MOSI
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_0.h,191,SD_DETECT_PIN,PC10   // SD_DETECT_PIN doesn't work with NO_SD_HOST_DRIVE disabled
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,41,BOARD_INFO_NAME,"""ESP32-HC V4.1"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,44,DEFAULT_MACHINE_NAME,"""ASD multi_color"""
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,51,BOARD_XTAL_FREQUENCY,8000000  // 8 MHz XTAL
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,85,IIC_EEPROM_SDA,PA12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,86,IIC_EEPROM_SCL,PA11
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,87,MARLIN_EEPROM_SIZE,0x800 // 2K (24C16)
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,89,MARLIN_EEPROM_SIZE,0x800 // 2K
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,96,SERVO0_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,102,X_STOP_PIN,PB4
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,103,Y_STOP_PIN,PC2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,105,Z_STOP_PIN,PB12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,108,Z_STOP_PIN,PC6
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,114,FIL_RUNOUT_PIN,TB_FAKE_FIL_RUNOUT_PIN // Dummy pin
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,117,FIL_RUNOUT_PIN,"-1   // ""Pulled-high"" *"
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,124,FIL_RUNOUT_PIN,TB_FAKE_FIL_RUNOUT_PIN
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,129,FIL_HALL_PIN,PA5   // HALL
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,133,HAS_HALL_SENSOR,1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,138,X_ENABLE_PIN,PA0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,139,X_STEP_PIN,PA10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,140,X_DIR_PIN,PB5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,142,Y_ENABLE_PIN,PC9
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,143,Y_STEP_PIN,PC0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,144,Y_DIR_PIN,PC1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,146,Z_ENABLE_PIN,PB10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,147,Z_STEP_PIN,PC7
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,148,Z_DIR_PIN,PC8
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,150,E0_ENABLE_PIN,PC5
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,151,E0_STEP_PIN,PB1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,152,E0_DIR_PIN,PB2
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,159,X_SERIAL_TX_PIN,PC3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,160,Y_SERIAL_TX_PIN,PA8
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,161,Z_SERIAL_TX_PIN,PB13
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,162,E0_SERIAL_TX_PIN,PB0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,166,TMC_BAUD_RATE,19200
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,173,TEMP_0_PIN,PA4   // HEATER1 ADC1_IN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,174,TEMP_BED_PIN,PA3   // HOT BED ADC1_IN14
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,180,HEATER_0_PIN,PA9   // HEATER1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,181,HEATER_BED_PIN,PB15   // HOT BED
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,184,FAN0_PIN,PA7//PC4   // FAN0
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,187,CONTROLLER_FAN_PIN,PB3
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,196,BOARD_USART1_TX_PIN,PC12//PA9   // LCD
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,197,BOARD_USART1_RX_PIN,PC11//PA10
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,200,BOARD_USART2_TX_PIN,-1  // USB
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,201,BOARD_USART2_RX_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,205,LED_BUILTIN,PA12
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,219,SD_SS_PIN,-1
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,220,SDSS,PA15   // SPI3_NSS
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,221,SD_SCK_PIN,PB14   // SPI3_CLK
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,222,SD_MISO_PIN,PB13   // SPI3_MISO
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,223,SD_MOSI_PIN,PB12   // SPI3_MOSI
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,224,SD_DETECT_PIN,PC10   // SD_DETECT_PIN doesn't work with NO_SD_HOST_DRIVE disabled
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,227,CAN1_RX,PB8
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,228,CAN1_TX,PB9
+Marlin/src/pins/hc32f4/pins_ESP32_HC_V4_1.h,230,BEEPER_PIN,PC10

@@ -1,0 +1,97 @@
+[
+  {
+    "archive": "tool-scons.tar.gz",
+    "path": "packages/tool-scons",
+    "sha256": "289b1abf389b730ab5a1018ed9fc84e22d301e0d16c64548eb9db5bf8ba59d06",
+    "metadata": {
+      "type": "tool",
+      "name": "tool-scons",
+      "version": "4.40801.0",
+      "spec": {
+        "owner": "platformio",
+        "id": 8192,
+        "name": "tool-scons",
+        "requirements": null,
+        "uri": null
+      }
+    },
+    "git_commit": "",
+    "bytes": 483365
+  },
+  {
+    "archive": "framework-arduino-hc32f46x-1.3.1.zip",
+    "path": "packages/framework-arduino-hc32f46x",
+    "sha256": "d583af25e0f668b9064fcedd716364fa982f4da332142138a2eb58743faa2144",
+    "metadata": {
+      "type": "tool",
+      "name": "framework-arduino-hc32f46x",
+      "version": "1.3.1",
+      "spec": {
+        "owner": null,
+        "id": null,
+        "name": "framework-arduino-hc32f46x",
+        "requirements": null,
+        "uri": "https://github.com/shadow578/framework-arduino-hc32f46x/archive/1.3.1.zip"
+      }
+    },
+    "git_commit": "1d70d62f2e14b099482fbdbb4d330b6fd126f041",
+    "bytes": 222880
+  },
+  {
+    "archive": "framework-hc32f46x-ddl-2.2.3.zip",
+    "path": "packages/framework-hc32f46x-ddl",
+    "sha256": "3e6609f1a95118fee771b1c888f530b8522408424783cd4cf13e5ee3619ae6f4",
+    "metadata": {
+      "type": "tool",
+      "name": "framework-hc32f46x-ddl",
+      "version": "2.2.2",
+      "spec": {
+        "owner": null,
+        "id": null,
+        "name": "framework-hc32f46x-ddl",
+        "requirements": null,
+        "uri": "https://github.com/shadow578/framework-hc32f46x-ddl/archive/2.2.3.zip"
+      }
+    },
+    "git_commit": "6af1b52a0d0bcce8e8b0da2ad9e8a183bfc4fdea",
+    "bytes": 1395849
+  },
+  {
+    "archive": "toolchain-gccarmnoneeabi.tar.gz",
+    "path": "packages/toolchain-gccarmnoneeabi",
+    "sha256": "ebf566ef6873b3c6a23c918ea5940d93365f9af43e2361f1a2e37f01d4f83798",
+    "metadata": {
+      "type": "tool",
+      "name": "toolchain-gccarmnoneeabi",
+      "version": "1.120301.0",
+      "spec": {
+        "owner": "platformio",
+        "id": 8207,
+        "name": "toolchain-gccarmnoneeabi",
+        "requirements": null,
+        "uri": null
+      }
+    },
+    "git_commit": "",
+    "bytes": 253987555
+  },
+  {
+    "archive": "platform-hc32f46x-1.1.1.zip",
+    "path": "platforms/hc32f46x",
+    "sha256": "089a590ac1a08be6d1cd2415ae186c5aa3d4caea5b544d60a84206e6e21d4180",
+    "metadata": {
+      "type": "platform",
+      "name": "hc32f46x",
+      "version": "1.1.1",
+      "spec": {
+        "owner": null,
+        "id": null,
+        "name": "platform-hc32f46x",
+        "requirements": null,
+        "uri": "https://github.com/shadow578/platform-hc32f46x/archive/1.1.1.zip"
+      }
+    },
+    "git_commit": "8fe1dc9333fe84b91fc9b2e5cbba8b0bb51c5ffb",
+    "bytes": 88998
+  }
+]

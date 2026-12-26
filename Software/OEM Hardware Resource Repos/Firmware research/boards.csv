@@ -1,0 +1,16 @@
+model,role,manufacturer,manufacturer_evidence,board,motion,host,environment,confidence,evidence,unresolved
+Original Toybox,factory candidate,,,Createbot Super Mini reported,unknown,Raspberry Pi with separate LCD serial link,,baseline only,Pi application plus Super Mini manual 22446587.pdf,exact PCB and firmware
+Alpha 1,factory candidate,,,modified MKS Robin Mini reported,STM32F103VET6 or GD32F103VET6 reported,ESP8266 family ESP12F on some older units,,conflicting reports,Tuorum plus MKS V2.0_004 BOM as comparison,unit labels and 103 versus 303
+Alpha 2,FCC sample,"Wuhu R3D Technology Co., Ltd.",declared manufacturer / FCC 7406050 p. 1,ESP32-HC V1.5,unknown,ESP32-D0WD,,photo and report,7406000 pp. 1-3 / 7406050 Wuhu R3D,motion MCU and product to target mapping
+Alpha 3,FCC sample,"Wuhu R3D Technology Co., Ltd.",declared manufacturer / FCC 8568508 p. 1,ESP32-HC V2.3,unconfirmed,ESP32-D0WD V3,,photo differs from similarly named build,8568507 pp. 2-4 / 8568508 Wuhu R3D,V2.3 build target and motion MCU
+Alpha3 source target,source only,,,ESP32-HC V1.5,HC32F460 family,ESP32 peer in source,HC32F460C_ASD_HC_V1_5,source confirmed,4fd4fb4910 ENV_ALPHA3 build 10,physical product identity
+Alpha 4,FCC sample and source,"Jia Xing De Import and Export Co., Ltd.",declared manufacturer / FCC 9472807 p. 1,ESP32-HC V2.4,HC32F460 family,ESP32-D0WD V3,HC32F460C_ASD_HC_V2_4,revision matches factory tag,9472777 pp. 1-3 / 9472807 Jia Xing De Import and Export / 1fc80f0d4f build 214 / 4fd4fb4910 build 221,exact motion MCU suffix and installed software
+Comet,FCC sample,"Wuhu R3D Technology Co., Ltd.",declared manufacturer / FCC 7723378 p. 1,TOYBOX Rev 16,unknown,ESP32-D0WD V3,,photo and report,7723372 pp. 2-5 / 7723378 Wuhu R3D,motion controller and relationship to Charlie
+Luna,retail,"Shenzhen Anycubic Technology Co., Ltd.",original KX grantee / FCC 9428018 and 9428020 / Luna factory unverified,modified Anycubic Kobra X,unknown,integrated main board,,OEM platform confirmed,9428018 and 9428020 declare KX electrical equivalence / Zendesk 54175490499348,actual unit PCB and Toybox recovery
+Kobra X,related OEM FCC sample,"Shenzhen Anycubic Technology Co., Ltd.",original grantee / FCC 9428020 and KX 8931139,K4_SENSORLESS_V1_8 20251022,unknown,ATBM6162 radio,,photo,8931137 pp. 4-5 / Shenzhen Anycubic,Luna production lots and software
+Charlie,development,,,ESP32-HC V4.1,HC32F460 family,ESP32 peer in source,HC32F460C_ASD_HC_V4_1,source confirmed,Alpha4 4fd4fb4910 ENV_CHARLIE build 101,retail identity
+Unassigned,definition,,,ESP32-HC V4.0,HC32F460 family,unknown,HC32F460C_ASD_HC_V4_0,definition only,pins.h plus ini/hc32.ini,product and production status
+Luna prototype,historical,,,unresolved,Marlin source context,unknown,,name only,9def1052df plus Luna-Given-to-CB-8.3.25,relationship to retail unknown
+Alpha Link test unit,observed,,,C-00072-X-X-15 display,HC32F460,ESP32-WROOM-32 series 4 MiB,,single unit,stock extracts in adjacent folder,marketing generation
+SKR Pico conversion,replacement,,,SKR Pico,aftermarket,Pi Zero 2,,project example,Software/readme.md,per-unit wiring
+Robin Nano repair,replacement,,,MKS Robin Nano V1,aftermarket,unknown,,comparison only,Tuorum repair notes,not a factory identification

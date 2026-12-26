@@ -2,6 +2,8 @@
 
 [Project home](../../README.md) · [Software](../readme.md) · [Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki)
 
+[Firmware and hardware research](Firmware%20research/README.md) covers the model matrix, Marlin targets, firmware inventories and unresolved board assignments.
+
 ## Start with the radio and the board markings
 
 A touch panel alone does not identify an Alpha. Find the radio, the card slot and the full chip marking on the motion controller. Record those three details before using a wiring diagram, comparing a configuration or choosing a project.
