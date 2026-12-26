@@ -1,0 +1,70 @@
+"""Restricted loopback access to this panel's native file store."""
+import json,re
+from pathlib import Path
+from aiohttp import web,ClientSession,ClientTimeout,ClientError
+from urllib.parse import quote
+NAME=re.compile(r'[0-9a-f]{16}_[a-zA-Z0-9_-]{1,156}\.(?:gcode|gco|g)')
+ROOT=Path(__file__).resolve().parent
+def routes(desk,ip,check):
+    async def handle(req):
+        if not desk.snapshot()['link']['recent'] or desk.version not in ('0.7.0','0.7.1','0.8.0','0.8.1','0.8.2','0.8.3-diag') or not await check(ip):
+            raise web.HTTPServiceUnavailable()
+        monitor=req.path=='/monitor'
+        path=req.match_info.get('name','')
+        if path and not NAME.fullmatch(path):raise web.HTTPBadRequest()
+        target=f'http://{ip}:7125'
+        config=json.loads((ROOT.parent/'Alpha Moon - Review Only.json').read_text('utf8'))
+        if config['print_host']!=target:raise web.HTTPServiceUnavailable()
+        hdr={} if monitor else {'X-Api-Key':config['printhost_apikey']}
+        async def request(client,part):
+            async with client.get(target+part,allow_redirects=False) as resp:
+                if resp.status!=200:raise web.HTTPServiceUnavailable()
+                buf=await resp.content.readexactly(resp.content_length) if resp.content_length and resp.content_length<32768 else await bounded(resp)
+                return json.loads(buf)['result']
+        async def bounded(resp):
+            b=bytearray()
+            async for data in resp.content.iter_chunked(4096):
+                if len(b)+len(data)>32768:raise ValueError()
+                b.extend(data)
+            return b
+        try:
+            async with ClientSession(headers=hdr,timeout=ClientTimeout(total=600 if path else 6,sock_read=10)) as c:
+                status=await request(c,'/alpha/status')
+                if monitor:
+                    if status['firmware']!=desk.version or status['mode']!='review':
+                        raise web.HTTPServiceUnavailable()
+                    values=status['monitor']
+                    result={k:values[k] for k in ('state','hotend_centi_c','target_centi_c','print_seconds')}
+                    job=status.get('job',{})
+                    if job.get('kind') in ('print','check') and job.get('state') in ('starting','homing','heating','running','pausing','paused','resuming','stopping','canceled','complete','error'):
+                        result['job']={k:job.get(k) for k in ('state','kind','percent','elapsed','remaining')}
+                    return web.json_response(result,headers={'Cache-Control':'no-store'})
+                if status['firmware']!=desk.version or status['printing_enabled'] or status['mode']!='review' or status['sd']['state']!='ready':
+                    raise web.HTTPServiceUnavailable()
+                if not path:
+                    rows=await request(c,'/server/files/list')
+                    if len(rows)>64 or any(not NAME.fullmatch(i['path']) for i in rows):raise ValueError()
+                    return web.json_response(dict(rows=rows,card=status['sd'],busy=status['upload_busy'],heap=status['heap']))
+                if status['upload_busy']:raise web.HTTPConflict()
+                url=target+'/server/files/gcodes/'+quote(path)
+                if req.method=='POST':
+                    if req.headers.get('X-Confirm-File')!=path or req.headers.get('Origin')!='http://127.0.0.1:8766':
+                        raise web.HTTPForbidden()
+                    async with c.delete(url,allow_redirects=False) as resp:
+                        if resp.status!=200:raise web.HTTPConflict()
+                        res=json.loads(await bounded(resp))['result']
+                        if res['action']!='delete_file' or res['item']['path']!=path:raise ValueError()
+                    desk.note('Removed a file from the SD card')
+                    return web.json_response(dict(ok=True))
+                async with c.get(url,allow_redirects=False) as resp:
+                    if resp.status!=200:raise web.HTTPNotFound()
+                    output=web.StreamResponse(headers={'Content-Type':'application/octet-stream',
+                        'Content-Disposition':'attachment; filename="'+path+'"','Cache-Control':'no-store',
+                        'X-Content-Type-Options':'nosniff'})
+                    await output.prepare(req)
+                    async for block in resp.content.iter_chunked(16384):await output.write(block)
+                    await output.write_eof()
+                    return output
+        except (ClientError,TimeoutError,ValueError,OSError,KeyError,TypeError,EOFError):
+            raise web.HTTPServiceUnavailable()
+    return [web.get('/monitor',handle),web.get('/sd',handle),web.get('/sd/file/{name}',handle,allow_head=False),web.post('/sd/remove/{name}',handle)]
