@@ -12,7 +12,7 @@ flowchart LR
     O[OrcaSlicer] -->|file upload| H[ESP32 HTTP service]
     H --> R[Rust routes and response formatting]
     H -->|verified file transactions| D[LCD board SD card]
-    L[Laptop dashboard] <-->|appearance, files and status| H
+    L[Optional laptop Bridge] -.->|appearance, files and status| H
     D --> J[Local job reader]
     T[Touchscreen] -->|operator confirmation| J
     J --> U[UART owner]
@@ -20,7 +20,7 @@ flowchart LR
     U -->|samples and job state| T
 ```
 
-This depicts the late experimental builds. In 0.3.0–0.5.0 the laptop received the upload. In 0.6.x the LCD handled discovery while the laptop stored the file. In 0.7.0 the SD slot took over file storage. The supervised job stream first appeared in 0.8.1.
+In 0.9.1, direct uploads to a ready SD card work without the Bridge. The web dashboard and laptop review library still depend on it. [Three diagrams](moonraker.md#how-the-transfer-path-changed) show how the receiver moved to the ESP32 in 0.6.0 and storage followed in 0.7.0. The supervised job stream first appeared in 0.8.1.
 
 ### Bridge UI and macros
 

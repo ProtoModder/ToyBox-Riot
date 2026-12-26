@@ -13,6 +13,18 @@ Alpha Link is ToyBox-Riot’s experimental firmware for the **ESP32 touchscreen*
 
 [Latest snapshot](versions/0.9.1/README.md) · [Bridge UI gallery](versions/0.9.1/media/README.md) · [20 versions](#version-archive) · [Emulator research](emulators.md)
 
+**OrcaSlicer can upload directly to the printer with the Bridge closed.** In 0.9.1 the Alpha Moon preset sends the file to the ESP32, which saves it to the ready SD card. The dotted line shows the optional Bridge connection.
+
+```mermaid
+flowchart TD
+    O[OrcaSlicer] -->|Moonraker upload| P[Alpha Link ESP32]
+    B[Optional Bridge UI] -.->|Monitoring and tools| P
+    P -->|Stores file| S[(Printer SD card)]
+    P <-->|UART| M[HC32 motion controller]
+```
+
+[How the upload path changed across three generations](moonraker.md#how-the-transfer-path-changed) · [When the Bridge is required](moonraker.md#which-connection-does-what)
+
 [![Alpha Link Bridge dashboard with simulated telemetry and six sample files](versions/0.9.1/media/bridge/dashboard.png)](versions/0.9.1/media/README.md)
 
 The Bridge shows what the printer reports, lets you inspect a file layer by layer and previews what the touchscreen will ask before a macro step. The [0.9.0 editor](versions/0.9.0/README.md) introduced eight slots. In [0.9.1](versions/0.9.1/README.md), Home all adds a 5 mm clearance lift and explains it on both screens.

@@ -17,6 +17,10 @@ In 0.9.0, **Home all** ended at the home position. In 0.9.1 it checks the cold s
 
 The [installation record](logs/Trial/installation.txt) confirms the ESP32 update and API startup. The live editor showed the new wording. The images here use simulated data. This record does not verify physical clearance or movement.
 
+## Does an upload need the Bridge?
+
+**No, for direct SD uploads.** The Alpha Moon preset sends files directly to the ESP32 when the printer SD card is ready. The Bridge provides the optional web interface and is required for the laptop library. [Compare the three upload paths](../../moonraker.md#how-the-transfer-path-changed).
+
 ## Snapshot
 
 | Scope | Record |

@@ -31,11 +31,13 @@ The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-0007
 
 > **Research only.** The [20 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. The operator [confirmed that the 0.8.2 heater warning was a false positive](Alpha%20Link/incident.md#operator-confirmed-false-positive).
 
+**The Bridge is optional for direct uploads.** With the Alpha Moon preset and a ready SD card, OrcaSlicer sends the file straight to the ESP32. The printer stores it locally. The laptop library and web dashboard still use the Bridge.
+
+[See the three upload diagrams](Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Compare the two OrcaSlicer presets](Alpha%20Link/moonraker.md#which-connection-does-what)
+
 [![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.1/media/README.md)
 
 *Bridge UI with simulated readings and sample files.* [Browse the gallery](Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Alpha%20Link/versions/0.9.1/source/Bridge/)
-
-**[OrcaSlicer and the Rust Moonraker API](Alpha%20Link/moonraker.md)** · The first Bridge stored uploads on the laptop. In 0.6.0 the ESP32 took over discovery and file requests through a compact Rust library. In 0.7.0 the display could store uploads on its own SD card.
 
 **[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
 

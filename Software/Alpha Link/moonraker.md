@@ -2,6 +2,8 @@
 
 [Alpha Link](README.md) · [First Rust implementation](versions/0.6.0/source/api/src/lib.rs) · [Bridge UI](versions/0.9.1/media/README.md) · [Current file API](architecture.md#file-api)
 
+**The Bridge is optional for direct SD uploads in 0.9.1.** With the Alpha Moon preset and a ready SD card, OrcaSlicer sends the file straight to the printer’s ESP32. [Compare the three diagrams](#how-the-transfer-path-changed) · [Compare the presets](#which-connection-does-what)
+
 In Alpha Link 0.3.0, OrcaSlicer sent files to the laptop. By 0.6.0, it could address the touchscreen board directly. We called the new path **Alpha Moon**. We implemented the Moonraker discovery and file operations OrcaSlicer needed in a small Rust library on the ESP32. The factory HC32F460 continued to handle motion.
 
 ## Why a small Rust library?
@@ -21,14 +23,52 @@ The review identified a resource budget and a runtime mismatch. We have no measu
 
 ## How the transfer path changed
 
-| Version | Where OrcaSlicer sent the file | Where the file lived |
-|---|---|---|
-| [0.3.0–0.5.0](versions/0.3.0/source/Bridge/bridge.py) | The laptop Bridge exposed an OctoPrint-compatible receiver on loopback port 8766. | Laptop review library |
-| [0.6.0](versions/0.6.0/README.md) | The display board accepted Moonraker-style requests on port 7125. The Bridge still provided storage. | Laptop review library |
-| [0.6.1](versions/0.6.1/README.md) | A separate **Alpha Moon – Review Only** preset selected Moonraker (Klipper). The existing OctoPrint-compatible path remained available. | Laptop review library |
-| [0.7.0](versions/0.7.0/README.md) | The ESP32 accepted direct transfers even with the laptop dashboard offline. | SD card on the display board |
+Single solid arrows trace the file transfer. Dotted arrows show previews and management features. The UART connection in the last diagram carries controller commands and reports, separately from the upload.
 
-The [0.9.1 Rust library](versions/0.9.1/source/api/src/lib.rs) continues this design. The [Bridge](versions/0.9.1/source/Bridge/) still provides the browser interface. The Rust component runs inside the display firmware.
+### 0.3.0–0.5.0 · The Bridge received the upload
+
+```mermaid
+flowchart TD
+    O[OrcaSlicer] -->|OctoPrint upload| B[Bridge on laptop]
+    B -->|Stores file| L[(Laptop library)]
+    B -.->|File list and previews| P[ESP32 touchscreen]
+```
+
+The [laptop Bridge](versions/0.3.0/source/Bridge/bridge.py) accepted the file through its OctoPrint-compatible receiver and kept it in the review library. The touchscreen displayed a list and previews. **The Bridge had to be running to receive the upload.**
+
+### 0.6.0–0.6.1 · The printer received the upload
+
+```mermaid
+flowchart TD
+    O[OrcaSlicer] -->|Moonraker upload| P[Alpha Link ESP32]
+    P -->|Forwards file| B[Bridge on laptop]
+    B -->|Stores file| L[(Laptop library)]
+```
+
+[0.6.0](versions/0.6.0/README.md) moved the Moonraker-compatible endpoint to the ESP32. OrcaSlicer could now address the printer directly, but **the Bridge was still required for storage**. With the laptop offline the ESP32 could [answer discovery requests](versions/0.6.0/logs/Installation/offline.txt) without accepting files. [0.6.1](versions/0.6.1/README.md) verified uploads and metadata under load.
+
+### 0.7.0–0.9.1 · The printer received and stored the upload
+
+```mermaid
+flowchart TD
+    O[OrcaSlicer] -->|Moonraker upload| P[Alpha Link ESP32]
+    B[Optional Bridge UI] -.->|Monitoring and tools| P
+    P -->|Stores file| S[(Printer SD card)]
+    P <-->|UART| M[HC32 motion controller]
+```
+
+[0.7.0](versions/0.7.0/README.md) moved storage to the display board’s SD card. **The Bridge became optional for direct uploads.** In [0.9.1](versions/0.9.1/source/src/moon.c#L265-L272) the ESP32 writes to the card when it reports ready. The separate UART link lets the display talk to the factory controller. Uploading alone never starts a print.
+
+## Which connection does what?
+
+| OrcaSlicer preset | Destination | Does the Bridge need to run? |
+|---|---|---|
+| **Alpha Moon - Review Only** · Moonraker (Klipper) | ESP32 on port 7125 → ready printer SD card | **No** |
+| **Alpha Link - Review Only** · OctoPrint | Laptop on loopback port 8766 → laptop review library | **Yes** |
+
+The [Bridge UI](versions/0.9.1/media/README.md) adds a dashboard, file previews, theme controls and macro editing. Its **Upload G-code** button saves to the laptop library. See the [two connection labels](versions/0.9.1/source/Bridge/Web/desk.js#L403-L406) in the Machine page source.
+
+If the card is unavailable, the [firmware checks storage status](versions/0.9.1/source/src/moon.c#L331-L336). A compatible online Bridge can provide storage in some states. A card fault or unavailable store can cause rejection. A successful connection test alone does not establish where a file was saved.
 
 ## Where the code lives
 

@@ -2,7 +2,7 @@
 
 [Version notes](../README.md) · [Bridge source](../source/Bridge/) · [Architecture](../../../architecture.md) · [All versions](../../../README.md#version-archive)
 
-The Bridge is the computer side of Alpha Link. It brings panel readings, file previews and macro editing into one browser window. The ESP32 still handles touchscreen confirmation. The Bridge has no remote macro run button.
+The Bridge is an optional desktop companion for Alpha Link. [OrcaSlicer can upload directly to a ready printer SD card](../../../moonraker.md#how-the-transfer-path-changed) while the Bridge is closed. It brings panel readings, file previews and macro editing into one browser window. The ESP32 still handles touchscreen confirmation. The Bridge has no remote macro run button.
 
 **About these images.** These are screenshots of the archived UI rendered offline. The printer address, sample objects, temperatures, events and job history are synthetic. “Connected” and “Ready” reflect simulated responses. The narrow views show responsive layouts on the same local web interface. They do not demonstrate remote phone access.
 
