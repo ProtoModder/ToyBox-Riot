@@ -1,0 +1,133 @@
+// The UI is the only command source. The owner reports actual progress.
+// Never put a UART command in a queue, persist an action or resume on reset.
+#include <string.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_timer.h"
+#include "card.h"
+#include "moon.h"
+#include "job.h"
+
+static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
+static JobView current;
+static uint32_t counter;
+static int64_t requested_at;
+static TaskHandle_t reader;
+static char selection[17];
+
+JobView job_snapshot(void){
+    portENTER_CRITICAL(&lock);
+    JobView v=current;
+    portEXIT_CRITICAL(&lock);
+    return v;
+}
+bool job_prepared(const char *id){
+    return id && strlen(id)==16 && card_is_plan(id);
+}
+bool job_command(unsigned action,uint32_t seq,const char *id){
+    if(action==JOB_OPEN && (!reader || !id || strlen(id)!=16))return false;
+    if(action==JOB_START && (!job_prepared(id) || !take_store()))return false;
+    bool wake=false;
+    int64_t now=esp_timer_get_time();
+    portENTER_CRITICAL(&lock);
+    bool ok=current.seq==seq && job_allowed(current.phase,action);
+    if(ok){
+        switch(action){
+            case JOB_START:
+                memcpy(selection,id,17);requested_at=now;
+                current=(JobView){.phase=JOB_STARTING,.seq=++counter,.source=SOURCE_LOCAL,
+                    .left=4308,.estimate=4308,.name="Alpha_OrcaCube_PLA.gcode"};
+                break;
+            case JOB_OPEN:
+                memcpy(selection,id,17);
+                current=(JobView){.phase=JOB_RUNNING,.seq=++counter,.source=SOURCE_SCAN,.left=UINT32_MAX};
+                wake=true;break;
+            case JOB_PAUSE: current.phase=JOB_PAUSING;break;
+            case JOB_RESUME:current.phase=JOB_RESUMING;break;
+            case JOB_CANCEL:current.phase=JOB_STOPPING;break;
+            case JOB_CLEAR:current=(JobView){.seq=++counter};break;
+        }
+    }
+    portEXIT_CRITICAL(&lock);
+    if(!ok && action==JOB_START)release_store();
+    if(wake)xTaskNotifyGive(reader);
+    return ok;
+}
+// The UART task consumes a physical confirmation once. It cannot survive
+// a reconnect, reset or delayed start, and owns the storage lease to close.
+bool job_request(JobView *v,char *id){
+    int64_t now=esp_timer_get_time();
+    portENTER_CRITICAL(&lock);
+    bool ok=current.source==SOURCE_LOCAL && !job_ended(current.phase);
+    if(ok){
+        *v=current;
+        memcpy(id,selection,17);
+        if(now-requested_at>=3500000 || v->phase!=JOB_STARTING)v->reason=WHY_TIMEOUT;
+    }
+    portEXIT_CRITICAL(&lock);
+    return ok;
+}
+void job_close(JobView v){job_finish(v);release_store();}
+bool job_progress(JobView v){
+    portENTER_CRITICAL(&lock);
+    bool ok=v.seq==current.seq && v.source==current.source && !job_ended(current.phase);
+    if(ok){
+        // An action may have been received during I/O. A sample can never undo it.
+        unsigned p=current.phase;
+        if(p==JOB_STOPPING || (p==JOB_PAUSING && v.phase!=JOB_PAUSED) ||
+           (p==JOB_RESUMING && v.phase!=JOB_RUNNING))v.phase=p;
+        current=v;
+    }
+    portEXIT_CRITICAL(&lock);
+    return ok;
+}
+void job_finish(JobView v){
+    portENTER_CRITICAL(&lock);
+    if(current.seq==v.seq && current.source==v.source){
+        if(current.phase==JOB_STOPPING && v.source==SOURCE_SCAN)v.phase=JOB_CANCELLED;
+        if(v.phase==JOB_DONE){v.left=0;v.percent=100;}
+        else v.left=UINT32_MAX;
+        current=v;
+    }
+    portEXIT_CRITICAL(&lock);
+}
+static int64_t began, paused_at;
+bool job_scan_wait(JobView *v){
+    for(;;){
+        JobView s=job_snapshot();
+        if(s.seq!=v->seq || s.phase==JOB_STOPPING)return false;
+        int64_t now=esp_timer_get_time();
+        if(s.phase==JOB_PAUSING){paused_at=now;v->phase=JOB_PAUSED;job_progress(*v);}
+        else if(s.phase==JOB_RESUMING){began+=now-paused_at;v->phase=JOB_RUNNING;job_progress(*v);}
+        else if(s.phase==JOB_RUNNING){
+            uint64_t elapsed=now-began;
+            v->elapsed=elapsed/1000000u;
+            if(v->done && v->total){
+                v->percent=(uint32_t)((uint64_t)v->done*100/v->total);
+                if(v->percent>99)v->percent=99;
+                uint64_t remain=(elapsed/1000)*(v->total-v->done)/v->done;
+                v->left=(uint32_t)((remain+999)/1000);
+            }
+            job_progress(*v);return true;
+        }else if(s.phase!=JOB_PAUSED)return false;
+        vTaskDelay(pdMS_TO_TICKS(30));
+    }
+}
+static void scan_worker(void *unused){
+    for(;;){
+        ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+        JobView v=job_snapshot();
+        if(v.source!=SOURCE_SCAN)continue;
+        began=esp_timer_get_time();paused_at=0;
+        if(!take_store())v.reason=WHY_BUSY;
+        else{
+            if(!card_scan(selection,&v) && !v.reason)v.reason=WHY_FILE;
+            release_store();
+        }
+        v.phase=v.reason?JOB_ERROR:JOB_DONE;
+        job_finish(v);
+    }
+}
+void job_init(void){
+    if(xTaskCreate(scan_worker,"filecheck",6144,NULL,3,&reader)!=pdPASS)reader=NULL;
+}
