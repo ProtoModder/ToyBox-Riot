@@ -1,104 +1,91 @@
 # <a name="toybox-riot"></a>![ToyBox-Riot](docs/riot.svg "Proto, ProtoModder’s rabbit avatar")
 
-**You bought the printer. You should own it.**\
-ToyBox-Riot: mods and guides for Toybox printers.
+**You bought the printer. You should own it.**
+
+<a name="02--klipper-"></a>
+<a name="04--printable-hardware-"></a>
+
+| Toybox Alpha | Choose a project |
+|:---|:---|
+| VET6 + ESP8266 | [Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) · OctoPrint |
+| ESP32 + HC32F460 | [Alpha Link](Software/Alpha%20Link/README.md) · Research |
+| SKR Pico | [Klipper](Software/readme.md#skr-pico-conversion) · Board swap |
+| Mounts and adapters | [Printable parts](3D%20Models/README.md) |
 
 <a name="identify-your-hardware"></a>
-
-## Which controller do you have?
-
-**[Toybox Alpha 1 hardware generation guide](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md)** · Compare Beta, Gen 1, Gen 1.5 and Gen 2 by the underside grille, mounting holes and controller boards. All four belong to the Alpha 1 family.
-
-| Gen 1 pattern · Four screws | Gen 1.5 pattern · Four empty holes |
-|:---:|:---:|
-| [<img src="docs/alpha-1/gen-1-wide.png" width="300" alt="Four silver screws around the smaller grille on the left">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) | [<img src="docs/alpha-1/gen-1-5-wide.png" width="300" alt="Four empty mounting holes around the smaller grille on the left">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) |
-
-Look at the **left grille** in each photo. [Compare the close-ups](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) from the eBay and ShopGoodwill listings, then confirm the boards in your printer.
-
-[Board revisions, manufacturer evidence and firmware](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Four HC32 research builds and source](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1)
-
-**Check the board revision first.** The Alpha 3 FCC sample shows V2.3, while the upstream `Alpha3` build targets V1.5. None of these builds has been tested on a printer.
-
-[Compare the board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [Controller and ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s research archive](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md)
-
-Check where the Wi-Fi module sits. Both a front-button printer with a separate radio and the ESP32 display model can have a touchscreen.
-
-**Was a Raspberry Pi already inside?** [Identify the original Pi host](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20Raspberry%20Pi/README.md) before choosing the OctoPrint modification. The original software drives the display separately from the motion controller.
-
-### [01 / Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) <img align="right" src="docs/register.svg" alt="">
-
-**ProtoModder designed and installed the original Jailbreak** on a Toybox Alpha 1 with a **VET6 motion controller and a separate ESP8266 Wi-Fi module**. A Raspberry Pi Zero 2 under the display runs OctoPrint and sends G-code to the factory controller over USB. **No printer firmware changes required.**
-
-| Demo preview | Pi under the display | 3DBenchy at 20% |
-|:---:|:---:|:---:|
-| [<img src="docs/jailbreak/preview.gif" width="216" alt="Toybox printing, the Pi inside the case and OctoPrint reporting progress">](https://www.youtube.com/shorts/6WdmfVNmp5U) | [<img src="docs/jailbreak/pi-mount.jpg" width="216" alt="Pi Zero 2 on its mount beneath the display">](docs/jailbreak/pi-mount.jpg) | [<img src="docs/jailbreak/octoprint.jpg" width="216" alt="OctoPrint shows 3DBenchy printing at 20% after 9 minutes">](docs/jailbreak/octoprint.jpg) |
-
-[Watch the full 22 seconds on YouTube](https://www.youtube.com/shorts/6WdmfVNmp5U) · [Download the silent MP4](docs/jailbreak/original-jailbreak.mp4?raw=true) · [Read the build guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod)
-
-The front button and separate ESP8266 match the [Gen 1 layout](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#gen-1). Switching between the Toybox controls and OctoPrint still needs testing.
-
-### [02 / Klipper](Software/readme.md) <img align="right" src="docs/register.svg" alt="">
-
-Replace the factory controller with an SKR Pico. The original build used a Pi Zero 2. Check your wiring and tailor the sample configuration before use.
-
-<a name="03--smart-lcd-firmware"></a>
-<a name="alpha-link"></a>
-
-### [03 / Alpha Link](Software/Alpha%20Link/README.md) <img align="right" src="docs/register.svg" alt="">
-
-**ESP32 on the touchscreen board and a separate HC32F460 motion controller.** Alpha Link replaces the display software and keeps the factory motion firmware. See the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) and [stock applications and controller records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
-
-**[Alpha Link 0.9.1](Software/Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Software/Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
-
-> **Research only.** The [20 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. The operator [confirmed that the 0.8.2 heater warning was a false positive](Software/Alpha%20Link/incident.md#operator-confirmed-false-positive).
-
-**The Bridge is optional for direct uploads.** With the Alpha Moon preset and a ready SD card, OrcaSlicer sends the file straight to the ESP32. The printer stores it locally. The laptop library and web dashboard still use the Bridge.
-
-[See the three upload diagrams](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Compare the two OrcaSlicer presets](Software/Alpha%20Link/moonraker.md#which-connection-does-what)
-
-[![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Software/Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.1/media/README.md)
-
-*Bridge UI with simulated readings and sample files.* [Browse the gallery](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Software/Alpha%20Link/versions/0.9.1/source/Bridge/)
-
-| Layer viewer | Macro editor |
-|---|---|
-| ![Spiral vase toolpath with the top layer highlighted](Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png) | ![Editor with touchscreen preview and card sync review](Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png) |
+<a name="which-controller-do-you-have"></a>
 
 <details>
-<summary>See the touchscreen, file library, themes and mobile layout</summary>
+<summary>Which Alpha 1 do I have? Compare photos</summary>
 
-| SD library | Theme browser |
-|---|---|
-| ![Six sample files](Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png) | ![Foundry and other themes](Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png) |
+[<img src="docs/alpha-1/gen-1-wide.png" width="48%" alt="Gen 1 pattern with four screws around the smaller grille">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) [<img src="docs/alpha-1/gen-1-5-wide.png" width="48%" alt="Gen 1.5 pattern with four empty holes around that grille">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides)
 
-| Touchscreen macro list · 0.9.0 | Home all · 0.9.1 |
-|---|---|
-| ![Panel macro menu](Software/Alpha%20Link/versions/0.9.0/media/panel.png) | ![Panel confirmation for the clearance lift](Software/Alpha%20Link/versions/0.9.1/media/panel.png) |
+Look at the smaller grille in each photo. **Left** · Four screws suggest Gen 1. **Right** · Four empty holes suggest Gen 1.5. Gen 2 omits that grille. A factory Raspberry Pi points to the Beta.
 
-<p align="center"><img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/mobile.png" width="280" alt="Bridge UI at phone width"></p>
+<a name="before-you-take-it-apart"></a>
+
+**Before opening the printer, disconnect power.** Photograph the wiring and check the PCB revision and chip markings. Keep the original parts.
+
+[Compare all four generations](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md) · [Close-ups and photo sources](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) · [Factory Pi guide](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20Raspberry%20Pi/README.md)
 
 </details>
 
-**[Emulator research](Software/Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
+<a name="alpha-link"></a>
+<a name="03--smart-lcd-firmware"></a>
+<a name="03--alpha-link-"></a>
 
-### [04 / Printable hardware](3D%20Models/README.md) <img align="right" src="docs/register.svg" alt="">
+## [Alpha Link 0.9.1](Software/Alpha%20Link/versions/0.9.1/README.md) · Bridge UI
 
-Find mounts, adapters and spool-holder parts. Check fit and insert style before printing.
+> **Research only.** No public loader. Do not flash.
 
-[Check the board markings and display layout](https://github.com/ProtoModder/ToyBox-Riot/wiki) before you order parts for the Jailbreak build.
+[![Bridge dashboard with simulated print status, temperature history and SD files](Software/Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.1/media/README.md)
 
-## Before you take it apart
+*Bridge UI with simulated readings and sample files.* [All 13 Bridge screens](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Upload diagrams](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed)
 
-Photograph the connectors, record the board revision and keep the original parts. Disconnect power before changing wiring. Check the [stock slicer settings](https://github.com/ProtoModder/ToyBox-Riot/wiki/stock%E2%80%90slicer%E2%80%90settings) and [EEPROM notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings) before changing anything you might want back.
+**The Bridge is optional for direct uploads.** Early builds routed files through a laptop. We wrote a small Rust library for the ESP32 touchscreen that implements the subset of Moonraker’s API used by OrcaSlicer. With the [Alpha Moon preset](Software/Alpha%20Link/moonraker.md#which-connection-does-what) and a ready SD card, OrcaSlicer sends files straight to the printer.
 
-A bracket that fits another revision doesn't establish that its wiring or firmware matches. Stock-board Klipper remains experimental. The [Robin Nano comparison](Software/OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md) documents three different configurations from replacement-board research.
+Alpha Link replaces the display software and keeps the HC32F460 motion firmware intact. Open the Bridge to browse files, inspect layers or edit macros. Each macro step needs confirmation on the touchscreen. Version 0.9.1 adds a 5 mm lift to Home all.
 
-## From the bench
+<details>
+<summary>See the layer viewer, macro editor, library, themes and touchscreen</summary>
 
-[Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki) · [Build log](https://github.com/ProtoModder/ToyBox-Riot/wiki/Completed%E2%80%90Task) · [Open work](https://github.com/ProtoModder/ToyBox-Riot/wiki/to%E2%80%90do%E2%80%90list) · [Report a problem](https://github.com/ProtoModder/ToyBox-Riot/issues)
+[<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png" width="48%" alt="Spiral vase toolpath in the layer viewer">](Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png" width="48%" alt="Macro editor and touchscreen preview">](Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png)
 
-If you've tried a part, tell us which printer and board you used, what fit and what needed a file or a drill. [How to contribute](CONTRIBUTING.md).
+[<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png" width="48%" alt="SD library with sample files">](Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png" width="48%" alt="Bridge theme browser">](Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png)
 
-Independent project by **ProtoModder**, not affiliated with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) for the original research and to the printer modding community. Some early documentation used AI assistance.
+[<img src="Software/Alpha%20Link/versions/0.9.0/media/panel.png" width="48%" alt="Touchscreen macro slots in 0.9.0">](Software/Alpha%20Link/versions/0.9.0/media/panel.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/panel.png" width="48%" alt="Home all confirmation in 0.9.1">](Software/Alpha%20Link/versions/0.9.1/media/panel.png)
 
-[GNU GPL v3](LICENSE). See the original notices in the bundled hardware references for third-party terms.
+[Mobile layout](Software/Alpha%20Link/versions/0.9.1/media/bridge/mobile.png) · [Full gallery](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Bridge source](Software/Alpha%20Link/versions/0.9.1/source/Bridge/)
+
+</details>
+
+<a name="01--jailbreak-"></a>
+
+## [The original Jailbreak](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod) · A Pi under the display
+
+[<img src="docs/jailbreak/preview.gif" width="26%" alt="Toybox Alpha printing a blue 3DBenchy">](https://www.youtube.com/shorts/6WdmfVNmp5U) [<img src="docs/jailbreak/pi-mount.jpg" width="26%" alt="Pi Zero 2 mounted beneath the display">](docs/jailbreak/pi-mount.jpg) [<img src="docs/jailbreak/octoprint.jpg" width="26%" alt="OctoPrint reporting 20% progress on 3DBenchy">](docs/jailbreak/octoprint.jpg)
+
+ProtoModder designed and installed this mod on an Alpha 1 with a VET6 controller and a separate ESP8266. OctoPrint runs on the Pi Zero 2 and sends G-code over USB. **No printer firmware changes required.** The demo shows 3DBenchy at 20%. Switching hosts still needs testing. Use one at a time.
+
+[Watch the 22-second demo](https://www.youtube.com/shorts/6WdmfVNmp5U) · [Silent MP4](docs/jailbreak/original-jailbreak.mp4?raw=true) · [Build guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/Toybox-Alpha-Jail-Break-Mod)
+
+<details>
+<summary>Board research, test results and emulator plans</summary>
+
+- **Motion boards.** The Alpha 3 FCC sample shows V2.3. The upstream build targets V1.5. The [four HC32 builds](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1) are untested on hardware. [Board evidence](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Robin Nano comparison](Software/OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md)
+- **Alpha Link.** The operator physically checked the printer and confirmed the 0.8.2 warning was a [false positive](Software/Alpha%20Link/incident.md#operator-confirmed-false-positive). Physical heater cutoff remains unverified. [Follow-up tests](Software/Alpha%20Link/incident.md#follow-up-tests)
+- **Local service.** We built a [service emulator and virtual printer](Software/Alpha%20Link/emulators.md). A Toybox Cloud / Local Service selector is a proposal pending legal review and testing. Version 0.9.1 has no selector.
+
+[Board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s archive](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md) · [Stock ESP32 and HC32 records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md)
+
+[Alpha Link hardware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) · [OrcaSlicer presets](Software/Alpha%20Link/moonraker.md#which-connection-does-what) · [Stock slicer settings](https://github.com/ProtoModder/ToyBox-Riot/wiki/stock%E2%80%90slicer%E2%80%90settings) · [EEPROM notes](https://github.com/ProtoModder/ToyBox-Riot/wiki/eeprom%E2%80%90and%E2%80%90klipper%E2%80%90settings)
+
+</details>
+
+<a name="from-the-bench"></a>
+
+---
+
+[Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki) · [Build log](https://github.com/ProtoModder/ToyBox-Riot/wiki/Completed%E2%80%90Task) · [Open work](https://github.com/ProtoModder/ToyBox-Riot/wiki/to%E2%80%90do%E2%80%90list) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/ProtoModder/ToyBox-Riot/issues)
+
+Independent project by **ProtoModder**. No affiliation with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) and the printer modding community. AI assisted with documentation and the [20 Alpha Link builds](Software/Alpha%20Link/README.md#version-archive). [GPL v3](LICENSE) · Third-party files retain their own notices.
