@@ -1,0 +1,3 @@
+capture,elapsed_ms,received,busy,position_ok,ack_ok,pending
+1,4509,101,2,0,0,12
+2,4118,101,2,0,0,12
