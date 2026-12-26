@@ -9,6 +9,12 @@ ToyBox-Riot: mods and guides for Toybox printers.
 
 **[Toybox Alpha 1 hardware generation guide](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md)** · Compare Beta, Gen 1, Gen 1.5 and Gen 2 by the underside grille, mounting holes and controller boards. All four belong to the Alpha 1 family.
 
+| Gen 1 pattern · Four screws | Gen 1.5 pattern · Four empty holes |
+|:---:|:---:|
+| [<img src="docs/alpha-1/gen-1-wide.png" width="300" alt="Four silver screws around the smaller grille on the left">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) | [<img src="docs/alpha-1/gen-1-5-wide.png" width="300" alt="Four empty mounting holes around the smaller grille on the left">](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) |
+
+Look at the **left grille** in each photo. [Compare the close-ups](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md#compare-the-undersides) from the eBay and ShopGoodwill listings, then confirm the boards in your printer.
+
 [Board revisions, manufacturer evidence and firmware](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Four HC32 research builds and source](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1)
 
 **Check the board revision first.** The Alpha 3 FCC sample shows V2.3, while the upstream `Alpha3` build targets V1.5. None of these builds has been tested on a printer.

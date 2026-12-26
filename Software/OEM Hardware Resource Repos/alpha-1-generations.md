@@ -20,6 +20,20 @@ This classification draws on historical research, physical differences between e
 
 ² **Gen 1 board identification.** The table records the community’s Robin Nano-based classification. Tuorum describes a [modified Robin Mini in the original printer](https://github.com/tuorum/Toybox-3D-Printer-Info/wiki/Printer-Controller) and a [Robin Nano v1.2 fitted during a repair](https://github.com/tuorum/Toybox-3D-Printer-Info/wiki/My-Modifications). Check the board in the individual machine.
 
+## Compare the undersides
+
+Find the smaller grille to the left of the two tall columns of slots. Look just above its first slot, then at both ends of the short slot lower down. Those are the four mounting positions to compare.
+
+| Gen 1 pattern · Four screws | Gen 1.5 pattern · Four empty holes |
+|:---:|:---:|
+| <img src="../../docs/alpha-1/gen-1-wide.png" width="300" alt="Underside with the secondary grille at left and the main vents at right"> | <img src="../../docs/alpha-1/gen-1-5-wide.png" width="300" alt="Underside with the same secondary grille and unused mounting positions"> |
+| <img src="../../docs/alpha-1/gen-1-screws.png" width="198" alt="Two silver screw heads above the top slot and two flanking the short slot"> | <img src="../../docs/alpha-1/gen-1-5-holes.png" width="198" alt="Two empty holes above the top slot and two flanking the short slot"> |
+| eBay listing photo | ShopGoodwill listing photo |
+
+**Gen 2** omits this smaller grille and its four mounting holes. The Beta grille layout remains unconfirmed.
+
+These are direct crops from listing screenshots. They show the enclosure features only. A previous owner may have removed screws, so check the Wi-Fi module and controller markings before choosing a project.
+
 ## What to look for
 
 ### Beta
