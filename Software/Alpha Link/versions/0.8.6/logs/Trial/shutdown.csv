@@ -1,0 +1,4 @@
+ms_after_ack,sample,hotend_centi_c,target_centi_c,drive,checks
+80,330,21047,0,82,8
+285,331,21031,0,0,0
+445,332,21031,0,0,0
