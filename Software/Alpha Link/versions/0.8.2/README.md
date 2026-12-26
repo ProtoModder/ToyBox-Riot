@@ -5,7 +5,7 @@
 > [!WARNING]
 > **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The [0.8.2 shutdown warning and later rechecks](../../incident.md#follow-up-tests) do not establish physical heater isolation.
 
-**5% reached · intentional stop · likely false-positive shutdown warning**
+**5% reached · intentional stop · operator-confirmed false positive**
 
 An operator confirmed that the printer was physically producing the cube. The job passed the previous failure point, paused and resumed. The operator then canceled it. This is a partial print milestone. The original attempt did not produce a finished calibration cube.
 
@@ -47,7 +47,7 @@ The [ordered retry trace](logs/Trial/retry-082.jsonl) preserves 280 samples. Sam
 | 165 | Idle at 148.40 °C |
 | 280 | Idle at 44.78 °C with zero target |
 
-**Likely timing-related false alarm.** The operator canceled first. The firmware checked heater drive immediately after the off acknowledgment. An early nonzero reading could leave the warning latched even if the next reading showed zero. The [offline replay and later measurements](../../incident.md#why-the-warning-was-likely-a-false-positive) support this explanation. The original log omitted drive. It shows cooling and does not establish thermal runaway or the instant power stopped. Do not run this build.
+**Operator-confirmed false positive.** The operator physically checked the printer after canceling and confirmed there was no heater fault. The likely cause of the warning was the timing of the first reading. The firmware checked heater drive immediately after the off acknowledgment. An early nonzero reading could leave the warning latched even if the next reading showed zero. The [offline replay and later measurements](../../incident.md#operator-confirmed-false-positive) support this explanation. The original log omitted drive. It shows cooling and does not establish thermal runaway or the instant power stopped. Do not run this build.
 
 ## Where to read the code
 

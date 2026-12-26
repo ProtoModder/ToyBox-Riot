@@ -29,7 +29,7 @@ The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-0007
 
 **[Alpha Link 0.9.1](Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
 
-> **Research only.** The [20 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. [The likely timing-related warning on 0.8.2 and later tests](Alpha%20Link/incident.md#why-the-warning-was-likely-a-false-positive) explain what remains unverified.
+> **Research only.** The [20 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. The operator [confirmed that the 0.8.2 heater warning was a false positive](Alpha%20Link/incident.md#operator-confirmed-false-positive).
 
 [![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.1/media/README.md)
 

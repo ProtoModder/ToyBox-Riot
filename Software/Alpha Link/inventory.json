@@ -134,7 +134,7 @@
   {
     "version": "0.8.2",
     "title": "First confirmed physical print",
-    "status": "Partial print, canceled at 5%",
+    "status": "Partial print, canceled at 5%, operator confirmed false alarm",
     "private_build_bytes": 1236464,
     "source_files": 163,
     "records": 34,

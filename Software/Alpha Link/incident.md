@@ -30,9 +30,13 @@ Version 0.8.2 passed the previous failure point. A person observed physical prin
 | Two unavailable controller readings | A gap in telemetry | Peak temperature and electrical state during the gap |
 | Final sample 44.78 °C and idle | Observed cooling | Independent thermal protection, completed part and clean cancellation |
 
-### Why the warning was likely a false positive
+<a name="why-the-warning-was-likely-a-false-positive"></a>
 
-The operator canceled the print at 5%. The warning came **after** that stop request. A timing issue in the shutdown check best fits the evidence. There was no confirmed thermal runaway.
+### Operator-confirmed false positive
+
+**The operator physically checked the printer and confirmed that the 0.8.2 heater warning was a false positive.** The operator intentionally canceled at 5%. The warning followed the cancellation. The operator observed no heater fault or thermal runaway during this incident.
+
+**Likely cause.** The firmware appears to have checked heater drive too soon after shutdown. The original log did not record drive, so it cannot establish the exact timing.
 
 The [0.8.2 cancellation path](versions/0.8.2/source/src/stream.h#L197-L209) cleared the hot state, requested heater-off and checked the first reply immediately after acknowledgment. It made the decision without waiting for a second drive reading. A nonzero drive reading with a zero target could trigger code 7, a fallback off request and code 10. The [panel](versions/0.8.2/source/src/print_screen.h#L190-L192) displayed **“Check heater power!”**
 
