@@ -3,7 +3,7 @@
 [Archive](README.md) · [Trial timeline](incident.md) · [Publication and checks](archive.md)
 
 > [!WARNING]
-> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The most recent physical test ended with an unresolved heater shutdown warning.
+> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The [0.8.2 shutdown warning and later rechecks](incident.md#follow-up-tests) do not establish physical heater isolation.
 
 ## Four boundaries
 
@@ -20,7 +20,15 @@ flowchart LR
     U -->|samples and job state| T
 ```
 
-This depicts the late experimental builds. In 0.3.0–0.5.0 the laptop received the upload. In 0.6.x the LCD handled discovery while the laptop stored the file. In 0.7.0 the SD slot took over file storage. Only the final two versions contain the supervised job stream.
+This depicts the late experimental builds. In 0.3.0–0.5.0 the laptop received the upload. In 0.6.x the LCD handled discovery while the laptop stored the file. In 0.7.0 the SD slot took over file storage. The supervised job stream first appeared in 0.8.1.
+
+### Bridge UI and macros
+
+The [Bridge](versions/0.9.1/source/Bridge/bridge.py) serves the dashboard on loopback and separates it from the panel-facing adapter. Its [telemetry history](versions/0.9.1/source/Bridge/telemetry.py) keeps samples and job transitions. The [browser viewer](versions/0.9.1/source/Bridge/Web/viewer.js) draws extrusion paths locally. [Browse the screens](versions/0.9.1/media/README.md).
+
+The [editor](versions/0.9.1/source/Bridge/Web/macros.js) works with a fixed set of operations. The [Bridge protocol](versions/0.9.1/source/Bridge/macros.py) checks the expected revision before writing. The [panel store](versions/0.9.1/source/src/macro_store.h) reads back alternating copies. A sync does not run a macro. [The touchscreen](versions/0.9.1/source/src/macro_screen.h) prompts for each step. [Home all](versions/0.9.1/source/src/tools_run.h) rechecks the cold state between homing and the 5 mm lift.
+
+The [service and printer emulators](emulators.md) run separately. A cloud or local source selector is outside the 0.9.1 data path.
 
 ### Display and input
 

@@ -3,15 +3,33 @@
 [Project home](../../README.md) · [Software](../readme.md) · [Hardware resources](../OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md) · [How the system works](architecture.md) · [What was sanitized](archive.md)
 
 > [!WARNING]
-> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The most recent physical test ended with an unresolved heater shutdown warning.
+> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The [0.8.2 shutdown warning and later rechecks](incident.md#follow-up-tests) do not establish physical heater isolation.
 
 Alpha Link is ToyBox-Riot’s experimental firmware for the **ESP32 touchscreen** on the Toybox Alpha. The test unit had an ESP32-WROOM-32-series module on display PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. The display received sliced files, showed live status and supervised a local job. The motion controller kept its factory firmware. [Identify the hardware](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link).
 
 **Which project fits the hardware?** A basic display with a separate Wi-Fi module belongs to the [Jailbreak investigation](../readme.md#factory-board). The [SKR Pico conversion](../readme.md#skr-pico-conversion) replaces the controller. Check the display board and the motion controller together before choosing a project.
 
+## Alpha Link 0.9.1
+
+[Latest snapshot](versions/0.9.1/README.md) · [Bridge UI gallery](versions/0.9.1/media/README.md) · [20 versions](#version-archive) · [Emulator research](emulators.md)
+
+[![Alpha Link Bridge dashboard with simulated telemetry and six sample files](versions/0.9.1/media/bridge/dashboard.png)](versions/0.9.1/media/README.md)
+
+The Bridge shows what the printer reports, lets you inspect a file layer by layer and previews what the touchscreen will ask before a macro step. The [0.9.0 editor](versions/0.9.0/README.md) introduced eight slots. In [0.9.1](versions/0.9.1/README.md), Home all adds a 5 mm clearance lift and explains it on both screens.
+
+| SD library | Toolpath viewer |
+|---|---|
+| ![G-code tiles with layer previews](versions/0.9.1/media/bridge/library.png) | ![Interactive spiral vase preview](versions/0.9.1/media/bridge/viewer.png) |
+| **Bridge macro preview** | **Temperature history** |
+| ![Home all step in the Bridge](versions/0.9.1/media/bridge/home.png) | ![Temperature trace and job events](versions/0.9.1/media/bridge/trace.png) |
+
+*Offline screenshots with synthetic telemetry, sample files and a documentation address.* [See all 13 Bridge views for 0.9.1](versions/0.9.1/media/README.md).
+
 ## What happened on the bench
 
 A supervised test of 0.8.2 produced a physical print. The operator paused, resumed and intentionally stopped at 5%. The last job record showed 4,577 accepted commands and an unconfirmed heater shutdown. The target returned to zero and the measured temperature fell. The trial established physical printing on one unit. It did **not** establish clean cancellation, safe operation, completed print quality or compatibility with other units.
+
+In a [later 0.8.6 trial](versions/0.8.6/README.md), the controller reported nonzero drive 80 ms after acknowledgment and zero drive at 285 and 445 ms. The supervised test ended early. We did not independently measure power cutoff.
 
 [Read the incident timeline](incident.md) · [Review the ordered samples](versions/0.8.2/logs/Trial/retry-082.jsonl) · [Trace the reply parser](versions/0.8.2/source/src/stream.h)
 
@@ -19,7 +37,7 @@ A supervised test of 0.8.2 produced a physical print. The operator paused, resum
 
 ## Version archive
 
-The 12 rows below correspond to distinct saved ESP32 builds, oldest first. Each version has a separate sanitized source tree, a file comparison, development evidence and independent host rechecks. The 378 records include unsuccessful tests and repeated captures of the same work. They are not 378 independent trials.
+The 20 entries correspond to distinct saved ESP32 builds. The 434 evidence records include failures, repeated observations, offline rechecks and privacy summaries. Several records can cover one trial.
 
 | Version | Change | Bench evidence | Files |
 |---|---|---|---|
@@ -35,8 +53,20 @@ The 12 rows below correspond to distinct saved ESP32 builds, oldest first. Each 
 | [0.8.0](versions/0.8.0/README.md) | Read-only print monitor | Live telemetry and separate homing probe | [Source](versions/0.8.0/source/) · [84 records](versions/0.8.0/logs/README.md) |
 | [0.8.1](versions/0.8.1/README.md) | First supervised cube attempt | Stopped at 0% | [Source](versions/0.8.1/source/) · [45 records](versions/0.8.1/logs/README.md) |
 | [0.8.2](versions/0.8.2/README.md) | First confirmed physical print | Partial print, canceled at 5% | [Source](versions/0.8.2/source/) · [34 records](versions/0.8.2/logs/README.md) |
+| [0.8.3](versions/0.8.3/README.md) | Separate heat and shutdown diagnostics | Cold checks passed, start rejected | [Source](versions/0.8.3/source/) · [6 records](versions/0.8.3/logs/README.md) |
+| [0.8.4](versions/0.8.4/README.md) | Capture homing replies at print start | Canceled at 2%, shutdown warning | [Source](versions/0.8.4/source/) · [9 records](versions/0.8.4/logs/README.md) |
+| [0.8.5](versions/0.8.5/README.md) | Recheck an early heater drive mismatch | Two starts rejected during homing | [Source](versions/0.8.5/source/) · [7 records](versions/0.8.5/logs/README.md) |
+| [0.8.6](versions/0.8.6/README.md) | Homing after a canceled print | Print started, early cancel passed both rechecks | [Source](versions/0.8.6/source/) · [8 records](versions/0.8.6/logs/README.md) |
+| [0.8.7](versions/0.8.7/README.md) | Touchscreen filament tools and color correction | Timed filament session completed | [Source](versions/0.8.7/source/) · [7 records](versions/0.8.7/logs/README.md) |
+| [0.8.8](versions/0.8.8/README.md) | 205 °C filament tool experiment | Offline build and simulation only | [Source](versions/0.8.8/source/) · [5 records](versions/0.8.8/logs/README.md) |
+| [0.9.0](versions/0.9.0/README.md) | Bridge macro editor and SD review | Installed, defaults read back | [Source](versions/0.9.0/source/) · [7 records](versions/0.9.0/logs/README.md) |
+| [0.9.1](versions/0.9.1/README.md) | Home all with a 5 mm lift | Installed, Bridge and panel preview checked | [Source](versions/0.9.1/source/) · [7 records](versions/0.9.1/logs/README.md) |
 
 ## Explore by Feature
+
+- **What can I see in the Bridge?** Browse the [desktop and mobile layouts](versions/0.9.1/media/README.md) and [browser code](versions/0.9.1/source/Bridge/Web/).
+- **How do the display tools work?** Compare the [first filament session](versions/0.8.7/README.md) with the [offline 205 °C experiment](versions/0.8.8/README.md).
+- **Can it choose between cloud and local jobs?** [The two emulators](emulators.md) support research. A selector remains a proposal pending legal review and testing.
 
 - **Why did uploads change?** Compare [the laptop library](versions/0.3.0/README.md), [the native route layer](versions/0.6.0/README.md) and [SD storage](versions/0.7.0/README.md).
 - **How does the display read the machine?** See [the monitor](versions/0.8.0/README.md) and [the controller records](../OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/HC32F460/README.md).

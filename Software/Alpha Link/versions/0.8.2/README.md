@@ -1,9 +1,9 @@
 # Alpha Link 0.8.2 · First confirmed physical print
 
-[← 0.8.1](../0.8.1/README.md) · [All versions](../../README.md) · [Research notes](../../architecture.md) · [Publication policy](../../archive.md)
+[← 0.8.1](../0.8.1/README.md) · [0.8.3 →](../0.8.3/README.md) · [All versions](../../README.md) · [Research notes](../../architecture.md) · [Publication policy](../../archive.md)
 
 > [!WARNING]
-> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The most recent physical test ended with an unresolved heater shutdown warning.
+> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The [0.8.2 shutdown warning and later rechecks](../../incident.md#follow-up-tests) do not establish physical heater isolation.
 
 **5% reached · intentional stop · shutdown warning open**
 
@@ -64,4 +64,4 @@ The [ordered retry trace](logs/Trial/retry-082.jsonl) preserves 280 samples. Sam
 
 [rust](logs/Recheck/rust.txt) · [test desk](logs/Recheck/test_desk.txt) · [test store](logs/Recheck/test_store.txt)
 
-[← 0.8.1](../0.8.1/README.md) · [All versions](../../README.md) · [Research notes](../../architecture.md) · [Publication policy](../../archive.md)
+[← 0.8.1](../0.8.1/README.md) · [0.8.3 →](../0.8.3/README.md) · [All versions](../../README.md) · [Research notes](../../architecture.md) · [Publication policy](../../archive.md)

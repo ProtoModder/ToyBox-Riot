@@ -142,5 +142,101 @@
     "public_loader": false,
     "ready_for_use": false,
     "ai_assisted": true
+  },
+  {
+    "version": "0.8.3",
+    "title": "Separate heat and shutdown diagnostics",
+    "status": "Cold checks passed, start rejected",
+    "private_build_bytes": 1235680,
+    "source_files": 162,
+    "records": 6,
+    "path": "versions/0.8.3",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.8.4",
+    "title": "Capture homing replies at print start",
+    "status": "Canceled at 2%, shutdown warning",
+    "private_build_bytes": 1237392,
+    "source_files": 165,
+    "records": 9,
+    "path": "versions/0.8.4",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.8.5",
+    "title": "Recheck an early heater drive mismatch",
+    "status": "Two starts rejected during homing",
+    "private_build_bytes": 1237376,
+    "source_files": 165,
+    "records": 7,
+    "path": "versions/0.8.5",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.8.6",
+    "title": "Homing after a canceled print",
+    "status": "Print started, early cancel passed both rechecks",
+    "private_build_bytes": 1237520,
+    "source_files": 166,
+    "records": 8,
+    "path": "versions/0.8.6",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.8.7",
+    "title": "Touchscreen filament tools and color correction",
+    "status": "Timed filament session completed",
+    "private_build_bytes": 1245488,
+    "source_files": 175,
+    "records": 7,
+    "path": "versions/0.8.7",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.8.8",
+    "title": "205 °C filament tool experiment",
+    "status": "Offline build and simulation only",
+    "private_build_bytes": 1245488,
+    "source_files": 174,
+    "records": 5,
+    "path": "versions/0.8.8",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.0",
+    "title": "Bridge macro editor and SD review",
+    "status": "Installed, defaults read back",
+    "private_build_bytes": 1255280,
+    "source_files": 197,
+    "records": 7,
+    "path": "versions/0.9.0",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.1",
+    "title": "Home all with a 5 mm lift",
+    "status": "Installed, Bridge and panel preview checked",
+    "private_build_bytes": 1255248,
+    "source_files": 197,
+    "records": 7,
+    "path": "versions/0.9.1",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
   }
 ]

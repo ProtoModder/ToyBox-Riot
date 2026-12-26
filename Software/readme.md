@@ -27,7 +27,15 @@ Look for a basic ("dumb") LCD and a separate ESP Wi-Fi module beside the control
 
 The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. Alpha Link runs on the ESP32. The HC32F460 kept its factory firmware. Compare the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) with the [stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
 
-**Research only.** The [12 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. There is no public loader. Alpha Link is not ready for use. During the [supervised test](Alpha%20Link/incident.md), the operator canceled at 5% and the software could not confirm heater shutdown.
+**[Alpha Link 0.9.1](Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
+
+> **Research only.** The [20 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. [The 0.8.2 heater warning and later tests](Alpha%20Link/incident.md#follow-up-tests) explain what remains unverified.
+
+[![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.1/media/README.md)
+
+*Bridge UI with simulated readings and sample files.* [Browse the gallery](Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Alpha%20Link/versions/0.9.1/source/Bridge/)
+
+**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
 
 ## OrcaSlicer
 

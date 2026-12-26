@@ -32,7 +32,34 @@ Replace the factory controller with an SKR Pico. The original build used a Pi Ze
 
 **ESP32 on the touchscreen board and a separate HC32F460 motion controller.** Alpha Link replaces the display software and keeps the factory motion firmware. See the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) and [stock applications and controller records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
 
-**Research only.** The [12 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. There is no public loader. Alpha Link is not ready for use. During the [supervised test](Software/Alpha%20Link/incident.md), the operator canceled at 5% and the software could not confirm heater shutdown.
+**[Alpha Link 0.9.1](Software/Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Software/Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
+
+> **Research only.** The [20 archived versions](Software/Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. [The 0.8.2 heater warning and later tests](Software/Alpha%20Link/incident.md#follow-up-tests) explain what remains unverified.
+
+[![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Software/Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.1/media/README.md)
+
+*Bridge UI with simulated readings and sample files.* [Browse the gallery](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Software/Alpha%20Link/versions/0.9.1/source/Bridge/)
+
+| Layer viewer | Macro editor |
+|---|---|
+| ![Spiral vase toolpath with the top layer highlighted](Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png) | ![Editor with touchscreen preview and card sync review](Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png) |
+
+<details>
+<summary>See the touchscreen, file library, themes and mobile layout</summary>
+
+| SD library | Theme browser |
+|---|---|
+| ![Six sample files](Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png) | ![Foundry and other themes](Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png) |
+
+| Touchscreen macro list · 0.9.0 | Home all · 0.9.1 |
+|---|---|
+| ![Panel macro menu](Software/Alpha%20Link/versions/0.9.0/media/panel.png) | ![Panel confirmation for the clearance lift](Software/Alpha%20Link/versions/0.9.1/media/panel.png) |
+
+<p align="center"><img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/mobile.png" width="280" alt="Bridge UI at phone width"></p>
+
+</details>
+
+**[Emulator research](Software/Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
 
 ### [04 / Printable hardware](3D%20Models/README.md) <img align="right" src="docs/register.svg" alt="">
 

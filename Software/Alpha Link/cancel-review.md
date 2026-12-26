@@ -2,7 +2,7 @@
 
 [Alpha Link archive](README.md) · [0.8.2 incident](incident.md) · [Original Pi software](../OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20Raspberry%20Pi/README.md) · [Offline review cases](cancel-cases.csv)
 
-**A cancel request, a stopped sender and a confirmed heater shutdown are separate events.** The older Raspberry Pi application shows how those events can diverge. Alpha Link 0.8.2 already checks the heater separately. Its last supervised cancellation still ended in a warning.
+**A cancel request, a stopped sender and a confirmed heater shutdown are separate events.** The older Raspberry Pi application shows how those events can diverge. Alpha Link 0.8.2 already checks the heater separately. The 0.8.2 trial ended in a warning. [Later controller readings](incident.md#follow-up-tests) document a separate cancellation on 0.8.6.
 
 This review uses existing evidence. No firmware changed and no new hardware trial took place. Alpha Link remains experimental, with no public loader.
 

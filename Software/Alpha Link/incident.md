@@ -3,7 +3,7 @@
 [Archive](README.md) · [0.8.1](versions/0.8.1/README.md) · [0.8.2](versions/0.8.2/README.md)
 
 > [!WARNING]
-> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The most recent physical test ended with an unresolved heater shutdown warning.
+> **Development archive only. Alpha Link is not ready for use.** It was built and compiled with AI assistance. There is no public loader. Do not flash these snapshots or use them to run a printer. The [0.8.2 shutdown warning and later rechecks](incident.md#follow-up-tests) do not establish physical heater isolation.
 
 ## Attempt one · a shutdown warning at 0%
 
@@ -40,6 +40,18 @@ The [reason enum](versions/0.8.2/source/src/job.h) supplies the numbers. The pla
 
 The [earlier Pi software review](cancel-review.md) separates the UI state change, sender stop and controller evidence. Its warmup warning suggests an offline test case. It does not diagnose this printer.
 
-### Work remaining before another heated trial
+## Follow-up tests
 
-Instrument the order of the off request, acknowledgement and fresh heater reports, including drive output and sample age. Replay a stale response, delayed output transition, link loss and real nonzero demand in the offline harness. Require a clear distinction between a canceled job and a fault. Preserve the existing warning when shutdown is uncertain. Independent power isolation and thermal protection remain unverified. No public use or deployment is supported.
+| Build | What the test added | Evidence |
+|---|---|---|
+| [0.8.3](versions/0.8.3/README.md) | Separated the first fault from the shutdown decision. The next start stopped during homing before heat was requested. | [Session](versions/0.8.3/logs/Trial/session.jsonl) |
+| [0.8.4](versions/0.8.4/README.md) | A cancellation at 2% showed zero target but drive 86 after 58 ms. A gap hid the transition to zero. | [Reading](versions/0.8.4/logs/Trial/shutdown.csv) |
+| [0.8.5](versions/0.8.5/README.md) | Added two bounded rechecks for an early drive mismatch. A retained E coordinate caused two start rejections. | [Homing observations](versions/0.8.5/logs/Trial/homing.csv) |
+| [0.8.6](versions/0.8.6/README.md) | Accepted the retained coordinate within the reviewed bounds. A supervised early cancellation passed both rechecks. | [Three readings](versions/0.8.6/logs/Trial/shutdown.csv) |
+| [0.8.7](versions/0.8.7/README.md) | A timed filament session ended with zero reported drive on both rechecks. | [Filament readings](versions/0.8.7/logs/Trial/shutdown.csv) |
+
+### What the rechecks establish
+
+On 0.8.6 the controller reported drive 82 at 80 ms, then zero at 285 and 445 ms after acknowledgment. The target was zero throughout those three readings. This gives direct evidence of what the controller reported during a later cancellation. It cannot fill the missing samples from 0.8.2 or establish the instant electrical power stopped.
+
+Independent power isolation and thermal protection remain unverified. The early cancellation did not demonstrate a finished print. The [comparison with the Pi host](cancel-review.md) gives further context.
