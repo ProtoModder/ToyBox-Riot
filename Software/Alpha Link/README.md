@@ -9,6 +9,8 @@ Alpha Link is ToyBox-Riot’s experimental firmware for the **ESP32 touchscreen*
 
 **Which project fits the hardware?** A basic display with a separate Wi-Fi module belongs to the [Jailbreak investigation](../readme.md#factory-board). The [SKR Pico conversion](../readme.md#skr-pico-conversion) replaces the controller. Check the display board and the motion controller together before choosing a project.
 
+**Which Alpha 1 generation?** [Gen 1.5 and Gen 2](../OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md) share the Alpha Link development target. Check the PCB revision on each machine. The earlier Gen 1 ESP8266 layout requires separate firmware research.
+
 ## Alpha Link 0.9.1
 
 [Latest snapshot](versions/0.9.1/README.md) · [Bridge UI gallery](versions/0.9.1/media/README.md) · [20 versions](#version-archive) · [Emulator research](emulators.md)

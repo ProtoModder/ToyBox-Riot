@@ -8,6 +8,8 @@
 
 ## Retail machines and manufacturer evidence
 
+The [Alpha 1 hardware guide](../alpha-1-generations.md) uses community labels for four configurations within the Alpha 1 family. Its Gen 2 label is separate from the Alpha 2 retail model below. Gen 1.5 also does not identify a board marked V1.5.
+
 Each FCC report identifies the manufacturer declared for the submitted product. It does not establish who designed the PCB or which parts shipped in every production run. The [FCC index](fcc.csv) records 76 exhibits across six filings. For a blocked attachment, look up the ID in the [FCC equipment search](https://www.fcc.gov/oet/ea/fccid) and use the exhibit number.
 
 | Machine | Manufacturer evidence | Board evidence | Firmware status |

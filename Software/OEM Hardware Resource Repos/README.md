@@ -4,6 +4,10 @@
 
 [Firmware and hardware research](Firmware%20research/README.md) covers the model matrix, Marlin targets, firmware inventories and unresolved board assignments.
 
+## Toybox Alpha 1 generations
+
+[Compare Beta, Gen 1, Gen 1.5 and Gen 2](alpha-1-generations.md) before matching your boards to the records below. The secondary grille and mounting holes distinguish the two ESP32 enclosure styles. These community labels apply only to the Alpha 1.
+
 ## Start with the radio and the board markings
 
 A touch panel alone does not identify an Alpha. Find the radio, the card slot and the full chip marking on the motion controller. Record those three details before using a wiring diagram, comparing a configuration or choosing a project.

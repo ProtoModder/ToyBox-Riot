@@ -7,6 +7,8 @@ ToyBox-Riot: mods and guides for Toybox printers.
 
 ## Which controller do you have?
 
+**[Toybox Alpha 1 hardware generation guide](Software/OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md)** · Compare Beta, Gen 1, Gen 1.5 and Gen 2 by the underside grille, mounting holes and controller boards. All four belong to the Alpha 1 family.
+
 [Board revisions, manufacturer evidence and firmware](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Four HC32 research builds and source](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1)
 
 **Check the board revision first.** The Alpha 3 FCC sample shows V2.3, while the upstream `Alpha3` build targets V1.5. None of these builds has been tested on a printer.
