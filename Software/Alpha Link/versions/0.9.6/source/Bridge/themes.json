@@ -1,0 +1,737 @@
+[
+  {
+    "id": 0,
+    "name": "Classic",
+    "family": "Original",
+    "colors": [
+      "#0d1623",
+      "#1d2c40",
+      "#65edbd",
+      "#86caff",
+      "#ffc069",
+      "#f5faff",
+      "#a6bcd3",
+      "#258c82"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Foundry",
+    "family": "Instrument",
+    "colors": [
+      "#171817",
+      "#282927",
+      "#ffa221",
+      "#ffd693",
+      "#ffc65d",
+      "#fff9ed",
+      "#c6c3b8",
+      "#e6631c"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Blueprint",
+    "family": "Instrument",
+    "colors": [
+      "#052655",
+      "#103c78",
+      "#62f5ff",
+      "#a8d5ff",
+      "#ffdf80",
+      "#f0fbff",
+      "#b2d7fc",
+      "#3d86ee"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Pit Lane",
+    "family": "Instrument",
+    "colors": [
+      "#121315",
+      "#232429",
+      "#ff625c",
+      "#ffe09a",
+      "#ffb966",
+      "#f5f5f6",
+      "#c5c8d1",
+      "#c72238"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Polar Lab",
+    "family": "Instrument",
+    "colors": [
+      "#eef2f5",
+      "#ffffff",
+      "#0056b5",
+      "#21646e",
+      "#924100",
+      "#101f32",
+      "#475568",
+      "#76c4e9"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Dusk Ridge",
+    "family": "Scenery",
+    "colors": [
+      "#191831",
+      "#302648",
+      "#ffa488",
+      "#ceb2ff",
+      "#ffd586",
+      "#fff5f8",
+      "#d2bfdc",
+      "#db557d"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Evergreen",
+    "family": "Scenery",
+    "colors": [
+      "#0b2425",
+      "#153739",
+      "#95dfb0",
+      "#ffda87",
+      "#ffe79b",
+      "#f4fff6",
+      "#b1cdc3",
+      "#388876"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Sandstone",
+    "family": "Scenery",
+    "colors": [
+      "#fff1dc",
+      "#fffbf1",
+      "#a63d1a",
+      "#804421",
+      "#864100",
+      "#3b1e19",
+      "#735448",
+      "#f1ae50"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Breakwater",
+    "family": "Scenery",
+    "colors": [
+      "#092339",
+      "#123952",
+      "#5ee0dc",
+      "#96ceff",
+      "#ffd08a",
+      "#effaff",
+      "#b4d4e4",
+      "#167caa"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Insert Coin",
+    "family": "Arcade",
+    "colors": [
+      "#1a1040",
+      "#30215e",
+      "#ffea52",
+      "#ff89cd",
+      "#ffd87a",
+      "#fff6ed",
+      "#dfc7ff",
+      "#8746ea"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Game Pocket",
+    "family": "Arcade",
+    "colors": [
+      "#cadd88",
+      "#ddea9b",
+      "#1d411f",
+      "#37502d",
+      "#4a3a0b",
+      "#162e1b",
+      "#365326",
+      "#83a645"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Laser Grid",
+    "family": "Arcade",
+    "colors": [
+      "#150b28",
+      "#291743",
+      "#ff7de0",
+      "#6ef3ff",
+      "#ffca65",
+      "#fff1ff",
+      "#cfbbe9",
+      "#622eab"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Block Party",
+    "family": "Arcade",
+    "colors": [
+      "#f5ebd7",
+      "#fff8e8",
+      "#9f251e",
+      "#184f9c",
+      "#883805",
+      "#191921",
+      "#5b5047",
+      "#f7be30"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Bauhaus",
+    "family": "Studio",
+    "colors": [
+      "#f6f1e5",
+      "#fffdf6",
+      "#b82c1d",
+      "#13479b",
+      "#8b3c09",
+      "#1a1917",
+      "#565149",
+      "#f4b928"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Ink & Paper",
+    "family": "Studio",
+    "colors": [
+      "#ffffff",
+      "#f0f0ee",
+      "#171717",
+      "#242424",
+      "#523625",
+      "#111111",
+      "#444444",
+      "#bbbbb8"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Lilac Bloom",
+    "family": "Studio",
+    "colors": [
+      "#f2eaf7",
+      "#fffaff",
+      "#6d329c",
+      "#963e67",
+      "#87400d",
+      "#311f45",
+      "#62536c",
+      "#e69ebb"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Matcha",
+    "family": "Studio",
+    "colors": [
+      "#eef1df",
+      "#f9faee",
+      "#315e3d",
+      "#745000",
+      "#874306",
+      "#1d3225",
+      "#53614c",
+      "#a9c476"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Saturn",
+    "family": "Celestial",
+    "colors": [
+      "#0c102a",
+      "#1b2146",
+      "#b6acff",
+      "#84dcff",
+      "#ffd88b",
+      "#f4f1ff",
+      "#c2c6ec",
+      "#745ce0"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Red Planet",
+    "family": "Celestial",
+    "colors": [
+      "#251218",
+      "#40232a",
+      "#ff946d",
+      "#ffe0ac",
+      "#ffd275",
+      "#fff3ea",
+      "#ecc2b4",
+      "#b94138"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Eclipse",
+    "family": "Celestial",
+    "colors": [
+      "#070b11",
+      "#151c27",
+      "#f7d27a",
+      "#c5d4e2",
+      "#ffd182",
+      "#fbf8f2",
+      "#bcc2cc",
+      "#e79f35"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Aurora",
+    "family": "Celestial",
+    "colors": [
+      "#061920",
+      "#102e39",
+      "#52efd4",
+      "#91baff",
+      "#ffd48a",
+      "#eaffff",
+      "#b6d4d5",
+      "#5360bd"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Hi-Fi",
+    "family": "Analog",
+    "colors": [
+      "#272320",
+      "#39312b",
+      "#ffc37b",
+      "#ffa393",
+      "#ffda95",
+      "#fff6e8",
+      "#d9c3a7",
+      "#c96431"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Poolside",
+    "family": "Analog",
+    "colors": [
+      "#fce7da",
+      "#fff7ea",
+      "#9e3344",
+      "#006372",
+      "#823200",
+      "#3b2228",
+      "#704e4e",
+      "#f7966f"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Saffron",
+    "family": "Analog",
+    "colors": [
+      "#ffd54a",
+      "#ffe785",
+      "#2e2415",
+      "#6f3114",
+      "#632904",
+      "#241a12",
+      "#5a3b24",
+      "#e95925"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "After Hours",
+    "family": "Analog",
+    "colors": [
+      "#191d2a",
+      "#282d41",
+      "#ff94a9",
+      "#88e3eb",
+      "#ffca83",
+      "#f8f4e7",
+      "#c6c8df",
+      "#a56dcd"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Rain District",
+    "family": "Skyline",
+    "colors": [
+      "#080d21",
+      "#121c36",
+      "#48f6ff",
+      "#ff77cb",
+      "#ffd45a",
+      "#f5fcff",
+      "#b1c7e8",
+      "#ed1976"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Sakura Signal",
+    "family": "Skyline",
+    "colors": [
+      "#1b0921",
+      "#321532",
+      "#ff91bd",
+      "#8bf9ff",
+      "#ffd986",
+      "#fff4fb",
+      "#e6bdde",
+      "#e22a74"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Solar Stack",
+    "family": "Skyline",
+    "colors": [
+      "#100d1d",
+      "#261838",
+      "#ffc24d",
+      "#ff86be",
+      "#ffe47b",
+      "#fff8ea",
+      "#e5c2eb",
+      "#fb4738"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Jade Harbor",
+    "family": "Skyline",
+    "colors": [
+      "#041918",
+      "#0b302c",
+      "#5afec0",
+      "#ffea70",
+      "#ffcb69",
+      "#f6fff3",
+      "#b3e2ca",
+      "#00aa91"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Redline",
+    "family": "Transit",
+    "colors": [
+      "#16090e",
+      "#2c121a",
+      "#ff605f",
+      "#69eaff",
+      "#ffd260",
+      "#fff6ed",
+      "#ebc3c3",
+      "#d91a41"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Night Express",
+    "family": "Transit",
+    "colors": [
+      "#09192a",
+      "#0f2948",
+      "#66cbff",
+      "#ffe181",
+      "#ffa960",
+      "#f0faff",
+      "#b6d7fa",
+      "#3869ff"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Hover Cab",
+    "family": "Transit",
+    "colors": [
+      "#151308",
+      "#2e2710",
+      "#ffe448",
+      "#5effec",
+      "#ffb86e",
+      "#fffaf0",
+      "#e0d8bc",
+      "#ff7608"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Neon Drift",
+    "family": "Transit",
+    "colors": [
+      "#120726",
+      "#251447",
+      "#ff68ff",
+      "#6fffea",
+      "#ffd774",
+      "#fbf7ff",
+      "#d6bcff",
+      "#9130ff"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Kitsune",
+    "family": "Visor",
+    "colors": [
+      "#1c0813",
+      "#341123",
+      "#ff7786",
+      "#fbdb9c",
+      "#ffc45f",
+      "#fff9f8",
+      "#eebdcf",
+      "#e31255"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Chrome Skull",
+    "family": "Visor",
+    "colors": [
+      "#070d13",
+      "#18242e",
+      "#e4faff",
+      "#73fafa",
+      "#ffaf64",
+      "#ffffff",
+      "#b9c8d5",
+      "#238ee6"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Phase Owl",
+    "family": "Visor",
+    "colors": [
+      "#0f0a20",
+      "#261540",
+      "#d7a5ff",
+      "#e9ff49",
+      "#ffcc5d",
+      "#fcf6ff",
+      "#d5c5ff",
+      "#883af5"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Ghost Unit",
+    "family": "Visor",
+    "colors": [
+      "#001816",
+      "#0e2c2b",
+      "#64ffba",
+      "#68deff",
+      "#ffca76",
+      "#f5fdf8",
+      "#b7e2d4",
+      "#00967c"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Acid Trace",
+    "family": "Signal",
+    "colors": [
+      "#0a1106",
+      "#192310",
+      "#bbff38",
+      "#6afac0",
+      "#ffd066",
+      "#f6ffe6",
+      "#c6d6b4",
+      "#6eb70b"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Violet Relay",
+    "family": "Signal",
+    "colors": [
+      "#100d2d",
+      "#231e48",
+      "#ba99ff",
+      "#ff9adb",
+      "#ffe268",
+      "#fbf9ff",
+      "#d3c5fc",
+      "#7346ff"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Synapse",
+    "family": "Signal",
+    "colors": [
+      "#200c12",
+      "#371621",
+      "#ff8871",
+      "#a0eaff",
+      "#ffd373",
+      "#fff6ed",
+      "#e9c0c4",
+      "#f12848"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Blue Screen",
+    "family": "Signal",
+    "colors": [
+      "#021340",
+      "#052770",
+      "#65f5ff",
+      "#f0ff8f",
+      "#ffcc5f",
+      "#f2fdff",
+      "#b0cffd",
+      "#1145f5"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Noodle Bar",
+    "family": "Nightlife",
+    "colors": [
+      "#250f09",
+      "#401d13",
+      "#ffa660",
+      "#ff829d",
+      "#ffe570",
+      "#fff3de",
+      "#f4c6b3",
+      "#f44331"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Koi Current",
+    "family": "Nightlife",
+    "colors": [
+      "#061628",
+      "#0b293e",
+      "#70efff",
+      "#ff967b",
+      "#ffdb74",
+      "#efffff",
+      "#bedef9",
+      "#f95836"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Tape Deck",
+    "family": "Nightlife",
+    "colors": [
+      "#22102b",
+      "#391842",
+      "#ff8fd9",
+      "#7cf5ff",
+      "#ffda5e",
+      "#fff3fa",
+      "#e2caee",
+      "#e730a8"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Voltage Club",
+    "family": "Nightlife",
+    "colors": [
+      "#0b0722",
+      "#211744",
+      "#8dffff",
+      "#ff72ee",
+      "#ffee5f",
+      "#f9f6ff",
+      "#cdc2ff",
+      "#a323f0"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Toxic Dawn",
+    "family": "Frontier",
+    "colors": [
+      "#171607",
+      "#282811",
+      "#ebff4e",
+      "#ff996f",
+      "#ffe984",
+      "#fdfde8",
+      "#d8d8a8",
+      "#e77205"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Chrome Dunes",
+    "family": "Frontier",
+    "colors": [
+      "#12182a",
+      "#212e43",
+      "#b2f6ff",
+      "#ffadd9",
+      "#ffd271",
+      "#ffffff",
+      "#c7d4ed",
+      "#637bcd"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Dust Storm",
+    "family": "Frontier",
+    "colors": [
+      "#1c1010",
+      "#361f18",
+      "#ffab52",
+      "#aaffea",
+      "#ffea81",
+      "#fff4e5",
+      "#e6c9b9",
+      "#ec3920"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Lunar Port",
+    "family": "Frontier",
+    "colors": [
+      "#0c1023",
+      "#191f38",
+      "#9dbeff",
+      "#abffef",
+      "#ffc372",
+      "#f4f7ff",
+      "#c5cdec",
+      "#6552ef"
+    ]
+  }
+]

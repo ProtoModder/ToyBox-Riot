@@ -1,0 +1,1 @@
+The installed application matched its saved build. The Bridge and display reported the same version. The operator confirmed one successful presentation. The starting height was not recorded. The separate simulated sweep covered 39,201 positions, including 3,201 at or above Z90 with no Z command.
