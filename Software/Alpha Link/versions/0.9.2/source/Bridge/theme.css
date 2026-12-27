@@ -1,0 +1,11 @@
+#studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,30%);gap:var(--gap);align-items:start}
+#editor{position:sticky;top:15px}#dest button{flex:1}
+#choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:14px;padding:18px}
+#choices button{min-width:0;display:block;border:2px solid transparent;background:var(--soft);text-align:left;padding:0;overflow:hidden;border-radius:9px}
+#choices button:hover{border-color:var(--muted)}#choices button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#choices img,#large{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--bg)}#choices .row{padding:9px;justify-content:space-between}#choices small{color:var(--dim)}
+#large{margin:14px auto;border-radius:8px;max-width:320px}
+.editbody dl{padding:9px 0}#themeNote{color:var(--bad);margin:10px auto}#favorite[aria-pressed=true]{color:var(--accent)}#favorite[aria-pressed=true] svg{fill:currentColor}
+#applied{color:var(--ok)}#applied.waiting{color:var(--dim)}
+#tryBar{position:sticky;top:8px;background:var(--card);border:1px solid var(--accent);z-index:3}
+@media(max-width:800px){#studio{grid-template-columns:1fr}#editor{order:-1;position:static}#choices{grid-template-columns:1fr 1fr;gap:9px;padding:11px}#large{max-width:190px}.editbody{padding:10px 14px}#choices .row{font-size:12px}#filters{max-width:45%}}

@@ -1,0 +1,1 @@
+The ESP32 application update was verified. The panel reported storage and API startup. The host harness exercised 33 presentation scenarios, including all 11 stop points. This record does not confirm a physical presentation.
