@@ -29,19 +29,23 @@ ProtoModder confirmed the filmed build has a **VET6 motion controller and a sepa
 
 The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. Alpha Link runs on the ESP32. The HC32F460 kept its factory firmware. Compare the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) with the [stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
 
-**[Alpha Link 0.9.1](Alpha%20Link/versions/0.9.1/README.md)** adds a 5 mm lift to Home all. The [Bridge UI](Alpha%20Link/versions/0.9.1/media/README.md) brings the SD library, layer viewer, macro editor and temperature history into one dashboard. Each macro step still needs confirmation on the touchscreen.
+**[Alpha Link 0.9.9](Alpha%20Link/versions/0.9.9/README.md)** adds Live Tune, one-time layer actions and four routine templates. The panel starts the reviewed job and confirms macro steps. The paired Bridge can request changes to an eligible print. [Compare the eight new snapshots](Alpha%20Link/README.md#whats-new).
 
-> **Research only.** The [20 archived versions](Alpha%20Link/README.md#version-archive) were built and compiled with AI assistance. No public loader is available. Alpha Link is not ready for use. The operator [confirmed that the 0.8.2 heater warning was a false positive](Alpha%20Link/incident.md#operator-confirmed-false-positive).
+> **Research only.** All [28 snapshots](Alpha%20Link/README.md#version-archive) were built with AI assistance. No public loader is available. Do not flash. The 0.9.9 hardware check covered cold operation. Heating, motion and tuning during a print remain unverified on this build. [Earlier shutdown investigation](Alpha%20Link/incident.md)
 
-**The Bridge is optional for direct uploads.** With the Alpha Moon preset and a ready SD card, OrcaSlicer sends the file straight to the ESP32. The printer stores it locally. The laptop library and web dashboard still use the Bridge.
+[![Riot dashboard with the simulated cube at layer 63 of 150, a temperature trace and sample files](Alpha%20Link/versions/0.9.9/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.9/media/README.md)
 
-[See the three upload diagrams](Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Compare the two OrcaSlicer presets](Alpha%20Link/moonraker.md#which-connection-does-what)
+| Printer home | Print status | Tune draft |
+|:---:|:---:|:---:|
+| [![ToyBox-Riot home screen](Alpha%20Link/versions/0.9.9/media/panel/home.png)](Alpha%20Link/versions/0.9.9/media/panel/home.png) | [![Simulated print at 42 percent](Alpha%20Link/versions/0.9.9/media/panel/print.png)](Alpha%20Link/versions/0.9.9/media/panel/print.png) | [![Draft pause after layer 75](Alpha%20Link/versions/0.9.9/media/panel/tune.png)](Alpha%20Link/versions/0.9.9/media/panel/tune.png) |
 
-[![Alpha Link Bridge with sample temperature traces, printer status and SD file previews](Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.1/media/README.md)
+*Offline Bridge and touchscreen simulations in ToyBox-Riot, theme #50.* [Full gallery](Alpha%20Link/versions/0.9.9/media/README.md) · [Mobile layout](Alpha%20Link/versions/0.9.9/media/bridge/mobile.png) · [Bridge source](Alpha%20Link/versions/0.9.9/source/Bridge/)
 
-*Bridge UI with simulated readings and sample files.* [Browse the gallery](Alpha%20Link/versions/0.9.1/media/README.md) · [Read the Bridge source](Alpha%20Link/versions/0.9.1/source/Bridge/)
+**The Bridge is optional for direct uploads.** The Alpha Moon preset sends the file to the ESP32 when the SD card is ready. The laptop library and dashboard still need the Bridge. Uploading does not start a print.
 
-**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.1 has no source selector.
+[Three upload diagrams](Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [OrcaSlicer presets](Alpha%20Link/moonraker.md#which-connection-does-what) · [Live status and tuning](Alpha%20Link/moonraker.md#live-status-and-tuning)
+
+**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.9 has no source selector.
 
 ## OrcaSlicer
 

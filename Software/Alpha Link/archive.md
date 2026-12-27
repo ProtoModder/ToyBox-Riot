@@ -9,9 +9,13 @@
 
 The first seven snapshots cover 0.1.0 through 0.6.1. They came from the preserved development directories. For 0.1.0 and 0.2.0 the corresponding ZIP supplied the companion bridge. The next five came from the named 0.7.0 through 0.8.2 source checkpoints. The development candidate for 0.8.1 and first-print checkpoint for 0.8.2 did not introduce additional numbered firmware images. The trial evidence is filed with the applicable version.
 
-The eight snapshots from 0.8.3 through 0.9.1 come from version-specific build directories. Each build output matched the corresponding private application image. The two 0.9.x snapshots use the companion Bridge and test sources saved for those builds. We carried forward shared font notices, theme artwork, example settings, dependencies and legacy test fixtures from the previous export. Changes compare the files present in these selected sets. These are research snapshots with private build dependencies removed.
+The eight snapshots from 0.8.3 through 0.9.1 come from version-specific build directories. Each build output matched the corresponding private application image. The 0.9.0 and 0.9.1 snapshots use the companion Bridge and test sources saved for those builds. We carried forward shared font notices, theme artwork, example settings, dependencies and legacy test fixtures from the previous export. Changes compare the files present in these selected sets. These are research snapshots with private build dependencies removed.
 
-The maintainer checked all 20 local application descriptors and their private SHA-256 sidecars before export. Only application sizes appear in the inventory. The public checksums identify **sanitized bytes**. They cannot authenticate an installed application on a different printer.
+For 0.9.2 through 0.9.9, each saved ESP32 image matched its versioned build output and private checksum. Each export uses the matching firmware sources and the companion Bridge saved for that version. Shared test fixtures, artwork and font notices carry forward. The 0.9.7 countdown uses elapsed milliseconds from the first retained observation. The original clock and device identifiers stay private.
+
+Riot first appears in 0.9.8. The [0.9.8 gallery](versions/0.9.8/media/README.md) and [0.9.9 gallery](versions/0.9.9/media/README.md) use independent browser sessions with simulated responses and display frames rendered from each version’s C code. Both select the 50th theme, ID 49. The public 0.9.9 Rust fixture contains a synthetic thumbnail. The original job, derived layer table and device inputs stay private.
+
+The maintainer checked all 28 local application descriptors and their private SHA-256 sidecars before export. Only application sizes appear in the inventory. The public checksums identify **sanitized bytes**. They cannot authenticate an installed application on a different printer.
 
 ## What changed for publication
 
@@ -32,7 +36,7 @@ One early bridge log spans the first two versions. Another spans 0.7.0 through 0
 
 ## Host-only checks
 
-The first twelve versions account for 21 Python suite runs and 91 Rust tests. The eight later builds passed another 20 Python suite runs and 196 Rust tests. Repeated cases across versions count separately. Your local toolchain may differ. These examples operate on files on a development computer. They do not install firmware.
+The first twelve versions account for 21 Python suite runs and 91 Rust tests. Versions 0.8.3–0.9.1 added 20 Python suite runs and 196 Rust tests. Versions 0.9.2–0.9.9 added 33 Python suite runs and 217 Rust tests. The last two versions also passed nine touchscreen harness runs in total. Repeated cases across versions count separately. Your local toolchain may differ. These examples operate on files on a development computer. They do not install firmware.
 
 From the Alpha Link directory, verify the exported files with Python 3.
 
@@ -43,7 +47,7 @@ python verify.py
 With a Rust host toolchain installed, the following command exercises the most recent standalone parser and API tests.
 
 ```sh
-cargo test --locked --offline --manifest-path versions/0.9.1/source/api/Cargo.toml
+cargo test --locked --offline --manifest-path versions/0.9.9/source/api/Cargo.toml
 ```
 
 The `Recheck` folders hold the publication-time results. Older build logs describe private builds. Reading those logs as a current installation recipe would omit private dependencies and recovery safeguards.

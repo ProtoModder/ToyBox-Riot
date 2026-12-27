@@ -34,28 +34,40 @@ Look at the smaller grille in each photo. **Left** · Four screws suggest Gen 1.
 <a name="03--smart-lcd-firmware"></a>
 <a name="03--alpha-link-"></a>
 
-## [Alpha Link 0.9.1](Software/Alpha%20Link/versions/0.9.1/README.md) · Bridge UI
+## [Alpha Link 0.9.9](Software/Alpha%20Link/versions/0.9.9/README.md) · Live Tune
 
-> **Research only.** No public loader. Do not flash.
+> **Research only. No public loader. Do not flash.** The display passed cold hardware checks. Live tuning has only been tested in simulation.
 
-[![Bridge dashboard with simulated print status, temperature history and SD files](Software/Alpha%20Link/versions/0.9.1/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.1/media/README.md)
+The Bridge and printer now show the same print settings. **Tune** lets the operator draft a speed change, adjust the nozzle target or schedule a one-time layer action. Four new routine templates open in the macro editor. Each step still needs confirmation on the touchscreen.
 
-*Bridge UI with simulated readings and sample files.* [All 13 Bridge screens](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Upload diagrams](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed)
+[![Riot dashboard with the simulated cube at layer 63 of 150, a temperature trace and sample files](Software/Alpha%20Link/versions/0.9.9/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.9/media/README.md)
 
-**The Bridge is optional for direct uploads.** Early builds routed files through a laptop. We wrote a small Rust library for the ESP32 touchscreen that implements the subset of Moonraker’s API used by OrcaSlicer. With the [Alpha Moon preset](Software/Alpha%20Link/moonraker.md#which-connection-does-what) and a ready SD card, OrcaSlicer sends files straight to the printer.
+| Printer home | Print status | Tune draft |
+|:---:|:---:|:---:|
+| [![ToyBox-Riot home screen](Software/Alpha%20Link/versions/0.9.9/media/panel/home.png)](Software/Alpha%20Link/versions/0.9.9/media/panel/home.png) | [![Simulated print at 42 percent](Software/Alpha%20Link/versions/0.9.9/media/panel/print.png)](Software/Alpha%20Link/versions/0.9.9/media/panel/print.png) | [![Draft pause after layer 75](Software/Alpha%20Link/versions/0.9.9/media/panel/tune.png)](Software/Alpha%20Link/versions/0.9.9/media/panel/tune.png) |
 
-Alpha Link replaces the display software and keeps the HC32F460 motion firmware intact. Open the Bridge to browse files, inspect layers or edit macros. Each macro step needs confirmation on the touchscreen. Version 0.9.1 adds a 5 mm lift to Home all.
+*Offline Bridge and touchscreen simulations in ToyBox-Riot, theme #50.* [Full gallery](Software/Alpha%20Link/versions/0.9.9/media/README.md) · [Mobile layout](Software/Alpha%20Link/versions/0.9.9/media/bridge/mobile.png) · [Bridge source](Software/Alpha%20Link/versions/0.9.9/source/Bridge/)
+
+**The Bridge is optional for direct uploads.** With the [Alpha Moon preset](Software/Alpha%20Link/moonraker.md#which-connection-does-what) and a ready SD card, OrcaSlicer sends files straight to the ESP32. The touchscreen starts the reviewed job. The HC32F460 keeps its factory firmware.
+
+[What changed since 0.9.1](Software/Alpha%20Link/README.md#whats-new) · [Upload diagrams](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Hardware checks](Software/Alpha%20Link/versions/0.9.9/logs/Trial/summary.txt)
 
 <details>
-<summary>See the layer viewer, macro editor, library, themes and touchscreen</summary>
+<summary>Compare the Tune controls, routine templates and SD library</summary>
 
-[<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png" width="48%" alt="Spiral vase toolpath in the layer viewer">](Software/Alpha%20Link/versions/0.9.1/media/bridge/viewer.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png" width="48%" alt="Macro editor and touchscreen preview">](Software/Alpha%20Link/versions/0.9.1/media/bridge/editor.png)
+| Tune on the Bridge | The same draft on the printer |
+|---|---|
+| [![Bridge Tune dialog](Software/Alpha%20Link/versions/0.9.9/media/bridge/tune-detail.png)](Software/Alpha%20Link/versions/0.9.9/media/bridge/tune.png) | ![Printer Tune screen](Software/Alpha%20Link/versions/0.9.9/media/panel/tune.png) |
 
-[<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png" width="48%" alt="SD library with sample files">](Software/Alpha%20Link/versions/0.9.1/media/bridge/library.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png" width="48%" alt="Bridge theme browser">](Software/Alpha%20Link/versions/0.9.1/media/bridge/themes.png)
+Both drafts show 80% XY speed, a 207 °C target and a pause after layer 75. The settings are still pending.
 
-[<img src="Software/Alpha%20Link/versions/0.9.0/media/panel.png" width="48%" alt="Touchscreen macro slots in 0.9.0">](Software/Alpha%20Link/versions/0.9.0/media/panel.png) [<img src="Software/Alpha%20Link/versions/0.9.1/media/panel.png" width="48%" alt="Home all confirmation in 0.9.1">](Software/Alpha%20Link/versions/0.9.1/media/panel.png)
+| Routine templates | Layer viewer |
+|---|---|
+| [![Four routine templates](Software/Alpha%20Link/versions/0.9.9/media/bridge/routines.png)](Software/Alpha%20Link/versions/0.9.9/media/bridge/routines.png) | [![Spiral vase layer preview](Software/Alpha%20Link/versions/0.9.9/media/bridge/viewer.png)](Software/Alpha%20Link/versions/0.9.9/media/bridge/viewer.png) |
+| **SD library** | **Theme selector** |
+| [![Six sample toolpaths](Software/Alpha%20Link/versions/0.9.9/media/bridge/library.png)](Software/Alpha%20Link/versions/0.9.9/media/bridge/library.png) | [![Riot selected for both displays](Software/Alpha%20Link/versions/0.9.9/media/bridge/themes.png)](Software/Alpha%20Link/versions/0.9.9/media/bridge/themes.png) |
 
-[Mobile layout](Software/Alpha%20Link/versions/0.9.1/media/bridge/mobile.png) · [Full gallery](Software/Alpha%20Link/versions/0.9.1/media/README.md) · [Bridge source](Software/Alpha%20Link/versions/0.9.1/source/Bridge/)
+[Present print and motor release](Software/Alpha%20Link/versions/0.9.9/media/README.md#present-print-and-motor-release) · [Print history](Software/Alpha%20Link/versions/0.9.9/media/bridge/history.png) · [Mobile Tune](Software/Alpha%20Link/versions/0.9.9/media/bridge/mobile-tune.png)
 
 </details>
 
@@ -74,7 +86,7 @@ ProtoModder designed and installed this mod on an Alpha 1 with a VET6 controller
 
 - **Motion boards.** The Alpha 3 FCC sample shows V2.3. The upstream build targets V1.5. The [four HC32 builds](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1) are untested on hardware. [Board evidence](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Robin Nano comparison](Software/OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md)
 - **Alpha Link.** The operator physically checked the printer and confirmed the 0.8.2 warning was a [false positive](Software/Alpha%20Link/incident.md#operator-confirmed-false-positive). Physical heater cutoff remains unverified. [Follow-up tests](Software/Alpha%20Link/incident.md#follow-up-tests)
-- **Local service.** We built a [service emulator and virtual printer](Software/Alpha%20Link/emulators.md). A Toybox Cloud / Local Service selector is a proposal pending legal review and testing. Version 0.9.1 has no selector.
+- **Local service.** We built a [service emulator and virtual printer](Software/Alpha%20Link/emulators.md). A Toybox Cloud / Local Service selector is a proposal pending legal review and testing. Version 0.9.9 has no source selector.
 
 [Board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s archive](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md) · [Stock ESP32 and HC32 records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md)
 
@@ -88,4 +100,4 @@ ProtoModder designed and installed this mod on an Alpha 1 with a VET6 controller
 
 [Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki) · [Build log](https://github.com/ProtoModder/ToyBox-Riot/wiki/Completed%E2%80%90Task) · [Open work](https://github.com/ProtoModder/ToyBox-Riot/wiki/to%E2%80%90do%E2%80%90list) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/ProtoModder/ToyBox-Riot/issues)
 
-Independent project by **ProtoModder**. No affiliation with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) and the printer modding community. AI assisted with documentation and the [20 Alpha Link builds](Software/Alpha%20Link/README.md#version-archive). [GPL v3](LICENSE) · Third-party files retain their own notices.
+Independent project by **ProtoModder**. No affiliation with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) and the printer modding community. AI assisted with documentation and the [28 Alpha Link builds](Software/Alpha%20Link/README.md#version-archive). [GPL v3](LICENSE) · Third-party files retain their own notices.
