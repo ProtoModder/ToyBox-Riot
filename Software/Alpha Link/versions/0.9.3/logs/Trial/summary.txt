@@ -1,0 +1,1 @@
+The offline harness exercised 36 Test Present scenarios and 18 possible Z stop points. A later run on the printer reported error 13 at 0%. A separate read-only limits query informed the 0.9.4 decoder. No successful physical presentation is claimed here.
