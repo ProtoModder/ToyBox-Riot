@@ -1,0 +1,3 @@
+Private build 0.9.19-recovery · 1,305,888 bytes.
+Saved PlatformIO build succeeded. Project and version fields, embedded image digest, saved checksum and original build output matched. The image and its identifiers are withheld.
+The final link emitted a GNU stack note warning. This build was not warning-free.

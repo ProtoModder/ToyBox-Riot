@@ -1,0 +1,3 @@
+Installed on the test ESP32. An early monitor request returned HTTP 503. The later idle run passed 36 checks, including touch, controller status, subscriptions and storage. Pre-existing jobs and macros matched.
+Operator confirmed Check file on the panel. Direct upload and readback matched all 165,345 bytes. 6,607 lines, 50 layers, 741 s estimated. Zero file errors, heater target and drive both zero. No print started.
+Separate offline run covered 65 storage and controller cases, 50 themes, eight Tune scenarios and a file-backed rollback including interrupted writes. No on-device rollback or power loss test.
