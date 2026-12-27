@@ -15,14 +15,20 @@ For 0.9.2 through 0.9.9, each saved ESP32 image matched its versioned build outp
 
 Riot first appears in 0.9.8. The [0.9.8 gallery](versions/0.9.8/media/README.md) and [0.9.9 gallery](versions/0.9.9/media/README.md) use independent browser sessions with simulated responses and display frames rendered from each version’s C code. Both select the 50th theme, ID 49. The public 0.9.9 Rust fixture contains a synthetic thumbnail. The original job, derived layer table and device inputs stay private.
 
-The maintainer checked all 28 local application descriptors and their private SHA-256 sidecars before export. Only application sizes appear in the inventory. The public checksums identify **sanitized bytes**. They cannot authenticate an installed application on a different printer.
+For 0.9.10 through 0.9.19, nine saved ESP32 images matched their version-specific build outputs and checksums. [0.9.14](versions/0.9.14/README.md) is a separate package of three unpaired OrcaSlicer templates. The inventory gives that entry a null private build size. The paired laptop’s profiles and package ZIP stay private.
+
+The [0.9.10](versions/0.9.10/media/README.md) and [0.9.19](versions/0.9.19/media/README.md) galleries use their own Bridge code with synthetic responses and ToyBox-Riot selected on both surfaces. We found no matching intermediate Bridge snapshots. Links to a later interface name that version. Panel frames come from each numbered firmware checkpoint. The paired printer and real job data were never used for the screenshots.
+
+Each new source inventory compares firmware with the preceding firmware build, skipping 0.9.14. Bridge changes compare the two nearest available Bridge snapshots. Selected host checks appear separately. The public Rust thumbnail and sample network settings carry forward from 0.9.9.
+
+The maintainer checked all 37 local application descriptors and their private SHA-256 sidecars before export. Only application sizes appear in the inventory. The public checksums identify **sanitized bytes**. They cannot authenticate an installed application on a different printer.
 
 ## What changed for publication
 
 | Material | Treatment |
 |---|---|
 | ESP32 C, host Python, Rust and web assets | Selected from the corresponding version into a clean publication folder. Network examples use documentation addresses and a synthetic adapter identity. The built-in temporary portal address, loopback and protocol constants may remain. |
-| Private inputs | No local device-key header, generated job fingerprint table, printer preset, user library, job file, Wi-Fi profile, unit calibration, raw card, NVS image or full flash dump |
+| Private inputs | No local device-key header, generated job fingerprint table, paired printer preset, user library, job file, Wi-Fi profile, unit calibration, raw card, NVS image or full flash dump |
 | Device operations | No public loader, per-device installer, recovery tool, executable, deployable Alpha Link binary or pinned update script |
 | Images | Generated theme art, panel renders and reviewed Bridge screenshots with synthetic files, telemetry and documentation addresses. No personal screen or camera captures. Font notices remain with snapshots that include the typeface data. |
 | Testing | Relevant harnesses, protocol fixtures, verification logs and failure cases. Device-specific tests may depend on artifacts intentionally withheld. |
@@ -36,7 +42,9 @@ One early bridge log spans the first two versions. Another spans 0.7.0 through 0
 
 ## Host-only checks
 
-The first twelve versions account for 21 Python suite runs and 91 Rust tests. Versions 0.8.3–0.9.1 added 20 Python suite runs and 196 Rust tests. Versions 0.9.2–0.9.9 added 33 Python suite runs and 217 Rust tests. The last two versions also passed nine touchscreen harness runs in total. Repeated cases across versions count separately. Your local toolchain may differ. These examples operate on files on a development computer. They do not install firmware.
+The first twelve versions account for 21 Python suite runs and 91 Rust tests. Versions 0.8.3–0.9.1 added 20 Python suite runs and 196 Rust tests. Versions 0.9.2–0.9.9 added 33 Python suite runs and 217 Rust tests. Versions 0.9.8 and 0.9.9 also passed nine touchscreen harness runs in total.
+
+For 0.9.10–0.9.19 we reran 355 Rust tests across nine firmware exports, six Bridge suites on each of two snapshots and offline panel renders on all nine. Generic templates matched the saved package. The [0.9.19 record](versions/0.9.19/logs/README.md) distinguishes the installed check from simulated storage, motion and rollback tests. Repeated cases across versions count separately. Your local toolchain may differ. These examples operate on files on a development computer. They do not install firmware.
 
 From the Alpha Link directory, verify the exported files with Python 3.
 
@@ -47,8 +55,10 @@ python verify.py
 With a Rust host toolchain installed, the following command exercises the most recent standalone parser and API tests.
 
 ```sh
-cargo test --locked --offline --manifest-path versions/0.9.9/source/api/Cargo.toml
+cargo test --locked --offline --manifest-path versions/0.9.19/source/api/Cargo.toml
 ```
+
+The default run skips `pla::tests::orca_files`. The publication check included it using local CLI slices. Those files are withheld. Offline mode also requires any toolchain dependencies to be available locally.
 
 The `Recheck` folders hold the publication-time results. Older build logs describe private builds. Reading those logs as a current installation recipe would omit private dependencies and recovery safeguards.
 
