@@ -1,0 +1,1 @@
+Generic templates used in CLI slicing. The later direct transfer was independent of the GUI. No GUI import, GUI upload or physical validation claimed.

@@ -1,0 +1,2 @@
+PASS archive integrity and exact JSON comparison against the unpaired template directory
+PASS three JSON objects checked for host, device, personal path and credential fields

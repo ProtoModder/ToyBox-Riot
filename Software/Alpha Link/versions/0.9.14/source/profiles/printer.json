@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "from": "User",
+    "name": "Alpha Link PLA 0.4",
+    "printer_settings_id": "Alpha Link PLA 0.4",
+    "version": "2.5.4.0",
+    "printer_model": "Generic Marlin Printer",
+    "printer_variant": "0.4",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "75x0",
+        "75x80",
+        "0x80"
+    ],
+    "printable_height": "80",
+    "gcode_flavor": "marlin",
+    "extruder_type": [
+        "Direct Drive"
+    ],
+    "use_relative_e_distances": "0",
+    "machine_start_gcode": "; ALPHA_LINK_PLA_V1\nM140 S0\nG21\nG90\nM82\nG28\nG1 Z5 F300\nM400\nM104 S210\nM109 S210\nG92 E0",
+    "machine_end_gcode": "M400\nM104 S0\n; ALPHA_LINK_END_V1",
+    "emit_machine_limits_to_gcode": "0",
+    "enable_progress": "1",
+    "retraction_length": [
+        "0.8"
+    ],
+    "retraction_speed": [
+        "20"
+    ],
+    "deretraction_speed": [
+        "20"
+    ],
+    "z_hop": [
+        "0.4"
+    ],
+    "enable_arc_fitting": "0",
+    "host_type": "moonraker"
+}
