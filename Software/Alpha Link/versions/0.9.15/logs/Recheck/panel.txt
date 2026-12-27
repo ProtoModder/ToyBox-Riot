@@ -1,0 +1,1 @@
+PASS offline panel rendering from 0.9.15-motion with synthetic readings, stubbed hardware and ToyBox-Riot selected (ID 49).
