@@ -1,0 +1,1 @@
+Operator observed Z90 travel and X/Y homing without Z homing. After reboot all three Bridge entry points showed Present print locked. No full baseline print established.
