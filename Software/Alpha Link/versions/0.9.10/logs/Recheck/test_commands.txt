@@ -1,0 +1,1 @@
+PASS six console queries, state and origin guards, replay, expiry, changed macro, confirmed steps, stop ownership
