@@ -1,0 +1,1 @@
+A separate read-only check captured a 75-byte limits report followed by its acknowledgment. The first ASCII decoder stopped at byte 20. The offline tests replayed the report, checked 600 single-bit changes and 75 truncations, and exercised disabled and changed limits. No physical clearance measurement was made.
