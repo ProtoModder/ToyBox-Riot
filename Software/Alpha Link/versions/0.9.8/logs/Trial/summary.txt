@@ -1,0 +1,1 @@
+The Bridge and touchscreen were checked offline. Signature shows the ToyBox-Riot artwork, and an earlier display keeps its existing palette. A later physical theme match is documented with 0.9.9. This entry makes no claim of a 0.9.8 hardware installation.
