@@ -1,0 +1,1 @@
+Offline file metadata, object status and subscription tests. Live verification came with the final installed build.
