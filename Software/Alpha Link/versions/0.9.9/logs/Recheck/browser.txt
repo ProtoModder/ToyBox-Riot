@@ -1,0 +1,3 @@
+Offline browser, intercepted local routes and simulated device replies.
+Verified 50 theme entries and ToyBox-Riot in the Signature filter. Both surfaces used ID 49.
+Captured desktop and narrow views. No unexpected requests or page exceptions.

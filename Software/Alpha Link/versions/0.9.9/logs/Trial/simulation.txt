@@ -1,0 +1,1 @@
+Private host checks used a simulated controller and timer. The saved report records 40 prior stream cases and eight Tune scenarios. Three runs completed all 150 layers. Other cases covered a missing acknowledgment, wrong target, overtemperature, cancellation and pause timeout. Physical behavior under load remains unverified.

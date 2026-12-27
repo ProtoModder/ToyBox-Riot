@@ -1,0 +1,3 @@
+ESP32 application descriptor matched 0.9.9-moon.
+The saved 1,287,552-byte application matched the build output and private checksum.
+The development build log reported success. The image and private digest are withheld.

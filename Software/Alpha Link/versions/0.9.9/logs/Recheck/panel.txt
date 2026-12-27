@@ -1,0 +1,6 @@
+Display simulator with hardware callbacks stubbed. Frame capture selected theme 49.
+PASS motor timer, release and unknown states across 50 themes, no extra confirmation or blocked result
+PASS 50 themes, paging, direction, confirmation delay, stale sync, expiry and manual continuation
+PASS 50 Tune screens, staged changes, explicit Apply, back, layer rules, stale and stopping jobs
+PASS all 50 themes, independent page 3 only, no completion shortcuts, lockout, expiry, sequence, wraparound
+PASS ToyBox-Riot menu, all four tiles, live display, local job lock and warning
