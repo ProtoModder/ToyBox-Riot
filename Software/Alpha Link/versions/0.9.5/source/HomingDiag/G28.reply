@@ -1,0 +1,5 @@
+echo:busy: processing
+echo:busy: processing
+echo:busy: processing
+X:80.00 Y:80.00 Z:0.00 E:0.00 Count X:7529 Y:7529 Z:0
+ok P15 B31

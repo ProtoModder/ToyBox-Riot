@@ -1,0 +1,1 @@
+Host tests replayed a completed cube and a separate Home all action. The latter covered 17 stop points. The touchscreen checks covered 49 themes, expiry and stale state. These observations came from simulations.
