@@ -1,0 +1,1 @@
+Journal wraparound and damaged entries exercised offline. The installed 0.9.19 history was empty.
