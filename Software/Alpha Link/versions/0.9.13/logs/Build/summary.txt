@@ -1,0 +1,2 @@
+Private build 0.9.13-sd · 1,300,944 bytes.
+Saved PlatformIO build succeeded. Project and version fields, embedded image digest, saved checksum and original build output matched. The image and its identifiers are withheld.
