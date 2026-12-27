@@ -1,0 +1,5 @@
+Reporting endstop status
+x_max: open
+y_max: open
+z_min: open
+ok P15 B31
