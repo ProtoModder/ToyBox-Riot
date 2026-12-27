@@ -1,0 +1,262 @@
+//! Incremental reader for the Alpha Link Orca PLA profile. Both preflight
+//! and execution use this exact state machine. The caller supplies storage.
+//! Only canonical commands produced here reach the existing UART worker.
+use super::Buffer;
+use core::{fmt::Write, slice, str};
+
+const U:i32=100_000;
+const MAX_LAYER:u32=400;
+const START:[&str;10]=["M140 S0","G21","G90","M82","G28","G1 Z5 F300","M400","M104 S210","M109 S210","G92 E0"];
+const PROFILE:u32=1;
+const SYNTAX:u32=2;
+const ORDER:u32=3;
+const BOUNDS:u32=4;
+const FLOW:u32=5;
+const LAYER:u32=6;
+const PROGRESS:u32=7;
+const INCOMPLETE:u32=8;
+const TEMPERATURE:u32=9;
+const SIZE:u32=10;
+const TIME:u32=11;
+type Result<T>=core::result::Result<T,u32>;
+
+#[repr(C)]
+#[derive(Clone,Copy,Default,Debug,PartialEq)]
+pub struct Stats {
+    pub line:u32,pub commands:u32,pub layers:u32,pub markers:u32,
+    pub seconds:u32,pub max_z:u32,pub error:u32,pub bytes:u32,
+}
+
+#[repr(C)]
+pub struct Reader {
+    stats:Stats,
+    axis:[i32;4], feed:i32, target:i32, deposit:i32,
+    declared:u32, stage:u32, start:u32, percent:u32, used:u32,
+    comment:u32, complete_layer:u32, xy:u32, cr:u32, last_reset:u32,
+    buf:[u8;144],
+}
+const _:()=assert!(core::mem::size_of::<Reader>()<=256 && core::mem::align_of::<Reader>()==4);
+
+fn number(s:&str)->Result<u32>{
+    if s.is_empty() || s.len()>7 || !s.bytes().all(|b|b.is_ascii_digit()){return Err(SYNTAX)}
+    s.parse().map_err(|_|SYNTAX)
+}
+// Never accept exponents, special floats or precision beyond five decimals.
+fn mm(s:&str)->Result<i32>{
+    let raw=s.strip_prefix('-').unwrap_or(s);
+    let (whole,frac)=raw.split_once('.').unwrap_or((raw,""));
+    if raw.is_empty() || raw.ends_with('.') || frac.len()>5 || whole.len()>5{return Err(SYNTAX)}
+    let mut v=if whole.is_empty(){0}else{number(whole)?};
+    if v>12000{return Err(BOUNDS)}
+    v*=U as u32;
+    if !frac.is_empty(){v+=number(frac)?*10u32.pow(5-frac.len() as u32);}
+    Ok(if s.starts_with('-'){-(v as i32)}else{v as i32})
+}
+fn duration(s:&str)->Result<u32>{
+    let mut prev=86401;
+    let mut total=0;
+    for word in s.split_ascii_whitespace(){
+        let scale=match word.as_bytes().last(){Some(b'h')=>3600,Some(b'm')=>60,Some(b's')=>1,_=>return Err(TIME)};
+        let n=number(&word[..word.len()-1])?;
+        if scale>=prev || n>(10800-total)/scale{return Err(TIME)}
+        total+=n*scale;prev=scale;
+    }
+    if total==0{return Err(TIME)}
+    Ok(total)
+}
+impl Reader{
+    fn movement(&mut self,tail:&str,w:&mut Buffer)->Result<()>{
+        let mut dest=self.axis;
+        let mut seen=0;
+        if self.target==0{return Err(LAYER)}
+        for arg in tail.split_ascii_whitespace(){
+            let i=b"XYZEF".iter().position(|a|*a==arg.as_bytes()[0]).ok_or(SYNTAX)?;
+            if seen&(1<<i)!=0{return Err(SYNTAX)}
+            seen|=1<<i;
+            let v=mm(&arg[1..])?;
+            if i==4 {self.feed=v/U;} else {dest[i]=v;}
+        }
+        if !(2..=12000).contains(&self.feed)||seen==0{return Err(SYNTAX)}
+        if seen&15==0{return Ok(())}
+        let [x,y,z,e]=dest;
+        let [px,py,pz,pe]=self.axis;
+        if seen&3!=0 {
+            if !(0..=75*U).contains(&x)||!(0..=80*U).contains(&y){return Err(BOUNDS)}
+            self.xy=1;
+        }
+        if !(U/5..=80*U+40000).contains(&z) || (z<self.target && !(z==pz && x==px && y==py && e<=pe)) || (self.xy==0 && z<5*U){
+            return Err(BOUNDS)
+        }
+        let de=e-pe;
+        let travel=(x-px).abs().max((y-py).abs());
+        if !(-U..=1000*U).contains(&e)||de.abs()>4*U || (travel==0 && de.abs()>U){
+            return Err(FLOW)
+        }
+        if de>0 && travel>0{
+            if z!=self.target || pz!=z || de>travel/6+1000{return Err(FLOW)}
+            self.complete_layer=1;self.deposit=z;
+        }
+        if de>0 && (self.xy==0||z!=self.target){return Err(FLOW)}
+        if dest==self.axis{return Ok(())}
+        let mut feed=self.feed.min(if de>0 {2400}else{3000});
+        if z!=pz {feed=feed.min(300);}
+        if travel==0 && de!=0 {feed=feed.min(1200);}
+        if de>0 && travel>0 {
+            feed=feed.min((150_i64*travel as i64/de as i64) as i32);
+        }
+        if feed<2{return Err(FLOW)}
+        // Render absolute positions with an explicit integer feed for tune.
+        // A numeric token never enters the UART as unparsed file text.
+        w.write_str("G1").map_err(|_|SIZE)?;
+        for (i,v) in dest.iter().enumerate(){
+            if seen&(1<<i)==0{continue}
+            let u=v.abs();
+            write!(w," {}{}{}",b"XYZE"[i] as char,if *v<0{"-"}else{""},u/U).map_err(|_|SIZE)?;
+            if u%U!=0{write!(w,".{:05}",u%U).map_err(|_|SIZE)?;}
+        }
+        write!(w," F{}",feed).map_err(|_|SIZE)?;
+        self.axis=dest;self.last_reset=0;
+        Ok(())
+    }
+    fn parse(&mut self,s:&str,w:&mut Buffer)->Result<()>{
+        let s=s.trim_ascii();
+        if s.is_empty(){return Ok(())}
+        if s.starts_with(';'){
+            if let Some(total)=s.strip_prefix("; total layer number: "){
+                if self.stage!=0 || self.declared!=0{return Err(LAYER)}
+                self.declared=number(total)?;
+                if !(1..=MAX_LAYER).contains(&self.declared){return Err(LAYER)}
+            }else if s=="; EXECUTABLE_BLOCK_START"{
+                if self.stage!=0 || self.declared==0{return Err(PROFILE)}
+                self.stage=1;
+            }else if s=="; ALPHA_LINK_PLA_V1"{
+                if self.stage!=1{return Err(PROFILE)}
+                self.stage=2;
+            }else if s==";LAYER_CHANGE"{
+                if self.stage!=3 || (self.stats.layers!=0 && self.complete_layer==0) ||
+                   self.stats.layers>=self.declared{return Err(LAYER)}
+                self.stats.layers+=1;self.complete_layer=0;self.target=0;
+            }else if let Some(z)=s.strip_prefix(";Z:"){
+                if self.stage!=3 || self.target!=0 || self.stats.layers==0{return Err(LAYER)}
+                self.target=mm(z)?;
+                if self.target!=self.deposit+U/5 || self.target>80*U{return Err(LAYER)}
+                self.stats.max_z=self.target as u32;
+            }else if s=="; ALPHA_LINK_END_V1"{
+                if self.stage!=5{return Err(ORDER)}
+                self.stage=6;
+                let lift=(self.axis[2]+U-1)/U+5;
+                if !(5..=86).contains(&lift){return Err(BOUNDS)}
+                write!(w,"G1 Z{} F300",lift).map_err(|_|SIZE)?;
+            }else if s=="; EXECUTABLE_BLOCK_END"{
+                if self.stage!=7{return Err(INCOMPLETE)}
+                self.stage=8;w.write_str("M400").map_err(|_|SIZE)?;
+            }else if let Some(t)=s.strip_prefix("; estimated printing time (normal mode) = "){
+                if self.stage!=8 || self.stats.seconds!=0{return Err(TIME)}
+                self.stats.seconds=duration(t)?;
+            }
+            return Ok(())
+        }
+        let s=s.split(';').next().unwrap_or("").trim_ascii_end();
+        if let Some(progress)=s.strip_prefix("M73 P"){
+            if !matches!(self.stage,1..=3|6){return Err(PROGRESS)}
+            let (p,r)=progress.split_once(" R").ok_or(PROGRESS)?;
+            let p=number(p)?;let r=number(r)?;
+            if p<self.percent || p>100 || r>180 || (self.stats.markers==0 && p!=0) ||
+               (p==100 && (r!=0 || self.stage!=6)) || (self.stage==6 && p!=100){return Err(PROGRESS)}
+            self.percent=p;self.stats.markers+=1;
+            if p==100{self.stage=7;}
+            write!(w,"M73 P{} R{}",p,r).map_err(|_|SIZE)?;
+            return Ok(())
+        }
+        if s.starts_with('M') && ["M104","M109","M140","M190","M141","M191"].iter().any(|p|s.starts_with(p))
+            && !(self.stage==2 && s==START[self.start as usize] || self.stage==4 && s=="M104 S0"){return Err(TEMPERATURE)}
+        match self.stage{
+            0|1=>return Err(PROFILE),
+            2=>{
+                if s!=START[self.start as usize]{return Err(ORDER)}
+                self.start+=1;
+                if self.start==START.len() as u32{
+                    self.stage=3;self.axis=[80*U,80*U,5*U,0];self.feed=300;
+                }
+                if s=="M140 S0"{return Ok(())} // suppress Orca bed heating, no bed UART
+            }
+            3=>match s{
+                "M106 S0"=>return Ok(()),
+                "G21"|"G90"|"M82" if self.stats.layers==0=>{},
+                "G92 E0"=>{self.axis[3]=0;self.last_reset=1;},
+                "M400"=>{
+                    if self.complete_layer==0 || self.stats.layers!=self.declared ||
+                       self.last_reset==0 || self.axis[2]<self.deposit{return Err(INCOMPLETE)}
+                    self.stage=4;
+                }
+                _=>return self.movement(s.strip_prefix("G1 ").ok_or(SYNTAX)?,w),
+            },
+            4 if s=="M104 S0"=>self.stage=5,
+            _=>return Err(ORDER),
+        }
+        w.write_str(s).map_err(|_|SIZE)
+    }
+
+    fn line(&mut self,out:&mut [u8])->Result<usize>{
+        self.stats.line+=1;
+        let used=self.used as usize;
+        self.used=0;self.comment=0;
+        let buf=self.buf;
+        let line=str::from_utf8(&buf[..used]).map_err(|_|SYNTAX)?;
+        let mut w=Buffer{dst:out,len:0};
+        self.parse(line,&mut w)?;
+        if w.len!=0 && !w.dst.starts_with(b"M73 ") && !w.dst.starts_with(b"M109 "){
+            self.stats.commands+=1;
+        }
+        Ok(w.len)
+    }
+    fn read(&mut self,data:&[u8],out:&mut [u8])->Result<(usize,usize)>{
+        for (i,&b) in data.iter().enumerate(){
+            self.stats.bytes+=1;
+            if self.cr!=0 && b!=b'\n'{return Err(SYNTAX)}
+            self.cr=(b==b'\r') as u32;
+            match b {
+                b'\r'=>continue,
+                b'\n'=>{
+                    let len=self.line(out)?;
+                    if len>0{return Ok((i+1,len))}
+                }
+                0..=8|11..=31|127=>return Err(SYNTAX),
+                _=>{
+                    if b==b';'{self.comment=1}
+                    if self.comment==1 && (self.used as usize==self.buf.len() || b>=128) {
+                        self.comment=2;
+                    }
+                    if self.comment==2{continue}
+                    if b>=128 || self.used as usize==self.buf.len(){return Err(SYNTAX)}
+                    self.buf[self.used as usize]=b;
+                    self.used+=1;
+                }
+            }
+        }
+        Ok((data.len(),0))
+    }
+}
+// C resets the opaque 256-byte context with zeroes. Each call consumes
+// through at most one emitted command. An empty chunk checks EOF.
+#[no_mangle]
+pub unsafe extern "C" fn alpha_pla(ctx:&mut Reader, data:*const u8, len:usize,
+                                  stats:&mut Stats, command:&mut [u8;84])->usize{
+    command[0]=0;
+    let read=if len==0{
+        if ctx.used!=0 || ctx.cr!=0 || ctx.stage!=8 || ctx.stats.seconds==0 {Err(INCOMPLETE)}else{Ok((0,0))}
+    }else{
+        ctx.read(slice::from_raw_parts(data,len),&mut command[..83])
+    };
+    let consumed=match read{
+        Ok((n,size))=>{command[size]=0;n}
+        Err(reason)=>{ctx.stats.error=reason;0}
+    };
+    *stats=ctx.stats;
+    if stats.error!=0 && (ctx.used!=0 || len==0){stats.line+=1;}
+    consumed
+}
+
+#[cfg(test)]
+#[path="pla_tests.rs"]
+mod tests;

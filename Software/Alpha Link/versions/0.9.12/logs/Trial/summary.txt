@@ -1,0 +1,1 @@
+Parser acceptance used local CLI fixtures. Rejection cases included unsupported and truncated input. No hardware installation of this checkpoint.

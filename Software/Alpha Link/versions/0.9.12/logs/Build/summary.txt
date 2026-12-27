@@ -1,0 +1,2 @@
+Private build 0.9.12-check · 1,298,928 bytes.
+Saved PlatformIO build succeeded. Project and version fields, embedded image digest, saved checksum and original build output matched. The image and its identifiers are withheld.
