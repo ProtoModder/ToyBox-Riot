@@ -1,0 +1,1 @@
+The Bridge and display reported the same version. The operator observed automatic release, and the controller acknowledged it. The countdown continued after dismissal. The observer caught only the final portion of the five-minute interval. Motor current was not measured.
