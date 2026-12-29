@@ -455,5 +455,65 @@
     "public_loader": false,
     "ready_for_use": false,
     "ai_assisted": true
+  },
+  {
+    "version": "0.9.19-p1",
+    "title": "Print from the check result, rafts and part cooling",
+    "status": "Installed. Fan operation and print start confirmed.",
+    "private_build_bytes": 1308192,
+    "source_files": 216,
+    "records": 11,
+    "path": "versions/0.9.19-p1",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.19-p2",
+    "title": "Warm retries and one Bridge confirmation",
+    "status": "Installed. Warm starts were simulated.",
+    "private_build_bytes": 1308288,
+    "source_files": 216,
+    "records": 11,
+    "path": "versions/0.9.19-p2",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.19-p3",
+    "title": "Split long first-layer moves",
+    "status": "Installed. File check passed. Two starts stopped at homing.",
+    "private_build_bytes": 1309104,
+    "source_files": 216,
+    "records": 11,
+    "path": "versions/0.9.19-p3",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.19-p4",
+    "title": "Homing fix and a completed 62-layer print",
+    "status": "Installed. Operator confirmed a physical print.",
+    "private_build_bytes": 1309056,
+    "source_files": 216,
+    "records": 12,
+    "path": "versions/0.9.19-p4",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
+  },
+  {
+    "version": "0.9.20",
+    "title": "XYZ jog and manual bed mesh",
+    "status": "Installed. Status and already-off request verified without motion.",
+    "private_build_bytes": 1320768,
+    "source_files": 227,
+    "records": 12,
+    "path": "versions/0.9.20",
+    "public_loader": false,
+    "ready_for_use": false,
+    "ai_assisted": true
   }
 ]

@@ -29,23 +29,23 @@ ProtoModder confirmed the filmed build has a **VET6 motion controller and a sepa
 
 The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. Alpha Link runs on the ESP32. The HC32F460 kept its factory firmware. Compare the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) with the [stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
 
-**[Alpha Link 0.9.19](Alpha%20Link/versions/0.9.19/README.md)** · The ESP32 verified a 50-layer file on SD with a zero heater target. The test ended before printing. A ready card can receive direct uploads without the Bridge. The touchscreen still controls print start.
+**[Alpha Link 0.9.20](Alpha%20Link/versions/0.9.20/README.md)** · The ESP32 display and paired laptop now share manual movement controls and a nine-point bed map. A [62-layer physical print](Alpha%20Link/versions/0.9.19-p4/README.md) finished on the previous build. The latest hardware check involved no movement.
 
-> **Research only.** [37 firmware builds and one slicer package](Alpha%20Link/README.md#version-archive) developed with AI assistance. No public loader. Do not flash these files or use them to run a printer.
+> **Research only.** [42 firmware builds and one slicer package](Alpha%20Link/README.md#version-archive) developed with AI assistance. No public loader. Do not flash these files or use them to run a printer.
 
-[![Riot dashboard tracking a simulated 50-layer gauge on layer 21](Alpha%20Link/versions/0.9.19/media/bridge/dashboard.png)](Alpha%20Link/versions/0.9.19/media/README.md)
+[![Bridge Jog and mesh, with a nine-point map and two SD profile slots](Alpha%20Link/versions/0.9.20/media/bridge/mesh.png)](Alpha%20Link/versions/0.9.20/media/README.md)
 
-| Checked file | Print status at 42% | Reset both draft |
+| Jog at Z 5.00 | Nine readings | SD profile A |
 |:---:|:---:|:---:|
-| [![Checked file](Alpha%20Link/versions/0.9.19/media/panel/checked.png)](Alpha%20Link/versions/0.9.19/media/panel/checked.png) | [![Print status at 42%](Alpha%20Link/versions/0.9.19/media/panel/live.png)](Alpha%20Link/versions/0.9.19/media/panel/live.png) | [![Reset both draft](Alpha%20Link/versions/0.9.19/media/panel/tune.png)](Alpha%20Link/versions/0.9.19/media/panel/tune.png) |
+| [![Jog at Z 5.00](Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png) | [![Nine readings](Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png) | [![SD profile A](Alpha%20Link/versions/0.9.20/media/panel/plate-save.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-save.png) |
 
-*Offline Bridge and printer simulations in ToyBox-Riot, theme #50.* [Full gallery](Alpha%20Link/versions/0.9.19/media/README.md) · [Theme selector](Alpha%20Link/versions/0.9.19/media/bridge/themes.png) · [Narrow layout](Alpha%20Link/versions/0.9.19/media/bridge/mobile.png)
+*Offline Bridge and touchscreen captures in ToyBox-Riot, theme #50. Both screens show the same example map.* [Full gallery](Alpha%20Link/versions/0.9.20/media/README.md) · [Phone layout](Alpha%20Link/versions/0.9.20/media/bridge/mesh-mobile.png) · [Theme selector](Alpha%20Link/versions/0.9.20/media/bridge/themes.png)
 
-The paired laptop adds a [restricted console](Alpha%20Link/versions/0.9.10/README.md), [Present print](Alpha%20Link/versions/0.9.11/README.md), [SD results](Alpha%20Link/versions/0.9.17/README.md) and [calibration and Tune](Alpha%20Link/versions/0.9.18/README.md). The [0.9.14 templates](Alpha%20Link/versions/0.9.14/source/profiles/README.md) are unpaired examples for offline study.
+The [print screen](Alpha%20Link/versions/0.9.19-p1/README.md) checks a new SD file before offering **Heat + print**. The [paired Bridge](Alpha%20Link/versions/0.9.19-p2/README.md) has one confirmation per reviewed action. A direct upload needs no laptop Bridge. Print start remains on the touchscreen.
 
-[Ten changes since 0.9.9](Alpha%20Link/README.md#whats-new) · [Upload diagrams](Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [OrcaSlicer connections](Alpha%20Link/moonraker.md#which-connection-does-what) · [Live status and tuning](Alpha%20Link/moonraker.md#live-status-and-tuning) · [Shutdown evidence](Alpha%20Link/incident.md)
+[Recent changes](Alpha%20Link/README.md#whats-new) · [OrcaSlicer connections](Alpha%20Link/moonraker.md#which-connection-does-what) · [Offline PLA templates](Alpha%20Link/versions/0.9.14/source/profiles/README.md) · [Live status and tuning](Alpha%20Link/moonraker.md#live-status-and-tuning) · [Shutdown evidence](Alpha%20Link/incident.md)
 
-**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.19 has no source selector.
+**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.20 has no source selector.
 
 ## OrcaSlicer
 

@@ -1,8 +1,8 @@
 # Alpha Moon · How OrcaSlicer reached the ESP32
 
-[Alpha Link](README.md) · [First Rust implementation](versions/0.6.0/source/api/src/lib.rs) · [Bridge UI](versions/0.9.19/media/README.md) · [Current file API](architecture.md#file-api)
+[Alpha Link](README.md) · [First Rust implementation](versions/0.6.0/source/api/src/lib.rs) · [Bridge UI](versions/0.9.20/media/README.md) · [Current file API](architecture.md#file-api)
 
-**The Bridge is optional for direct SD uploads in 0.9.19.** The ESP32 can store a file directly on a ready card. The team tested command-line slicing and a separate direct upload. Interactive upload from the slicer remains unverified. [Compare the three diagrams](#how-the-transfer-path-changed) · [Compare the presets](#which-connection-does-what)
+**The Bridge is optional for direct SD uploads in 0.9.20.** The ESP32 can store a file directly on a ready card. The project recorded direct OrcaSlicer upload to printer SD in the p4 workflow. Print start still requires a local touch. [Compare the three diagrams](#how-the-transfer-path-changed) · [Compare the presets](#which-connection-does-what)
 
 In Alpha Link 0.3.0, OrcaSlicer sent files to the laptop. By 0.6.0, it could address the touchscreen board directly. We called the new path **Alpha Moon**. We implemented the Moonraker discovery and file operations OrcaSlicer needed in a small Rust library on the ESP32. The factory HC32F460 continued to handle motion.
 
@@ -47,7 +47,7 @@ flowchart TD
 
 [0.6.0](versions/0.6.0/README.md) moved the Moonraker-compatible endpoint to the ESP32. OrcaSlicer could now address the printer directly, but **the Bridge was still required for storage**. With the laptop offline the ESP32 could [answer discovery requests](versions/0.6.0/logs/Installation/offline.txt) without accepting files. [0.6.1](versions/0.6.1/README.md) verified uploads and metadata under load.
 
-### 0.7.0–0.9.19 · The printer received and stored the upload
+### 0.7.0–0.9.20 · The printer received and stored the upload
 
 ```mermaid
 flowchart TD
@@ -57,7 +57,7 @@ flowchart TD
     P <-->|UART| M[HC32 motion controller]
 ```
 
-[0.7.0](versions/0.7.0/README.md) moved storage to the display board’s SD card. **The Bridge became optional for direct uploads.** In [0.9.19](versions/0.9.19/source/src/moon.c) the ESP32 writes to the card when it reports ready. The separate UART link lets the display talk to the factory controller. Uploading alone never starts a print.
+[0.7.0](versions/0.7.0/README.md) moved storage to the display board’s SD card. **The Bridge became optional for direct uploads.** In [0.9.20](versions/0.9.20/source/src/moon.c) the ESP32 writes to the card when it reports ready. The separate UART link lets the display talk to the factory controller. Uploading alone never starts a print.
 
 ## Which connection does what?
 
@@ -66,15 +66,15 @@ flowchart TD
 | **Alpha Moon** · Moonraker (Klipper), previously labeled **Alpha Moon - Review Only** | ESP32 on port 7125 → ready printer SD card | **No** |
 | **Alpha Link - Review Only** · OctoPrint | Laptop on loopback port 8766 → laptop review library | **Yes** |
 
-The [0.9.14 package](versions/0.9.14/source/profiles/README.md) contains machine, process and PLA definitions for the restricted parser. The generic machine profile names the Moonraker protocol. It has no paired address. The 0.9.19 Machine page lists **Alpha Link PLA 0.4** and **0.20 Standard** for this path.
+The [0.9.14 package](versions/0.9.14/source/profiles/README.md) contains machine, process and PLA definitions for the restricted parser. The generic machine profile names the Moonraker protocol. It has no paired address. The 0.9.20 Machine page lists **Alpha Link PLA 0.4** and **0.20 Standard** for this path.
 
-The [Bridge UI](versions/0.9.19/media/README.md) adds a dashboard, file previews, theme controls and macro editing. Its **Upload G-code** button saves to the laptop library. See the [two connection labels](versions/0.9.19/source/Bridge/Web/desk.js) in the Machine page source.
+The [Bridge UI](versions/0.9.20/media/README.md) adds a dashboard, file previews, theme controls and macro editing. Its **Upload G-code** button saves to the laptop library. See the [two connection labels](versions/0.9.20/source/Bridge/Web/desk.js) in the Machine page source.
 
-If the card is unavailable, the [firmware checks storage status](versions/0.9.19/source/src/moon.c). A compatible online Bridge can provide storage in some states. A card fault or unavailable store can cause rejection. A successful connection test alone does not establish where a file was saved.
+If the card is unavailable, the [firmware checks storage status](versions/0.9.20/source/src/moon.c). A compatible online Bridge can provide storage in some states. A card fault or unavailable store can cause rejection. A successful connection test alone does not establish where a file was saved.
 
 ## Live status and tuning
 
-[0.9.9](versions/0.9.9/README.md) adds a limited job interface alongside the existing upload path. The [Rust code](versions/0.9.19/source/api/src/live.rs) selects fields and formats replies. The [ESP32 transport](versions/0.9.19/source/src/moon_live.h) handles HTTP and one read-only WebSocket client. The [Bridge](versions/0.9.19/source/Bridge/tune.py) checks for a compatible panel.
+[0.9.9](versions/0.9.9/README.md) adds a limited job interface alongside the existing upload path. The [Rust code](versions/0.9.20/source/api/src/live.rs) selects fields and formats replies. The [ESP32 transport](versions/0.9.20/source/src/moon_live.h) handles HTTP and one read-only WebSocket client. The [Bridge](versions/0.9.20/source/Bridge/tune.py) checks for a compatible panel.
 
 | Interface | Limit |
 |---|---|
@@ -90,6 +90,12 @@ If the card is unavailable, the [firmware checks storage status](versions/0.9.19
 A file can appear in the SD list before it passes a check. [0.9.12](versions/0.9.12/README.md) introduced the PLA parser. [0.9.13](versions/0.9.13/README.md) tied one checked job to the current boot. [0.9.16](versions/0.9.16/README.md) exposed the resulting metadata. The slicer estimate and actual printing time are distinct.
 
 The [0.9.19 check](versions/0.9.19/README.md) verified an exact 165,345-byte readback and 50 layers. The heater stayed off. The operator did not start a print. [SD results](versions/0.9.17/README.md) and the [layer reset](versions/0.9.18/README.md) have separate simulation evidence.
+
+### Print after upload
+
+[0.9.19-p1](versions/0.9.19-p1/README.md) put the file check behind **Print** and added support for variable Z steps, rafts and part cooling. A new **Heat + print** tap is required after the check. [p3](versions/0.9.19-p3/README.md) splits long extrusion moves during validation and replay. The stored file stays unchanged.
+
+The operator confirmed a [completed print on p4](versions/0.9.19-p4/README.md). [0.9.20](versions/0.9.20/README.md) adds two SD mesh profiles. Enabling or disabling compensation clears the file check. The [Jog and mesh interface](architecture.md#jog-and-manual-mesh) is separate from the slicer’s upload API. Compensated printing has only been simulated.
 
 ## Where the code lives
 

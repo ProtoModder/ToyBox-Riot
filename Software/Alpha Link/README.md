@@ -11,40 +11,54 @@ Alpha Link is ToyBox-Riot’s experimental firmware for the **ESP32 touchscreen*
 
 **Which Alpha 1 generation?** [Gen 1.5 and Gen 2](../OEM%20Hardware%20Resource%20Repos/alpha-1-generations.md) share the Alpha Link development target. Check the PCB revision on each machine. The earlier Gen 1 ESP8266 layout requires separate firmware research.
 
-## Alpha Link 0.9.19 · Checked files on SD
+## Alpha Link 0.9.20 · Jog & mesh
 
-[Latest snapshot](versions/0.9.19/README.md) · [What’s new](#whats-new) · [38 milestones](#version-archive) · [Emulators](emulators.md) · [Verification](archive.md)
+[Latest snapshot](versions/0.9.20/README.md) · [What’s new](#whats-new) · [43 milestones](#version-archive) · [Emulators](emulators.md) · [Verification](archive.md)
 
-**The printer checked all 50 layers of a PLA gauge with the heater off.** The uploaded file matched on readback. The touchscreen and Bridge agreed on the result. The [0.9.19 hardware check](versions/0.9.19/logs/Trial/summary.txt) stopped before printing.
+**[0.9.19-p4 finished a physical print](versions/0.9.19-p4/README.md)** on the test printer. The operator confirmed the part. SD history recorded 62 of 62 layers, 124,340 commands and 1 h 17 min 31 s.
 
-[![Riot dashboard tracking a simulated 50-layer gauge on layer 21](versions/0.9.19/media/bridge/dashboard.png)](versions/0.9.19/media/README.md)
+**[0.9.20 adds Jog & mesh](versions/0.9.20/README.md)** to the Bridge and touchscreen. They share a nine-point map and two profiles on SD. This build passed a live status check without motion. Physical jog direction, clearance and first-layer correction still need testing.
 
-| Checked file | Print status at 42% | Reset both draft |
+[![Bridge Jog and mesh, with a nine-point map and two SD profile slots](versions/0.9.20/media/bridge/mesh.png)](versions/0.9.20/media/README.md)
+
+| Jog at Z 5.00 | Nine readings | SD profile A |
 |:---:|:---:|:---:|
-| [![Checked file](versions/0.9.19/media/panel/checked.png)](versions/0.9.19/media/panel/checked.png) | [![Print status at 42%](versions/0.9.19/media/panel/live.png)](versions/0.9.19/media/panel/live.png) | [![Reset both draft](versions/0.9.19/media/panel/tune.png)](versions/0.9.19/media/panel/tune.png) |
+| [![Jog at Z 5.00](versions/0.9.20/media/panel/plate-jog.png)](versions/0.9.20/media/panel/plate-jog.png) | [![Nine readings](versions/0.9.20/media/panel/plate-grid.png)](versions/0.9.20/media/panel/plate-grid.png) | [![SD profile A](versions/0.9.20/media/panel/plate-save.png)](versions/0.9.20/media/panel/plate-save.png) |
 
-*Offline Bridge and printer simulations in ToyBox-Riot, theme #50.* [Full gallery](versions/0.9.19/media/README.md) · [Theme selector](versions/0.9.19/media/bridge/themes.png) · [Narrow layout](versions/0.9.19/media/bridge/mobile.png)
+*Offline Bridge and touchscreen captures in ToyBox-Riot, theme #50. Both screens show the same example map.* [Full gallery](versions/0.9.20/media/README.md) · [Phone layout](versions/0.9.20/media/bridge/mesh-mobile.png) · [Theme selector](versions/0.9.20/media/bridge/themes.png)
 
 <details>
-<summary>Compare the file review, Tune, calibration and history screens</summary>
+<summary>See the dashboard, homing review and print confirmation</summary>
 
-| Bridge file details | Reopened on the printer |
+[![Riot dashboard showing the Jog and mesh navigation item](versions/0.9.20/media/bridge/dashboard.png)](versions/0.9.20/media/bridge/dashboard.png)
+
+| Idle page | Before homing | Home review |
+|:---:|:---:|:---:|
+| [![Idle page](versions/0.9.20/media/panel/jog-idle.png)](versions/0.9.20/media/panel/jog-idle.png) | [![Before homing](versions/0.9.20/media/panel/jog-locked.png)](versions/0.9.20/media/panel/jog-locked.png) | [![Home review](versions/0.9.20/media/panel/jog-confirm.png)](versions/0.9.20/media/panel/jog-confirm.png) |
+
+| Print on the file page | Checked and awaiting a new tap |
 |:---:|:---:|
-| [![Bridge file details](versions/0.9.19/media/bridge/checked.png)](versions/0.9.19/media/bridge/checked.png) | [![Reopened on the printer](versions/0.9.19/media/panel/review.png)](versions/0.9.19/media/panel/review.png) |
+| [![Print on the file page](versions/0.9.20/media/panel/print-cta.png)](versions/0.9.20/media/panel/print-cta.png) | [![Checked and awaiting a new tap](versions/0.9.20/media/panel/print-ready.png)](versions/0.9.20/media/panel/print-ready.png) |
 
-| Restore after layer 30 | Example SD history |
-|:---:|:---:|
-| [![Restore after layer 30](versions/0.9.19/media/bridge/tune-detail.png)](versions/0.9.19/media/bridge/tune-detail.png) | [![Example SD history](versions/0.9.19/media/bridge/results.png)](versions/0.9.19/media/bridge/results.png) |
+The file check runs from **Print**. Starting a job still takes a fresh **Heat + print** tap on the touchscreen.
 
-[![Calibration block with example measurements](versions/0.9.19/media/bridge/calibration.png)](versions/0.9.19/media/bridge/calibration.png)
-
-[Console](versions/0.9.19/media/bridge/console.png) · [Saved macros](versions/0.9.19/media/bridge/saved.png) · [Present print](versions/0.9.19/media/bridge/present.png) · [Layer viewer](versions/0.9.19/media/bridge/viewer.png) · [Measurement log](versions/0.9.19/media/bridge/mobile-calibration.png)
+[Home all](versions/0.9.20/media/bridge/review.png) · [Present print](versions/0.9.20/media/bridge/present.png) · [One recorded point](versions/0.9.20/media/bridge/jog.png) · [SD library](versions/0.9.20/media/bridge/library.png) · [History](versions/0.9.20/media/bridge/history.png)
 
 </details>
 
-The paired Bridge now shows checked file details, recent results and a calibration worksheet. During a simulated print, **Reset both** restored full XY speed and a 210 °C target after a chosen layer. Starting a job still requires the touchscreen.
-
 ## What's new
+
+The four patches and 0.9.20 were installed on the paired test unit on 28 December 2026. Each snapshot includes the matching Bridge and touchscreen code.
+
+| Version | What changed | Review |
+|---|---|---|
+| [0.9.19-p1](versions/0.9.19-p1/README.md) | Print checks the file before a fresh Heat + print tap. The reader gains raft, variable layer and part fan support. | [Changes](versions/0.9.19-p1/changes.md) · [Evidence](versions/0.9.19-p1/logs/README.md) |
+| [0.9.19-p2](versions/0.9.19-p2/README.md) | Home and retry distinguish residual warmth from heater output. Each paired action has one review. | [Changes](versions/0.9.19-p2/changes.md) · [Evidence](versions/0.9.19-p2/logs/README.md) |
+| [0.9.19-p3](versions/0.9.19-p3/README.md) | The reader divides long extrusion moves without editing the SD file. | [Changes](versions/0.9.19-p3/changes.md) · [Evidence](versions/0.9.19-p3/logs/README.md) |
+| [0.9.19-p4](versions/0.9.19-p4/README.md) | The home parser accepts a retained extruder counter. A supervised job finished all 62 layers. | [Changes](versions/0.9.19-p4/changes.md) · [Evidence](versions/0.9.19-p4/logs/README.md) |
+| [0.9.20](versions/0.9.20/README.md) | Bridge and panel share nine readings and two SD profiles. Compensation fades with height. | [Changes](versions/0.9.20/changes.md) · [Evidence](versions/0.9.20/logs/README.md) |
+
+### Earlier changes through 0.9.19
 
 The test printer went from 0.9.11 directly to 0.9.19. Between them, six firmware checkpoints were compiled and one slicer package was saved. The archived Bridge snapshots for this series are [0.9.10](versions/0.9.10/media/README.md) and [0.9.19](versions/0.9.19/media/README.md).
 
@@ -63,7 +77,7 @@ The test printer went from 0.9.11 directly to 0.9.19. Between them, six firmware
 
 ## Uploads and print control
 
-**The Bridge is optional for direct SD uploads.** The [experimental OrcaSlicer profiles](versions/0.9.14/source/profiles/README.md) describe a restricted PLA format. The project tested CLI slicing and direct upload separately. The interactive Send dialog remains unverified.
+**The Bridge is optional for direct SD uploads.** The project recorded a direct OrcaSlicer upload to the printer. The [0.9.14 templates](versions/0.9.14/source/profiles/README.md) are unpaired examples for offline study. The later parser added raft layers, variable Z steps and part cooling.
 
 ```mermaid
 flowchart TD
@@ -73,18 +87,20 @@ flowchart TD
     P <-->|UART| M[HC32 motion controller]
 ```
 
-1. **Stored.** The ESP32 writes the file to a ready SD card. Both upload choices stop at storage.
-2. **Checked.** The panel checks the file and reports a reason and line on failure. Only one job holds checked status. Reboot, card removal or an integrity failure clears it.
-3. **Reopened.** The operator reopens the checked file. Preparation and print start require local actions. The reader verifies each 4 KiB block while streaming.
-4. **Recorded.** The card keeps up to 32 results. The Bridge’s temperature timeline and browser calibration notes are separate.
+1. **Stored.** Both upload choices save the file. Neither queues a job.
+2. **Checked.** On an unchecked file, **Print** runs integrity and toolpath checks. The firmware can hold one checked job per boot. Switching compensation on or off clears it.
+3. **Confirmed.** The result offers **Heat + print**. A fresh touch is required. The reader checks each 4 KiB block again during streaming.
+4. **Recorded.** The card keeps 32 recent results separately from Bridge temperature history and browser measurements.
 
 [Three upload paths](moonraker.md#how-the-transfer-path-changed) · [When the Bridge is required](moonraker.md#which-connection-does-what) · [Live status and tuning](moonraker.md#live-status-and-tuning)
 
 ### What the current hardware test covered
 
-The [0.9.19 record](versions/0.9.19/README.md) covers installation, controller reports, existing jobs and macros, upload and a complete file check. A full print, physical pause and resume, cancellation, shutdown, presentation at different heights and on-device rollback remain open. The [0.9.11 presentation](versions/0.9.11/README.md) was a separate observation.
+[0.9.20](versions/0.9.20/README.md) reported its version on both surfaces, returned plate status and accepted an off request while compensation was already off. The movement, profile recovery and compensated replay tests ran offline. The [gallery](versions/0.9.20/media/README.md) uses synthetic readings.
 
 ## What happened on the bench
+
+On [p3](versions/0.9.19-p3/README.md), two attempts stopped at homing before heat. [p4](versions/0.9.19-p4/README.md) corrected the reply parser. The [SD result](versions/0.9.19-p4/logs/Trial/completion.json) records a complete job, and the development notes report zero target and drive at the end. Independent heater power isolation remains unverified.
 
 A supervised test of 0.8.2 produced a physical print. The operator paused, resumed and intentionally stopped at 5%. After 4,577 accepted commands, the immediate heater-off check raised a warning. The operator physically checked the printer and [confirmed a false positive](incident.md#operator-confirmed-false-positive). The target returned to zero and the measured temperature fell. The trial established physical printing on one unit. It did **not** establish clean cancellation, safe operation, completed print quality or compatibility with other units.
 
@@ -96,7 +112,7 @@ In a [later 0.8.6 trial](versions/0.8.6/README.md), the controller reported nonz
 
 ## Version archive
 
-The 38 milestones cover 37 distinct ESP32 builds and one unpaired slicer package. The 550 evidence records include failures, repeated observations, offline rechecks and privacy summaries. Several records can cover one trial.
+The 43 milestones cover 42 distinct ESP32 builds and one unpaired slicer package. The 607 evidence records include failures, repeated observations, offline rechecks and privacy summaries. Several records can cover one trial.
 
 | Version | Change | Bench evidence | Files |
 |---|---|---|---|
@@ -138,15 +154,22 @@ The 38 milestones cover 37 distinct ESP32 builds and one unpaired slicer package
 | [0.9.17](versions/0.9.17/README.md) | Print history on SD | Compiled checkpoint. History rollover and damage were simulated. | [Source](versions/0.9.17/source/) · [4 records](versions/0.9.17/logs/README.md) |
 | [0.9.18](versions/0.9.18/README.md) | Calibration and Reset both | Compiled checkpoint. Active tuning was simulated. | [Source](versions/0.9.18/source/) · [4 records](versions/0.9.18/logs/README.md) |
 | [0.9.19](versions/0.9.19/README.md) | Verified file check and recovery tests | Installed. A 50-layer file passed the touchscreen check with the heater off. | [Source](versions/0.9.19/source/) · [11 records](versions/0.9.19/logs/README.md) |
+| [0.9.19-p1](versions/0.9.19-p1/README.md) | Print from the check result, rafts and part cooling | Installed. Fan operation and print start confirmed. | [Source](versions/0.9.19-p1/source/) · [11 records](versions/0.9.19-p1/logs/README.md) |
+| [0.9.19-p2](versions/0.9.19-p2/README.md) | Warm retries and one Bridge confirmation | Installed. Warm starts were simulated. | [Source](versions/0.9.19-p2/source/) · [11 records](versions/0.9.19-p2/logs/README.md) |
+| [0.9.19-p3](versions/0.9.19-p3/README.md) | Split long first-layer moves | Installed. File check passed. Two starts stopped at homing. | [Source](versions/0.9.19-p3/source/) · [11 records](versions/0.9.19-p3/logs/README.md) |
+| [0.9.19-p4](versions/0.9.19-p4/README.md) | Homing fix and a completed 62-layer print | Installed. Operator confirmed a physical print. | [Source](versions/0.9.19-p4/source/) · [12 records](versions/0.9.19-p4/logs/README.md) |
+| [0.9.20](versions/0.9.20/README.md) | XYZ jog and manual bed mesh | Installed. Status and already-off request verified without motion. | [Source](versions/0.9.20/source/) · [12 records](versions/0.9.20/logs/README.md) |
 
 ## Explore by Feature
 
-- **What can be checked?** See the [PLA parser](versions/0.9.12/README.md), [reopened job](versions/0.9.13/README.md) and [file metadata](versions/0.9.16/README.md).
+- **Where is the mesh stored?** Compare [both screens](versions/0.9.20/media/README.md) and the [two SD profiles](architecture.md#jog-and-manual-mesh).
+- **Did a job finish?** See the [p4 result](versions/0.9.19-p4/README.md) and the [earlier homing failures](versions/0.9.19-p3/README.md).
+- **What can be checked?** See the [PLA parser](versions/0.9.12/README.md), [Print confirmation](versions/0.9.19-p1/README.md) and [file metadata](versions/0.9.16/README.md).
 - **Which history is saved?** Compare [SD results](versions/0.9.17/README.md) with [browser measurements](versions/0.9.19/media/README.md#calibration-and-history).
 - **What can Tune change?** Compare the [two drafts](versions/0.9.19/media/README.md#one-job-on-two-screens) with the [job checks](architecture.md#live-tune).
 - **Where is Present print?** Compare the [paired Bridge action](versions/0.9.11/README.md) with [the third macro page and idle timer](versions/0.9.9/media/README.md#present-print-and-motor-release).
 - **Which theme is this?** [ToyBox-Riot](versions/0.9.8/README.md) is the 50th theme. The zero-based selector displays 49.
-- **What can I see in the Bridge?** Browse the [desktop and mobile layouts](versions/0.9.19/media/README.md) and [browser code](versions/0.9.19/source/Bridge/Web/).
+- **What can I see in the Bridge?** Browse the [desktop and mobile layouts](versions/0.9.20/media/README.md) and [browser code](versions/0.9.20/source/Bridge/Web/).
 - **How do the display tools work?** Compare the [first filament session](versions/0.8.7/README.md) with the [offline 205 °C experiment](versions/0.8.8/README.md).
 - **Can it choose between cloud and local jobs?** [The two emulators](emulators.md) support research. A selector remains a proposal pending legal review and testing.
 
