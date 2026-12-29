@@ -1,0 +1,2 @@
+Private ESP32 build 0.9.19-p4 · 1,309,056 bytes.
+PlatformIO completed. Project and version fields, embedded image digest, saved checksum and checkpoint manifest matched. The link retained a GNU stack note warning. Image, private checksums and device inputs withheld.

@@ -1,0 +1,1 @@
+Installed with readback and reconnection. Two earlier homing replies passed the revised parser. The operator confirmed a completed physical job. The SD record reports 62 layers and 4,651 seconds. Target and drive returned to zero according to the development record.
