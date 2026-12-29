@@ -1,0 +1,1 @@
+Installed with readback. The operator confirmed physical part fan operation and a supervised print start. The 62-layer file check covered 156,587 lines. No completed print attributed to p1. Separate offline run included 65 controller and storage cases.
