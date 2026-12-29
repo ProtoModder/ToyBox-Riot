@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>Wi-Fi setup · Alpha Link</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121e;color:#f3f7fe;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;--mint:#66edc5;--line:#2d4056;--dim:#acc0d6}
+main{max-width:534px;margin:auto;padding:clamp(18px,5vh,60px) 16px 28px}
+header,.row,.nav,.network{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin:0 3px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:-.6px}
+.tag{font-size:12px;color:var(--mint);background:#14312f;padding:5px 11px;border-radius:20px;font-weight:600}
+article{background:#111f2f;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,5vw,30px);box-shadow:0 12px 38px #0002}
+.nav{gap:6px;margin-bottom:23px}.nav i{height:4px;border-radius:8px;flex:1;background:#2b4157}.nav i.on{background:var(--mint)}
+small{font-weight:650;color:var(--mint);font-size:12px;text-transform:uppercase;letter-spacing:1.45px}
+h1{font-size:clamp(23px,5.8vw,30px);line-height:1.16;margin:10px 0 13px;letter-spacing:-.9px;overflow-wrap:anywhere}p{color:var(--dim);font-size:15px;margin:0 0 22px}strong{color:#f2f6ff}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}input,select,button{font:inherit;color:inherit;border-radius:11px}
+input,select{width:100%;min-width:0;padding:12px 13px;background:#08131f;border:1px solid #425b76;margin-bottom:16px}
+input::placeholder{color:#8298ad}#pin{font-size:24px;letter-spacing:.2em;text-align:center;font-variant-numeric:tabular-nums}
+button{cursor:pointer;font-weight:650;background:none;border:0;min-height:44px;padding:10px 0;color:var(--mint);font-size:14px}
+button.primary{font-size:16px;width:100%;padding:13px 10px;background:var(--mint);color:#08251e}
+button:focus-visible,input:focus,select:focus{outline:3px solid #70baff;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}button:not(:disabled):hover{filter:brightness(1.13)}
+#list{max-height:300px;overflow:auto;margin:0 -4px}
+.network{width:100%;color:white;padding:12px;gap:14px;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.network:hover{background:#1d3045}.network span{overflow-wrap:anywhere;flex:1}.network em{display:block;font-weight:400;font-size:13px;color:var(--dim);font-style:normal}
+.network b{font-size:23px;font-weight:400;color:var(--mint)}svg{flex-shrink:0}
+#error{color:#ffd390;background:#362c21;padding:11px 14px;border-radius:9px;margin-top:16px;font-size:14px}
+#stop{color:var(--dim);font-weight:500;display:block;margin:10px auto}
+.foot{font-size:13px;text-align:center;padding:0 7px;margin:18px 0 0}
+.check{display:flex;align-items:center;gap:9px;font-weight:400;margin:0 0 18px}
+.check input{width:18px;height:18px;accent-color:var(--mint);margin:0}#dots{height:6px;border-radius:9px;background:#25384b;overflow:hidden}
+#dots:before{display:block;content:"";width:42%;height:6px;background:var(--mint);animation:move 1.4s ease-in-out infinite alternate}
+@keyframes move{to{transform:translateX(140%)}}@media(prefers-reduced-motion:reduce){#dots:before{animation:none}}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 32 30" width="30" height="28" aria-hidden="true"><path d="M0 9 16 1 32 9 16 17Z" fill="#66edc5"/><path d="M0 20 6 17 16 22 26 17 32 20 16 28Z" fill="#81caff"/></svg>Alpha Link</div><span class="tag">Local setup</span></header>
+<article>
+<div class="nav" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<noscript>Enable JavaScript to set up your printer.</noscript>
+<section id="unlock">
+<small>01 / Verify printer</small><h1>Connect your printer</h1>
+<p>Enter the eight-digit code on the Alpha Link display. Stay connected to the printer’s Wi-Fi even if your device says it has no internet.</p>
+<form id="pair" autocomplete="off" method="post">
+<label for="pin">Setup code</label>
+<input id="pin" inputmode="numeric" pattern="[0-9]{8}" required maxlength="8" placeholder="00000000" autocomplete="off">
+<button class="primary">Find networks</button>
+</form>
+<p class="foot">Check that the browser’s certificate SHA-256 fingerprint matches the printer display.</p>
+</section>
+<section id="choose" hidden>
+<small>02 / Wi-Fi</small><h1>Choose a network</h1>
+<p>Pick a 2.4 GHz network for your printer.</p>
+<div id="list"></div>
+<div class="row"><button id="manual">Enter a name</button><button id="rescan">Scan again</button></div>
+</section>
+<section id="join" hidden>
+<small>03 / Connect</small><h1 id="networkTitle">Network details</h1>
+<form id="credentials" autocomplete="off" method="post">
+<div id="custom">
+<label for="ssid">Network name</label><input id="ssid" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<label for="mode">Security</label><select id="mode"><option value="1">WPA2 / WPA3 Personal</option><option value="0">Open network</option></select>
+</div>
+<div id="secured">
+<label for="password">Wi-Fi password</label>
+<input id="password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" maxlength="63">
+<label class="check"><input id="reveal" type="checkbox">Show password</label>
+</div>
+<p id="warning" hidden>Anyone nearby can join this open network. Only continue if you trust it.</p>
+<button class="primary">Connect printer</button>
+</form>
+<button id="back">‹ Choose another network</button>
+</section>
+<section id="wait" hidden><small>03 / Connecting</small><h1>Testing Wi-Fi</h1><p>The printer will save this network once it gets an IP address. The setup network may briefly disconnect.</p><div id="dots"></div></section>
+<section id="done" hidden><small>Alpha Link</small><h1 id="result">Connected</h1><p id="message"></p></section>
+<div id="error" role="alert" hidden></div>
+</article>
+<p id="timer" class="foot">The setup network closes after 10 minutes.</p>
+<button id="stop" hidden>Cancel setup</button>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const encode=s=>new TextEncoder().encode(s);
+let code='',busy=false;
+function view(id){
+ for(const section of document.querySelectorAll('section'))section.hidden=section.id!==id;
+ const step={unlock:1,choose:2,join:3,wait:3,done:3}[id];
+ document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<step));
+ $('error').hidden=true;$('stop').hidden=!['choose','join'].includes(id);$('timer').hidden=id==='done';
+}
+function error(msg){$('error').textContent=msg;$('error').hidden=false}
+function finish(title,msg){
+ code='';$('password').value='';$('pin').value='';$('list').replaceChildren();
+ $('result').textContent=title;$('message').textContent=msg;view('done')
+}
+async function run(fn){
+ if(busy)return;
+ busy=true;$('error').hidden=true;
+ const controls=document.querySelectorAll('button');controls.forEach(b=>b.disabled=true);
+ try{await fn()}catch(e){
+  if(e.status===403||e.status===429){
+   code='';$('pin').value='';$('password').value='';view('unlock');
+   error(e.status===429?'Too many attempts. Wait 30 seconds.':'Check the setup code on the printer and try again.')
+  }else error(e.status===400?'Check the network details or restart setup if time is running out.':'Reconnect to the Alpha Link network and try again.')
+ }finally{busy=false;controls.forEach(b=>b.disabled=false)}
+}
+async function post(route,body){
+ const headers={'X-Setup-Code':code};if(body)headers['Content-Type']='application/octet-stream';
+ const ctrl=new AbortController(),id=setTimeout(()=>ctrl.abort(),9000);
+ try{
+  const res=await fetch('/'+route,{method:'POST',headers,body,cache:'no-store',redirect:'error',credentials:'omit',signal:ctrl.signal});
+  if(!res.ok)throw res;
+  return await res.text()
+ }finally{clearTimeout(id)}
+}
+function mode(){
+ const open=$('mode').value==='0';
+ $('secured').hidden=open;$('warning').hidden=!open;if(open)$('password').value='';
+ $('password').required=!open
+}
+function select(name,security){
+ $('ssid').value=name;$('mode').value=security;$('custom').hidden=!!name;
+ $('networkTitle').textContent=name||'Network details';$('password').value='';$('reveal').checked=false;$('password').type='password';
+ mode();view('join')
+}
+function strength(db){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('width',23);svg.setAttribute('height',20);svg.setAttribute('aria-hidden',true);
+ [4,8,12,17].forEach((h,i)=>{
+  const bar=document.createElementNS(svg.namespaceURI,'rect');
+  for(const [key,val] of Object.entries({x:i*6,y:19-h,width:4,height:h,rx:1,fill:db>[-110,-81,-70,-57][i]?'#66edc5':'#35495e'}))bar.setAttribute(key,val);
+  svg.append(bar)
+ });return svg
+}
+async function scan(){
+ const button=$('unlock').hidden?$('rescan'):$('pair').querySelector('button'),label=button.textContent;
+ button.textContent='Scanning…';
+ try{
+  const text=await post('scan');const found=new Set();$('list').replaceChildren();
+  for(const line of text.trim().split('\n')){
+   const [db,security,hex]=line.split(' ');
+   if(!hex||!/^(?:[0-9a-f]{2}){1,32}$/.test(hex)||found.has(hex+security))continue;
+   let name;try{name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)))}catch{continue}
+   found.add(hex+security);
+   const b=document.createElement('button'),n=document.createElement('span'),meta=document.createElement('em'),arrow=document.createElement('b');
+   n.textContent=name;meta.textContent=['Open','Password required','Unsupported security'][+security];n.append(meta);
+   arrow.textContent='›';b.className='network';b.disabled=security==='2';
+   b.append(strength(+db),n,arrow);b.onclick=()=>select(name,security);$('list').append(b)
+  }
+  if(!found.size)$('list').textContent='No nearby networks found.';
+  view('choose')
+ }catch(e){if(e.status===409)await watch();else throw e}finally{button.textContent=label}
+}
+async function watch(){
+ view('wait');
+ for(let i=0;i<22;i++){
+  await sleep(1400);
+  let status;try{status=await post('status')}catch{continue}
+  if(status.startsWith('saved '))return finish('Printer connected','Printer IP '+status.slice(6)+'. Rejoin your home Wi-Fi. The setup network will close automatically.');
+  if(status==='failed'||status==='nosave'||status==='idle'){
+   view('join');error(status==='nosave'?'Could not save settings. Cancel and try again.':'Could not join. Check the name, password and signal, then retry.');return
+  }
+ }
+ finish('Check the printer','Look for an IP address on the printer. If setup is still open, reconnect to the setup network and reload this page.')
+}
+$('pair').onsubmit=e=>{e.preventDefault();code=$('pin').value;$('pin').value='';run(scan)};
+$('rescan').onclick=()=>run(scan);$('manual').onclick=()=>select('','1');
+$('mode').onchange=mode;$('reveal').onchange=()=>{$('password').type=$('reveal').checked?'text':'password'};
+$('back').onclick=()=>{$('password').value='';view('choose')};
+$('stop').onclick=()=>run(async()=>{await post('cancel');finish('Setup canceled','The previous network settings are unchanged. Rejoin your usual Wi-Fi.')});
+$('credentials').onsubmit=e=>{
+ e.preventDefault();const name=encode($('ssid').value),pass=encode($('password').value),open=$('mode').value==='0';
+ if(!name.length||name.length>32||name.some(b=>b<32||b===127))return error('Use a network name of 1–32 bytes.');
+ if(!open&&(pass.length<8||pass.length>63||pass.some(b=>b<32||b>126)))return error('Use 8–63 printable ASCII characters.');
+ const packet=new Uint8Array([Number(open),name.length,pass.length,...name,...pass]);
+ pass.fill(0);$('password').value='';$('password').type='password';$('reveal').checked=false;
+ run(async()=>{try{await post('connect',packet)}catch(err){if(err.status&&err.status!==409)throw err}finally{packet.fill(0)}await watch()})
+};
+</script></body></html>

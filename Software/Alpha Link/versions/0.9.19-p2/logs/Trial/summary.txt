@@ -1,0 +1,1 @@
+Installed with readback and reconnection. Warm retries, residual heat checks and confirmation expiry were simulated. The recorded host suite covered 66 controller and storage cases.

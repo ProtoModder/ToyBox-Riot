@@ -1,0 +1,15 @@
+#calibration .columns{align-items:stretch}
+#calibration .card{min-width:0}
+#calibration .gaugeBody{padding:18px 22px 22px;display:grid;gap:16px}
+#calibration .gaugeBody p{color:var(--dim);line-height:1.55;margin:0;padding:0}
+#calibration .gaugeBody strong{color:var(--fg)}
+#calibration .gaugeBody button{justify-self:start}
+.gaugeArt{display:block;width:100%;color:var(--accent);height:174px}
+.gaugeArt text{font:600 13px var(--mono);fill:currentColor}
+#calibration .measureAxis{display:grid;grid-template-columns:1fr minmax(65px,1fr) 1fr;gap:10px;align-items:center}
+.measureAxis input{box-sizing:border-box;width:100%;min-width:0;font:15px var(--mono);padding:10px}
+.measureAxis output{text-align:right;font:14px var(--mono);color:var(--accent)}
+#calibration .measureNotes{margin-top:var(--gap)}
+.measureRow{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;padding:15px 22px;border-top:1px solid var(--line);font:13px var(--mono)}
+.measureRow time{color:var(--dim)}
+@media(max-width:720px){#calibration .gaugeBody{padding:15px}.measureRow{grid-template-columns:repeat(3,1fr);font-size:11px;gap:6px;padding:14px}.measureRow time{grid-column:1/-1}.measureAxis output{font-size:12px}}
