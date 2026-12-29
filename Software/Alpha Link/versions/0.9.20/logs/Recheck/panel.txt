@@ -1,0 +1,3 @@
+PASS offline panel test using 0.9.20 UI code, synthetic fixtures and stubbed hardware. Selected ToyBox-Riot (ID 49) for screenshots.
+PASS panel jog XY and Z, reference, home, grid, fine step, mark, SD and enable
+PASS 50 themes, tap navigation, idle, active fixture, bounds, missing clock, stale history, disconnected, fault, numeric formatting, state-gated buttons, Cancel confirmation and stale identity.

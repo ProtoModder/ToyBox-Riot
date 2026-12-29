@@ -1,0 +1,1 @@
+Installed on the ESP32. The Bridge connected, read plate status and requested off while already off. No physical jog or compensated print was performed during verification. Synthetic profiles and original slices exercised movement, replay, pause, resume, cancel, Tune and interrupted profile writes offline.
