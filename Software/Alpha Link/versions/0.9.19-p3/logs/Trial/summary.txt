@@ -1,0 +1,1 @@
+Installed with readback. A 154,667-line check passed. Two supervised attempts stopped before heating at home with reason 11. Three 62-layer files completed simulated normal and tuned runs. Simulated cancellations also passed.

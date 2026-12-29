@@ -1,0 +1,271 @@
+//! Only symbolic actions and complete diagnostic tokens cross the HTTP boundary.
+//! The C side receives fixed-width numbers. No input string reaches the UART.
+use super::{live::Live, Snapshot, ACTION, CONSOLE};
+use core::{slice, str};
+
+#[derive(Default, Copy, Clone, Debug, PartialEq, Eq)]
+#[repr(C)]
+pub struct Command {
+    pub code: u32,
+    pub slot: u32,
+    pub step: u32,
+    pub revision: u32,
+    pub crc: u32,
+}
+fn parse(op: u32, value: &str) -> Option<Command> {
+    let mut req = Command::default();
+    req.code = match (op, value) {
+        (CONSOLE, "M115") => 115,
+        (CONSOLE, "M105") => 105,
+        (CONSOLE, "M31") => 31,
+        (CONSOLE, "M27") => 27,
+        (CONSOLE, "M114") => 114,
+        (CONSOLE, "M119") => 119,
+        (CONSOLE, "FAN_TEST") => 106,
+        (ACTION, "HOME") => 1,
+        (ACTION, "RELEASE") => 2,
+        (ACTION, "COOL") => 8,
+        (ACTION, "DISMISS") => 10,
+        (ACTION, "STOP") => 11,
+        (ACTION, "PRESENT") => 12,
+        (ACTION, s) if s.starts_with("RUN:") => {
+            let mut parts = s[4..].split(':');
+            let mut number = || {
+                let part = parts.next()?;
+                if !part.bytes().all(|b| b.is_ascii_digit()) || part.len() > 10 {
+                    return None;
+                }
+                part.parse::<u32>().ok()
+            };
+            req.slot = number()?;
+            req.step = number()?;
+            req.revision = number()?;
+            req.crc = number()?;
+            if parts.next().is_some() || req.slot >= 8 || req.step >= 6 {
+                return None;
+            }
+            9
+        }
+        _ => return None,
+    };
+    Some(req)
+}
+fn allowed(s: &Snapshot, cmd: Command) -> bool {
+    let service = matches!(s.job_kind, 4 | 5 | 6);
+    if cmd.code == 11 {
+        return service && (1..8).contains(&s.job_phase);
+    }
+    if cmd.code == 10 {
+        return service && s.job_phase == 10;
+    }
+    let next = cmd.code == 9 && cmd.step > 0;
+    let ready = if next {
+        matches!(s.job_kind, 4 | 5) && s.job_phase == 10
+    } else {
+        s.job_phase == 0 && s.job_kind == 0
+    };
+    ready
+        && s.monitor == 1
+        && s.target == 0
+        && s.drive == 0
+        && s.seconds == 0
+        && s.reason == 0
+        && s.first_fault == 0
+        && (500..22000).contains(&s.temp)
+        && (cmd.code != 12 || (1..=300).contains(&s.present_left))
+}
+/// # Safety
+/// The caller provides disjoint structures and bounded readable slices for one request.
+#[no_mangle]
+pub unsafe extern "C" fn alpha_command(
+    op: u32,
+    body: *const u8,
+    size: usize,
+    tag: *const u8,
+    len: usize,
+    s: &Snapshot,
+    l: &Live,
+    dest: &mut Command,
+) -> u32 {
+    if body.is_null() || tag.is_null() || size == 0 || size > 48 || len == 0 || len > 40 {
+        return 400;
+    }
+    let Ok(token) = str::from_utf8(slice::from_raw_parts(tag, len)) else {
+        return 400;
+    };
+    if !l.matches(token) {
+        return 409;
+    }
+    let Ok(text) = str::from_utf8(slice::from_raw_parts(body, size)) else {
+        return 400;
+    };
+    let Some(cmd) = parse(op, text) else {
+        return 422;
+    };
+    if !allowed(s, cmd) {
+        return 409;
+    }
+    *dest = cmd;
+    200
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::route;
+    #[test]
+    fn command_routes_and_tokens() {
+        assert_eq!(core::mem::size_of::<Command>(), 20);
+        for (op, path) in [(CONSOLE, "/alpha/console"), (ACTION, "/alpha/action")] {
+            assert_eq!(route(true, path, true, 4), op);
+            assert_eq!(route(true, path, false, 4), 401);
+            assert_ne!(route(false, path, true, 0), op);
+            assert_ne!(route(true, path, true, 49), op);
+        }
+        for code in [105, 115, 27, 31, 114, 119] {
+            let token = format!("M{}", code);
+            assert_eq!(parse(CONSOLE, &token).unwrap().code, code);
+            assert_eq!(parse(ACTION, &token), None);
+        }
+        for value in [
+            "M105\n",
+            "M105\rM84",
+            "M119;",
+            "M105\0",
+            "M104 S200",
+            "G28",
+            "M84",
+            "HOME",
+            "M500",
+            "M112",
+            "RUN:1:0:1:2",
+        ] {
+            assert_eq!(parse(CONSOLE, value), None);
+        }
+        for value in [
+            "RUN:8:0:0:0",
+            "RUN:1:6:0:0",
+            "RUN:0:+1:1:2",
+            "RUN:0:0:1:4294967296",
+            "RUN:0:0:1:2:3",
+            "G1 E1",
+            "FEED",
+            "START",
+            "RETRACT",
+        ] {
+            assert_eq!(parse(ACTION, value), None);
+        }
+        assert_eq!(
+            parse(ACTION, "RUN:7:5:23:4294967295").unwrap(),
+            Command {
+                code: 9,
+                slot: 7,
+                step: 5,
+                revision: 23,
+                crc: u32::MAX
+            }
+        );
+    }
+    #[test]
+    fn presentation_requires_live_position_and_heater_off() {
+        let present = parse(ACTION, "PRESENT").unwrap();
+        assert!(parse(CONSOLE, "PRESENT").is_none());
+        let s = Snapshot {
+            monitor: 1,
+            temp: 21000,
+            present_left: 1,
+            ..Default::default()
+        };
+        assert!(allowed(&s, present));
+        assert!(allowed(
+            &Snapshot {
+                present_left: 300,
+                ..s
+            },
+            present
+        ));
+        for closed in [
+            Snapshot { monitor: 2, ..s },
+            Snapshot {
+                present_left: 0,
+                ..s
+            },
+            Snapshot { temp: 22000, ..s },
+            Snapshot { drive: 1, ..s },
+            Snapshot { target: 1, ..s },
+            Snapshot {
+                job_phase: 10,
+                job_kind: 2,
+                ..s
+            },
+            Snapshot {
+                first_fault: 1,
+                ..s
+            },
+        ] {
+            assert!(!allowed(&closed, present));
+        }
+        let finished = Snapshot {
+            job_kind: 6,
+            job_phase: 10,
+            ..s
+        };
+        assert!(allowed(&finished, parse(ACTION, "DISMISS").unwrap()));
+        assert!(!allowed(&finished, parse(ACTION, "RUN:0:1:1:2").unwrap()));
+        assert!(allowed(
+            &Snapshot {
+                job_phase: 4,
+                ..finished
+            },
+            parse(ACTION, "STOP").unwrap()
+        ));
+    }
+    #[test]
+    fn command_states() {
+        let mut s = Snapshot {
+            monitor: 1,
+            temp: 2000,
+            ..Default::default()
+        };
+        for cmd in ["HOME", "RELEASE", "COOL", "RUN:0:0:1:2"] {
+            let a = parse(ACTION, cmd).unwrap();
+            assert!(allowed(&s, a));
+            for other in [
+                Snapshot { target: 20500, ..s },
+                Snapshot { seconds: 1, ..s },
+                Snapshot { drive: 1, ..s },
+                Snapshot {
+                    job_kind: 2,
+                    job_phase: 4,
+                    ..s
+                },
+                Snapshot { monitor: 2, ..s },
+                Snapshot { job_kind: 1, ..s },
+                Snapshot {
+                    first_fault: 1,
+                    ..s
+                },
+            ] {
+                assert!(!allowed(&other, a));
+            }
+        }
+        let home = parse(ACTION, "HOME").unwrap();
+        for temp in [4500, 9000, 21000, 21999] {
+            let warm = Snapshot { temp, ..s };
+            assert!(allowed(&warm, home));
+            assert!(!allowed(&Snapshot { drive: 1, ..warm }, home));
+            assert!(!allowed(&Snapshot { target: 21000, ..warm }, home));
+        }
+        assert!(!allowed(&Snapshot { temp: 22000, ..s }, home));
+        s.job_kind = 5;
+        s.job_phase = 10;
+        assert!(allowed(&s, parse(ACTION, "RUN:1:1:1:2").unwrap()));
+        assert!(!allowed(&s, parse(ACTION, "RUN:1:0:1:2").unwrap()));
+        assert!(allowed(&s, parse(ACTION, "DISMISS").unwrap()));
+        s.job_phase = 4;
+        s.monitor = 2;
+        assert!(allowed(&s, parse(ACTION, "STOP").unwrap()));
+        s.job_kind = 2;
+        assert!(!allowed(&s, parse(ACTION, "STOP").unwrap()));
+    }
+}

@@ -1,0 +1,27 @@
+#liveActions{margin-top:15px;gap:7px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#liveActions button{padding:9px 3px;min-height:38px;gap:4px}
+#liveActions .ico{width:15px;height:15px}
+#tuneOpen{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+#liveCancel:not(:disabled){color:var(--bad)}
+#jobDetail,.tune-detail,.tune-unsupported{font-size:12px;color:var(--dim)}
+#jobDetail{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tune-name{font-size:13px;color:var(--dim);overflow-wrap:anywhere;margin:0 0 12px}
+.tune-group{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:16px}
+.tune-field{display:block;margin-bottom:18px}
+.tune-field output{font:700 17px var(--mono);color:var(--accent)}
+.tune-field input{height:24px;margin:7px 0 0;accent-color:var(--accent);cursor:pointer}
+.tune-field input:focus-visible,.rule-row input:focus-visible{outline:2px solid var(--accent)}
+.rule-row select{flex:1;min-height:38px}
+.rule-row input{width:72px;border:1px solid var(--line);border-radius:7px;background:var(--card);height:38px;text-align:center}
+.tune-detail{margin:10px 0 0;line-height:1.45}
+.tune-unsupported{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:15px 0;border-bottom:1px solid var(--line)}
+.tune-actions{margin-top:17px;gap:10px}.tune-note{color:var(--bad);font-size:13px}
+.tune-note:not(:empty){padding:9px 0}
+#modalBody .tune-field input{padding:0;border:0;margin:7px 0 0}
+#modalBody .rule-row input{padding:5px;border:1px solid var(--line);margin:0;width:72px}
+#modalBody .tune-note:empty{display:none}
+#mcTemplates{margin-top:10px;width:100%}
+.routine-list{display:grid;gap:8px;margin:14px 0}
+.routine-list button{padding:13px;align-items:start;text-align:left;flex-direction:column;gap:4px}
+.routine-list small{font-size:12px;color:var(--dim);font-weight:550}
+@media(max-width:480px){#liveActions button{font-size:12px}#liveActions .ico{display:none}.tune-group{padding:12px}.tune-actions button{font-size:12px}.rule-row select{font-size:12px}}
