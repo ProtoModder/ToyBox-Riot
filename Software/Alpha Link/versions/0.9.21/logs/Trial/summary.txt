@@ -1,0 +1,1 @@
+Installed with readback. The Bridge and panel reported the folded-paper reference. Controller telemetry included Home and two fine Z jog requests. No physical clearance measurement is inferred.

@@ -1,0 +1,40 @@
+#pragma once
+// Enter through the same store lease and sequence as macros. There is no FIFO.
+static bool jog_valid(unsigned op,unsigned n){
+    bool coarse=n==100 || n==500 || n==1000;
+    if(op>=J_LEFT && op<=J_BACK)return coarse;
+    if(op==J_UP || op==J_DOWN)return coarse || n==1 || n==5 || n==10;
+    if(op==J_POINT || op==J_MARK)return n<9;
+    if(op>=J_SAVE && op<=J_ENABLE)return n<2;
+    return (op==J_HOME || op==J_APPROACH || op==J_CLEAR || op==J_OFF) && n==0;
+}
+bool job_jog(uint32_t seq,uint32_t rev,unsigned op,unsigned n,uint32_t *receipt){
+    if(!jog_valid(op,n) || (op>=J_MARK && card_status().state!=SD_READY) || !take_store())return false;
+    int64_t now=esp_timer_get_time();
+    portENTER_CRITICAL(&lock);
+    bool known=current.referenced && current.jog.op && now+1500000<present_until &&
+        motor_state==MOTOR_COUNTING && now-motor_sample<MOTOR_FRESH_US;
+    bool ok=motor_state!=MOTOR_RELEASING && current.phase==JOB_IDLE && current.source==SOURCE_NONE &&
+        current.seq==seq && current.revision==rev && (op==J_HOME || op>=J_CLEAR || known);
+    if(ok){
+        Jog p=known?current.jog:(Jog){0};
+        p.op=op;p.arg=n;p.error=0;
+        requested_at=now;
+        current=(JobView){.phase=JOB_STARTING,.seq=++counter,.left=UINT32_MAX,
+            .source=SOURCE_JOG,.jog=p,.referenced=known,.name="Jog & mesh"};
+        if(receipt)*receipt=current.seq;
+    }
+    portEXIT_CRITICAL(&lock);
+    if(!ok)release_store();
+    return ok;
+}
+// Retain only the verified coordinates. Profile operations never extend a reference.
+static void jog_finish_locked(JobView v,int64_t now){
+    bool success=v.phase==JOB_DONE && !v.reason && current.phase!=JOB_STOPPING;
+    bool moved=v.motor_event==MOTOR_USED;
+    if(moved)motor_countdown(now);
+    bool keep=v.referenced && success && (moved || now<present_until);
+    present_until=keep?(moved?now+HOME_PRESENT_US:present_until):0;
+    v.jog.error=success?0:v.reason?v.reason:WHY_POSITION;
+    current=(JobView){.seq=++counter,.jog=v.jog,.can_present=keep,.referenced=keep};
+}

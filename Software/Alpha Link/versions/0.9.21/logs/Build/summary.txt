@@ -1,0 +1,2 @@
+Private ESP32 build 0.9.21 · 1,321,104 bytes.
+Saved ESP32 image, version field, embedded image digest, file checksum and selected source delta verified against the archived checkpoint. Firmware images, private checksums, real jobs and device inputs withheld.

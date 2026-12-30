@@ -1,0 +1,162 @@
+'use strict';
+(()=>{
+ const el=id=>document.getElementById('p'+id), mm=v=>(v/100).toFixed(2);
+ const order=[4,0,1,2,5,8,7,6,3], names=['Rear left','Rear','Rear right','Left','Center','Right','Front left','Front','Front right'];
+ const x=i=>1000+(i%3)*2750, y=i=>7000-Math.floor(i/3)*3000;
+ const surface=(map)=>map.filter(v=>v>=0);
+ const span=vs=>Math.max(...vs)-Math.min(...vs);
+ const signed=v=>(v>0?'+':'')+mm(v);
+ const paper=()=>state?.gauge_centi_mm===20;
+ let state=null, seen=0, visible=false, timer, writing=false, read=null, msg='', expiry=0;
+ const actions=[],steps=[];
+ let coarse=100,fine=5;
+ function make(parent,txt,tag='button'){
+   const node=document.createElement(tag);node.textContent=txt;parent.append(node);return node;
+ }
+ function wire(b,op,n,allowed,confirmText){
+   b.disabled=true;
+   actions.push([b,allowed]);
+   b.onclick=()=>{
+     if(!state || writing || !visible || b.disabled || performance.now()-seen>3000)return;
+     const session=state.session;
+     if(confirmText && !window.confirm(confirmText()))return;
+     if(performance.now()-seen>8000){message('Reading expired. Try again.');poll();return}
+     send(session,op,n());
+   };
+   return b;
+ }
+ function message(text){msg=text;expiry=performance.now()+4500}
+ function stepGroup(id,items,isFine){
+   for(const v of items){
+     const b=make(el(id),(isFine?mm(v):v/100)+' mm');
+     steps.push([b,v,isFine]);
+     b.onclick=()=>{if(isFine)fine=v;else coarse=v;paint()};
+   }
+ }
+ stepGroup('Coarse',[100,500,1000],false);stepGroup('Fine',[1,5,10],true);
+ const axes=[...'XYZ'].map(axis=>{
+   const b=make(el('Axes'),'','b');make(b,axis,'i');return make(b,'—','span');
+ });
+ const zero=()=>0;
+ wire(el('Home'),'HOME',zero,()=>true,()=> 'Home XYZ and open the gap to 5 mm? Clear the plate and remove the gauge first.');
+ for(const [op,label,arrow,pos,can] of [
+   ['Y+','Rear','↑','1/2',s=>s.Y+coarse<=8000],
+   ['X-','Left','←','2/1',s=>s.X>=coarse],
+   ['X+','Right','→','2/3',s=>s.X+coarse<=8000],
+   ['Y-','Front','↓','3/2',s=>s.Y>=coarse],
+   ['Z-','Bed up','↑','',s=>s.Z>=coarse+100],
+   ['Z+','Bed down','↓','',s=>s.Z+coarse<=9800]]){
+   const b=make(el(pos?'Pad':'Z'),'');
+   if(pos)b.style.gridArea=pos;
+   make(b,arrow,'b');make(b,label,'span');
+   wire(b,op,()=>coarse,s=>s.ref && can(s));
+ }
+ make(el('Pad'),'XY','span');
+ wire(el('Approach'),'APPROACH',zero,s=>s.ref && s.Z<=500 && s.Z>100 && s.X<=7500);
+ wire(make(el('Adjust'),'↑  Bed up'),'Z-',()=>fine,s=>s.ref && s.Z>=fine && (s.X<=7500 || s.Z-fine>=100));
+ wire(make(el('Adjust'),'↓  Bed down'),'Z+',()=>fine,s=>s.ref && s.Z+fine<=9800);
+ const grid=names.map((label,i)=>{
+   const b=make(el('Grid'),'');b.title=label+' · X '+mm(x(i))+' · Y '+mm(y(i));
+   b.setAttribute('aria-label',label);
+   make(b,'—','b');make(b,'','small');
+   return wire(b,'POINT',()=>i,s=>s.ref);
+ });
+ const next=()=>order.find(i=>state.maps[0][i]<0);
+ const here=()=>order.find(i=>state.xyz[0]===x(i)&&state.xyz[1]===y(i));
+ wire(el('Mark'),'MARK',here,s=>s.ref && s.sd && (!paper() || s.Z>0) && s.Z<=150 && here()!=null);
+ wire(el('NextBtn'),'POINT',next,s=>s.ref && next()!=null);
+ wire(el('Reset'),'CLEAR',zero,s=>s.sd && s.mask);
+ wire(el('Off'),'OFF',zero,s=>s.sd && s.active);
+ const slots=['A','B'].map((name,i)=>{
+   const row=make(el('Profiles'),'','div');make(row,'Profile '+name,'b');
+   const desc=make(row,'Empty','span'),slot=()=>i;
+   wire(make(row,'Save '+name),'SAVE',slot,s=>s.sd && s.active!==i+1 && s.valid,
+     ()=>state.maps[i+1][0]>=0?'Replace saved profile '+name+' with these nine readings?':'Save these nine readings to SD profile '+name+'?');
+   wire(make(row,'Load'),'LOAD',slot,s=>s.sd && s.maps[i+1][0]>=0);
+   wire(make(row,'Enable'),'ENABLE',slot,s=>s.sd && s.active!==i+1 && s.maps[i+1][0]>=0);
+   return desc;
+ });
+ function paint(){
+   const s=state, fresh=s && performance.now()-seen<3000;
+   const ok=fresh && s.idle && !writing;
+   const ref=fresh && s.seconds>1;
+   const vs=s?surface(s.maps[0]):[];
+   const [X,Y,Z]=s?.xyz||[];
+   const view={...s,X,Y,Z,ref,valid:vs.length===9 && span(vs)<=50 && (!paper() || Math.min(...vs)>0)};
+   for(const [b,allowed] of actions)b.disabled=!(ok && allowed(view));
+   for(const [b,v,k] of steps)b.setAttribute('aria-pressed',v===(k?fine:coarse));
+   axes.forEach((a,i)=>a.textContent=ref?mm(s.xyz[i]):'—');
+   const live=el('Live');
+   live.dataset.tone=ok && ref?'ok':'warn';
+   live.textContent=writing?'Sending…':!fresh?msg||'Waiting for the printer…':s.busy?'Working…':
+    performance.now()<expiry?msg:!s.idle?'Finish the current job and dismiss its result':
+    s.error?({1:'Check the SD profile',13:'Check controller limits',14:'Position mismatch. Home again.',8:'Move outside bounds'}[s.error]||'Controller error '+s.error+'. Check the printer.'):
+    ref?'Ready · '+s.seconds+' s position hold':'Home XYZ to begin';
+   el('Ref').textContent=ref?'mm':'Unreferenced';
+   el('Gauge').textContent=!fresh?'Waiting for mesh reference…':paper()?
+     'Folded paper · 0.20 mm  /  Reading above, Z correction below':
+     '0.9.20 · Relative mesh only. Set the gap at the lowest reading.';
+   if(!s)return;
+   const range=v=>signed(Math.min(...v)-s.gauge_centi_mm)+' to '+signed(Math.max(...v)-s.gauge_centi_mm)+' mm';
+
+   const i=next(),at=ref?here():undefined;
+   el('Next').textContent=at!=null?names[at]+' · Z '+mm(Z):i==null?'All points recorded':'Next · '+names[i];
+   el('NextBtn').textContent=i==null?'Complete':i===4?'Go to center':'Go to point '+(i+1);
+   el('Mark').textContent=at!=null && s.maps[0][at]>=0?'Update Z':'Record Z';
+   el('Count').textContent=vs.length+' / 9';
+   grid.forEach((b,i)=>{
+     const z=s.maps[0][i];
+     b.dataset.saved=z>=0;
+     b.setAttribute('aria-current',at===i);
+     b.firstChild.textContent=z<0?String(i+1):mm(z);
+     b.lastChild.textContent=z<0?x(i)/100+' · '+y(i)/100:paper()?
+      'Z '+signed(z-s.gauge_centi_mm):Math.max(...vs)===z?'High':mm(Math.max(...vs)-z)+' low';
+     b.title=names[i]+' · X '+mm(x(i))+' · Y '+mm(y(i))+
+       (z>=0?' · Contact Z '+mm(z)+' mm · '+mm(Math.max(...vs)-z)+' mm below highest':'');
+     b.setAttribute('aria-label',b.title+(z>=0 && paper()?' · Correction '+signed(z-s.gauge_centi_mm)+' mm':''));
+
+   });
+   el('Span').textContent=paper() && ref && at!=null && Z===0?'Z is at the endstop. Recheck the gauge and the mechanical stop.':
+    view.valid?'Spread '+mm(span(vs))+' mm · '+(paper()?'Z correction '+range(vs):'reference Z '+mm(Math.min(...vs))+' mm')+'. Save to A or B below.':
+    vs.length===9?'Spread exceeds 0.50 mm. Check readings and shim before saving.':
+    'Select a point, go to Z 1 mm, then fine tune and record Z. Values show contact height in mm.';
+   el('Mode').textContent=s.active?'Compensating · '+(s.active===1?'A':'B'):'Compensation off';
+   slots.forEach((desc,i)=>{
+     const v=surface(s.maps[i+1]);
+     desc.textContent=v.length?mm(span(v))+' mm spread · '+(paper()?range(v):'reference '+mm(Math.min(...v)))+(s.active===i+1?' · Active':''):'Empty';
+   });
+   el('Compare').textContent=!s.sd?'SD unavailable':s.maps[1][0]>=0 && s.maps[2][0]>=0?
+    'B minus A · '+s.maps[2].map((v,i)=>mm(v-s.maps[1][i])).join(' / ')+' mm': 'Use A before shimming and B after.';
+ }
+ async function send(session,op,n){
+   writing=true;paint();clearTimeout(timer);
+   try{
+     if(read)await read;
+     if(!visible || !state?.idle || state.session!==session)throw Error('State changed. Check the printer.');
+     const r=await fetch('/plate',{method:'POST',headers:{'Content-Type':'application/json','X-Api-Key':'example-only'},
+       body:JSON.stringify({session,op,n}),signal:AbortSignal.timeout(5500)});
+     if(!r.ok)throw Error((await r.text()).slice(0,110));
+     await r.json();msg='';expiry=0;
+   }catch(e){message(e.name==='Error'?e.message:'Check the panel before retrying.')}
+   finally{writing=false;seen=-10000;poll()}
+ }
+ function poll(){
+   clearTimeout(timer);
+   if(read || writing || !visible)return;
+   read=(async()=>{
+     try{
+       const r=await fetch('/plate',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+       if(!r.ok)throw Error((await r.text()).slice(0,110));
+       const data=await r.json();
+       if(!data.session || data.maps?.length!==3 || !data.maps.every(v=>v.length===9) || data.xyz?.length!==3)throw Error('Invalid plate report');
+       state=data;seen=performance.now();
+     }catch(e){state=null;message(e.name==='Error'?e.message:'Printer unavailable')}
+     finally{read=null;paint();if(visible && !writing)timer=setTimeout(poll,state?.busy?380:1150)}
+   })();
+ }
+ window.platePage=name=>{
+   visible=name==='plate';clearTimeout(timer);
+   if(visible){seen=-10000;paint();poll()}
+ };
+ window.platePage(document.body.dataset.page);
+})();
