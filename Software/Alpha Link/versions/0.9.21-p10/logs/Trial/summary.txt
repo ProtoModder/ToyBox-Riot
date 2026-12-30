@@ -1,0 +1,1 @@
+Staged only. Offline checks covered overlapping downloads and profile selection. The paired ESP32 remained on p9.

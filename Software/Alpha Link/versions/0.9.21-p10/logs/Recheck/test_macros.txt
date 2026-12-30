@@ -1,0 +1,3 @@
+PASS C fixture checksum, canonical padding, bounds and invalid opcodes
+PASS local persistence and prior set, host, origin, old firmware, stale tab, no web run
+PASS simulated SD read, compare, save, verified reply, stale write, busy/heat guards, corrupt reply
