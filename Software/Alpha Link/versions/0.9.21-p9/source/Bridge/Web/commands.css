@@ -1,0 +1,46 @@
+#consoleStream{flex:1 1 156px;position:relative;min-height:135px}
+#consoleStream #log{inset:0}
+.entry .Marlin{color:var(--accent);font-weight:700}
+.entry .Marlin+span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#commandBar{padding:10px 17px 14px;border-top:1px solid var(--line)}
+.command-top{gap:10px;min-height:30px}
+.command-top b{font-size:13px}
+#commandState{font-size:12px;color:var(--dim)}
+#commandHelp{font-size:12px;padding:3px;min-height:26px;color:var(--accent)}
+#commandForm,.command-box{display:flex;gap:9px;min-width:0;align-items:center}
+#commandForm{margin-top:6px}
+.command-box{border:1px solid var(--line);border-radius:9px;min-height:40px;background:var(--soft);padding:0 11px;flex:1}
+.command-box:focus-within{border-color:var(--accent)}
+.command-box span{font:700 21px var(--mono);color:var(--accent)}
+#commandInput{width:100%;min-width:0;background:transparent;border:none;font:13px var(--mono);color:var(--ink);outline:none;padding:0}
+#commandSend{min-height:40px;padding:8px 18px}
+#commandChips,.command-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#commandChips button,.command-buttons button,.service-state button{font-size:12px;min-height:34px;padding:7px 10px;flex:1;white-space:nowrap}
+#commandChips{margin:7px 0 11px}
+#commandChips button{flex:1 0 auto;justify-content:flex-start;gap:7px;font-weight:500;color:var(--dim)}
+#commandChips b{color:var(--accent);font:600 13px var(--mono)}
+#commandChips button:hover,.command-buttons button:hover{background:var(--tint)}
+#commandBar #consoleActions{margin-top:12px}
+#console .logtools{margin:0}
+#runSaved{width:100%;margin-top:8px;color:var(--accent)}
+.service-state{margin-top:11px;padding:11px;border-radius:10px;background:var(--soft);font-size:12px;line-height:1.5}
+.service-state button{margin:7px 6px 0 0;display:inline-flex}
+.service-state .stop{color:var(--bad)}
+.service-detail{font-size:13px;color:var(--dim);line-height:1.6}
+.service-title{font-size:18px;line-height:1.4}
+.service-confirm{display:flex;align-items:flex-start;gap:10px;padding:14px 0;cursor:pointer;font-size:13px;line-height:1.5}
+#modalBody .service-confirm input{accent-color:var(--accent);margin:0;min-width:19px;width:19px;height:19px;padding:0}
+#modalBody .service-detail{padding:8px 0}
+#modalBody .service-note{font-size:13px;color:var(--bad);margin-bottom:12px}
+body:not([data-page=console]) #commandChips,body:not([data-page=console]) #consoleActions,body:not([data-page=console]) #consoleService{display:none}
+@media(max-width:640px){#commandBar{padding:10px 11px 12px}#commandSend{padding:8px 13px}#commandChips{display:grid;grid-template-columns:1fr 1fr}#commandChips button{gap:5px;padding:6px 8px}.command-buttons{display:grid;grid-template-columns:1fr 1fr}.command-buttons button{white-space:normal}.command-top{gap:5px}#commandState{font-size:11px}.command-box{gap:4px;padding:0 7px}#commandInput{font-size:12px}}
+
+.present-control{display:flex;align-items:center;gap:10px;margin-top:9px;min-width:0}
+.present-control .present-button{min-height:36px;white-space:nowrap;padding:8px 13px;font-size:13px}
+.present-control span{font-size:12px;color:var(--dim);line-height:1.4}
+.present-control .present-button:disabled{opacity:.75;cursor:not-allowed}
+.present-ready .present-button{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.present-ready span{color:var(--ok)}
+#macroPresent{margin:0;max-width:208px;flex-direction:column;align-items:flex-start;gap:6px}
+body:not([data-page=console]) #consolePresent{display:none}
+@media(max-width:700px){#macroPresent{grid-column:2;max-width:100%}}

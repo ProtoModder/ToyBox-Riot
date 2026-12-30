@@ -1,0 +1,1 @@
+PASS isolated Bridge with synthetic input, 50 themes, Signature / ToyBox-Riot selected (ID 49), no unexpected requests or page errors. No printer connected.

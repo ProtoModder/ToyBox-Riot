@@ -1,0 +1,1 @@
+Installed. A 113-layer file passed preflight. The operator separately confirmed several successful prints including a raftless job with mesh and offset. Physical bed-down verification remained open.

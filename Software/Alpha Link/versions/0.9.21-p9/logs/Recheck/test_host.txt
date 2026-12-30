@@ -1,0 +1,2 @@
+PASS bounded history, gaps, restart, incremental fetch, cached samples
+PASS shared sampler, private fields, local routes, labelling, stale panel rejection
