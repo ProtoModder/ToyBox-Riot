@@ -1,0 +1,49 @@
+#studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,30%);gap:var(--gap);align-items:start}
+#editor{position:sticky;top:15px}#dest button{flex:1}
+#choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:14px;padding:18px}
+#choices button{min-width:0;display:block;border:2px solid transparent;background:var(--soft);text-align:left;padding:0;overflow:hidden;border-radius:9px}
+#choices button:hover{border-color:var(--muted)}#choices button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#choices img,#large{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--bg)}#choices .row{padding:9px;justify-content:space-between}#choices small{color:var(--dim)}
+#large{margin:14px auto;border-radius:8px;max-width:320px}
+#choices .signature{grid-column:1/-1}
+#choices .riot-banner{aspect-ratio:3.75;object-fit:contain}
+.riot-screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 12px 0;text-align:center}
+.riot-screens img{border-radius:4px}
+.riot-screens small{display:block;margin-top:7px}
+#choices .signature .row{padding:12px 15px;margin-top:10px;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:540px){.riot-screens{grid-template-columns:1fr;justify-items:center}.riot-screens>span{width:100%;max-width:320px}}
+.editbody dl{padding:9px 0}#themeNote{color:var(--bad);margin:10px auto}#favorite[aria-pressed=true]{color:var(--accent)}#favorite[aria-pressed=true] svg{fill:currentColor}
+#applied{color:var(--ok)}#applied.waiting{color:var(--dim)}
+#tryBar{position:sticky;top:8px;background:var(--card);border:1px solid var(--accent);z-index:3}
+
+/* ToyBox-Riot. Keep all overrides scoped so preview and Cancel are reversible. */
+:root[data-skin="49"]{--riot:#ff2865;--line:#513047;--tint:#ff28651c;--soft:#402239;--muted:#ca9bb3}
+[data-skin="49"] body{background-image:radial-gradient(#46162f 1px,transparent 1.25px);background-size:10px 10px}
+[data-skin="49"] #side{background:#201121}
+[data-skin="49"] .brand{height:auto;flex-direction:column;gap:0;align-items:start;padding:0 0 8px;background:var(--bg);text-transform:uppercase;letter-spacing:3px;font:700 11px/20px var(--mono);text-indent:22px}
+[data-skin="49"] .brand:before{content:"";display:block;width:100%;aspect-ratio:3.75;background:url(/ui/toybox-riot.svg) left center/contain no-repeat}
+[data-skin="49"] .brand img{display:none}
+[data-skin="49"] nav a[aria-current]{border-radius:0;background:linear-gradient(105deg,var(--riot) 4px,#502039 4px 88%,transparent 88% 90%,var(--riot) 90% 92%,transparent 92%);color:var(--ink)}
+[data-skin="49"] nav a[aria-current] .ico{color:var(--accent)}
+[data-skin="49"] nav small{font:700 11px var(--mono);letter-spacing:2px}
+[data-skin="49"] header{background:var(--bg);border-bottom:2px solid var(--riot)}
+[data-skin="49"] h1{font-weight:850;letter-spacing:-.5px}
+[data-skin="49"] .primary{border-radius:2px;background:#ff4f85;color:#160d1c;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+[data-skin="49"] .primary:focus-visible{outline-offset:-4px;outline-color:var(--bg)}
+[data-skin="49"] .card{border-radius:7px;box-shadow:0 4px 0 #0f0814}
+[data-skin="49"] .card>.head{background:linear-gradient(105deg,#3b192f,transparent 62%),#281329;border-bottom-color:var(--line)}
+[data-skin="49"] .head>.ico:first-child{color:var(--accent)}
+[data-skin="49"] .printer-body{background:linear-gradient(110deg,var(--card) 39%,transparent 67%),radial-gradient(#782242 1px,transparent 1.5px) 0 0/8px 8px,linear-gradient(108deg,var(--card) 56%,#ad214d 56% 57%,var(--bg) 57% 59%,#7b1c41 59%)}
+[data-skin="49"] .track i{background:repeating-linear-gradient(110deg,var(--riot) 0 9px,#ff6997 9px 12px)}
+[data-skin="49"] .switch button[aria-pressed=true]{background:#65233f;color:var(--ink)}
+[data-skin="49"] .gallery .tile,[data-skin="49"] .gallery .tile img{background:radial-gradient(#511b39 1px,transparent 1.4px) 0 0/10px 10px,#210f21}
+@media(max-width:1100px){
+ [data-skin="49"] #title{display:flex;align-items:center;gap:10px}
+ [data-skin="49"] #title:before{content:"";width:36px;height:36px;flex:none;background:url(/ui/toybox-riot.svg) left center/135px 36px no-repeat;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+}
+@media(max-width:600px){
+ [data-skin="49"] #title{gap:5px}
+ [data-skin="49"] #title:before{width:28px;height:28px;background-size:105px 28px}
+}
+@media(max-width:380px){[data-skin="49"] #title:before{display:none}}
+@media(max-width:800px){#studio{grid-template-columns:1fr}#editor{order:-1;position:static}#choices{grid-template-columns:1fr 1fr;gap:9px;padding:11px}#large{max-width:190px}.editbody{padding:10px 14px}#choices .row{font-size:12px}#filters{max-width:45%}}

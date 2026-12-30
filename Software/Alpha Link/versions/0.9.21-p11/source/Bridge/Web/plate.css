@@ -1,0 +1,73 @@
+#plate{display:grid;gap:var(--gap);max-width:1250px;margin:auto}
+#plate .p-strip,#plate .p-row,#pProfiles>div,#pAxes{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#plate .p-strip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px}
+#plate .p-columns{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+#plate .p-body{display:grid;gap:14px;padding:18px 21px}
+#plate .head{justify-content:space-between}
+#plate .head span,#plate .head strong,#pNext{font-size:13px;color:var(--accent)}
+#plate #pAxes{gap:20px}
+#pAxes b{font:600 20px var(--mono);white-space:nowrap}
+#pAxes i{font:700 13px Manrope;color:var(--second);margin-right:6px}
+#plate h3,#plate p{margin:0}
+#plate p,#pLive,#pProfiles span{color:var(--dim);font-size:13px;line-height:1.55}
+#pLive[data-tone=ok]{color:var(--ok)}
+#pLive[data-tone=warn]{color:var(--accent)}
+#plate button{justify-content:center;min-height:40px;touch-action:manipulation;user-select:none;border-radius:10px;padding:8px 13px;white-space:nowrap;border:1px solid var(--line);font-weight:700;background:var(--soft)}
+#plate button:disabled{cursor:default;opacity:.52}
+#plate button:enabled:hover,#plate button[aria-pressed=true],#plate #pGrid button[aria-current=true]{color:var(--accent);background:var(--tint);border-color:var(--accent)}
+#plate #pMark:enabled,#plate #pHome:enabled{background:var(--accent);color:var(--bg)}
+#plate .p-steps,#pPad,#pGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#plate .p-controls{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(90px,1fr);gap:20px;align-items:stretch}
+#pPad{grid-template-rows:repeat(3,minmax(60px,1fr))}
+#pPad>span{grid-area:2/2;display:grid;place-items:center;color:var(--dim);letter-spacing:.15em}
+#plate #pPad button,#plate #pZ button{font-size:13px;padding:6px;flex-direction:column;gap:2px}
+#plate #pPad b,#plate #pZ b{color:var(--second);font:600 23px/1.1 system-ui}
+#pZ{display:grid;gap:8px}
+#pAdjust button{flex:1}
+#plate #pFine{grid-template-columns:repeat(4,minmax(0,1fr))}
+#plate #pFine button{padding:7px 1px}
+#plate #pNear:enabled{background:var(--accent);color:var(--bg)}
+#plate #pNear[hidden]{display:none}
+#plate #pNext{font-family:var(--mono);line-height:1.5}
+#plate .p-divider{height:1px;background:var(--line)}
+#plate .p-side{text-align:center;text-transform:uppercase;letter-spacing:.22em;color:var(--dim);font-size:11px;font-weight:700}
+#plate #pGrid button{flex-direction:column;gap:5px;padding:9px 3px;min-height:76px}
+#pGrid b{font:600 18px var(--mono)}
+#pGrid small{color:var(--dim);font:12px var(--mono)}
+#plate #pGrid button[data-saved=true]{background:color-mix(in srgb,var(--ok) 11%,var(--card));color:var(--ok)}
+#plate #pGrid button[data-saved=true]:disabled{opacity:1}
+#pProfiles>div{padding:10px 0;border-bottom:1px solid var(--line)}
+#pProfiles span{margin-right:auto}
+#pProfiles b{color:var(--second)}
+@media(max-width:980px){#plate .p-columns{grid-template-columns:1fr}}
+@media(max-width:560px){#plate .p-body{padding:14px 11px}#plate .p-controls{gap:8px}#plate button{font-size:12px;padding:7px}#plate #pAxes{gap:9px}#pAxes b{font-size:15px}#plate #pPad button{font-size:11px}#plate .p-row p,#pProfiles span{width:100%}#plate .p-strip{padding:12px}#plate .head{flex-wrap:wrap}#pGrid small{font-size:10px}}
+
+#plate #pGauge{font-size:13px;font-weight:700;color:var(--second)}
+
+#pMeshIndicator{font:650 13px var(--mono);color:var(--accent)}
+#pCenterRecheck{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+#pCenterRecheck[hidden]{display:none}
+#pCenterRecheck>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pCenterRecheck>div:last-child{grid-template-columns:1fr 1fr}
+#pCenterRecheck span{color:var(--dim);font-size:12px}
+#pCenterRecheck strong{display:block;color:var(--accent);font-variant-numeric:tabular-nums}
+#plate #pCenterRecheck button{white-space:normal;padding:7px}
+#plate #pSaveCenter:enabled{color:var(--bg);background:var(--accent)}
+
+#plate #pWalk{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--tint)}
+#plate #pWalk .p-row{flex-wrap:wrap;gap:8px}
+#plate #pWalkStep{font-size:14px;color:var(--accent)}
+#plate #pGuideNote{font-size:13px;line-height:1.45;margin-top:8px;color:var(--fg)}
+#plate #pWalk[hidden],#plate button[hidden]{display:none}
+#plate #pGuide:enabled,#plate #pGuideHome:enabled,#plate #pAdvance:enabled{color:var(--bg);background:var(--accent)}
+#plate #pAdvance{width:100%}
+
+#plate #pZ button[hidden]{display:none}
+
+#pExact[hidden]{display:none}
+#pExact{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+#pExact label{font-size:14px;font-weight:650}
+#pExactValue{width:7em;min-width:0;text-align:right;font:inherit;font-variant-numeric:tabular-nums;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px}
+#pExactNote{margin:8px 0;line-height:1.5}
+#plate #pExact button{white-space:normal}
+#plate #pExact button.primary:enabled,#plate #pKeep:enabled{background:var(--accent);color:var(--bg)}

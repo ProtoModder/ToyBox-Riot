@@ -1,0 +1,1 @@
+Frozen candidate. Offline checks covered assisted return, one-use file review, expired approvals, duplicate requests, wrong-file rejection and simulated execution. No hardware installation.
