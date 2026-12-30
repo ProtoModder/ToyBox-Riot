@@ -1,0 +1,1 @@
+Installed on the paired V1.5. Application readback and automatic Desktop discovery passed. All 15 SD jobs, both grids, stored offsets and macros were preserved. The Bridge returned 22 history records. A separate Home operation ended with a valid acknowledgment after a temporary offline indication. Live Z 1 was checked in isolation. No physical print on this build is claimed.

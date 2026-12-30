@@ -1,0 +1,31 @@
+#lifetime,.op-settings{grid-column:1/-1}
+#machine>.op-settings{order:-1}
+#interruption h3,#interruption b{display:block;margin:2px 0 8px}
+#interruption button{margin:8px 16px 4px 0}
+#interruption p,#lifetime #scope{margin:9px 0;line-height:1.65}
+#attention:not([hidden]){display:block;margin:10px 0;padding:9px 12px;color:var(--accent);border-left:3px solid var(--accent);background:var(--tint);font-weight:600;font-size:13px}
+#machine .operatorForm label{min-width:190px}
+#pCompare[hidden]{display:none}
+#plate #pOff{margin-left:auto}
+#meshIndicator{overflow-wrap:anywhere}
+#surfaceMap,.op-grid,.operatorForm{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#surfaceMap{max-width:640px;margin:12px auto}
+.surfaceCell,.op-grid>div{display:grid;gap:4px;border:1px solid var(--line);padding:12px;border-radius:9px;align-content:center}
+.surfaceCell{text-align:center}
+.surfaceCell b,.op-grid b{font:650 17px var(--mono)}
+.surfaceCell small,.op-grid small{font-size:12px;line-height:1.4}
+#opSurface{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#opSurface select,#uploadTarget,.operatorForm input,.operatorForm select{font:inherit;background:var(--card);color:inherit;padding:9px;border:1px solid var(--line);border-radius:7px;max-width:100%}
+#pauseTime,#interruption{padding:12px;border:1px solid var(--accent);border-radius:10px;overflow-wrap:anywhere;color:var(--accent)}
+#interruption{margin:10px 0}
+.op-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.op-details,.operatorForm{padding:16px}
+#lifetime p,#machine .operatorForm p{color:var(--dim);font-size:13px;line-height:1.5}
+#lifetime .service,.operatorForm{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#lifetime .service p{flex:1 1 220px}
+#machine .operatorForm label{flex:1 1 200px;display:grid;gap:9px;color:var(--dim);font-size:13px}
+#machine .operatorForm p{flex-basis:100%;padding:0}
+#machine .operatorForm a,#interruption a{color:var(--accent);font-weight:600;font-size:13px}
+#machine .operatorForm input,#machine .operatorForm select{width:100%}
+#pProfiles b{overflow-wrap:anywhere}
+@media(max-width:480px){.surfaceCell{padding:8px 2px}.surfaceCell b{font-size:14px}.surfaceCell small{font-size:10px}#surfaceMap{gap:5px}}

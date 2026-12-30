@@ -1,0 +1,2 @@
+Private ESP32 build 0.9.22-dev · 1,345,616 bytes.
+ESP32 version and image digest verified. Build identity matched the installation record. Both source archive checksums verified. Live Z 1 changed the Bridge Tune script. Firmware images, private checksums, real jobs and device inputs withheld.
