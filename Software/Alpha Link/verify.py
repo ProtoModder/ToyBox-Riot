@@ -29,7 +29,7 @@ def main():
     seen = set()
     for item in records:
         version = item["version"]
-        check(version not in seen and re.fullmatch(r"\d+\.\d+\.\d+(?:-p[1-9]\d*)?", version), version)
+        check(version not in seen and re.fullmatch(r"\d+\.\d+\.\d+(?:-p[1-9]\d*|-dev)?", version), version)
         seen.add(version)
         root = base / "versions" / version
         check(item["path"] == "versions/" + version, version)

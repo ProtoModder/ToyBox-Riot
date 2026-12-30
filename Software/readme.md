@@ -29,23 +29,25 @@ ProtoModder confirmed the filmed build has a **VET6 motion controller and a sepa
 
 The test printer used an ESP32-WROOM-32-series module on touchscreen PCB `C-00072-X-X-15` and a separate HC32F460 motion controller. Alpha Link runs on the ESP32. The HC32F460 kept its factory firmware. Compare the [hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link) with the [stock applications and controller records](OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md).
 
-**[Alpha Link 0.9.20](Alpha%20Link/versions/0.9.20/README.md)** · The ESP32 display and paired laptop now share manual movement controls and a nine-point bed map. A [62-layer physical print](Alpha%20Link/versions/0.9.19-p4/README.md) finished on the previous build. The latest hardware check involved no movement.
+**[Alpha Link 0.9.22-dev](Alpha%20Link/versions/0.9.22-dev/README.md)** · The Desktop Bridge now shows **Live Z** beside the running job. It also compares two named plates, tracks usage beyond the last 32 results and flags interrupted jobs for review. The [Live Z 1 update](Alpha%20Link/versions/0.9.22-dev/README.md#live-z-1) changed the Desktop interface. The ESP32 firmware still reports **0.9.22-dev**.
 
-> **Research only.** [42 firmware builds and one slicer package](Alpha%20Link/README.md#version-archive) developed with AI assistance. No public loader. Do not flash these files or use them to run a printer.
+> **Research only.** AI assisted with [55 firmware builds and one slicer package](Alpha%20Link/README.md#version-archive). No public loader. Do not flash these files or use them to run a printer.
 
-[![Bridge Jog and mesh, with a nine-point map and two SD profile slots](Alpha%20Link/versions/0.9.20/media/bridge/mesh.png)](Alpha%20Link/versions/0.9.20/media/README.md)
+[![Live Z in the Desktop Bridge](Alpha%20Link/versions/0.9.22-dev/media/bridge/overview.png)](Alpha%20Link/versions/0.9.22-dev/media/bridge/dashboard.png)
 
-| Jog at Z 5.00 | Nine readings | SD profile A |
+| Printer home | Printing at 42% | Live Z at −0.05 mm |
 |:---:|:---:|:---:|
-| [![Jog at Z 5.00](Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png) | [![Nine readings](Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png) | [![SD profile A](Alpha%20Link/versions/0.9.20/media/panel/plate-save.png)](Alpha%20Link/versions/0.9.20/media/panel/plate-save.png) |
+| [![Printer home](Alpha%20Link/versions/0.9.22-dev/media/panel/home-49.png)](Alpha%20Link/versions/0.9.22-dev/media/panel/home-49.png) | [![Printing at 42%](Alpha%20Link/versions/0.9.22-dev/media/panel/matched.png)](Alpha%20Link/versions/0.9.22-dev/media/panel/matched.png) | [![Live Z at −0.05 mm](Alpha%20Link/versions/0.9.22-dev/media/panel/z-active.png)](Alpha%20Link/versions/0.9.22-dev/media/panel/z-active.png) |
 
-*Offline Bridge and touchscreen captures in ToyBox-Riot, theme #50. Both screens show the same example map.* [Full gallery](Alpha%20Link/versions/0.9.20/media/README.md) · [Phone layout](Alpha%20Link/versions/0.9.20/media/bridge/mesh-mobile.png) · [Theme selector](Alpha%20Link/versions/0.9.20/media/bridge/themes.png)
+*ToyBox-Riot, theme #50. The Bridge and printer display show the same simulated print at 42%. The saved offset is zero and the job adjustment is −0.05 mm.* [Full gallery](Alpha%20Link/versions/0.9.22-dev/media/README.md) · [Phone view](Alpha%20Link/versions/0.9.22-dev/media/bridge/live-phone.png)
 
-The [print screen](Alpha%20Link/versions/0.9.19-p1/README.md) checks a new SD file before offering **Heat + print**. The [paired Bridge](Alpha%20Link/versions/0.9.19-p2/README.md) has one confirmation per reviewed action. A direct upload needs no laptop Bridge. Print start remains on the touchscreen.
+On [0.9.21-p9](Alpha%20Link/versions/0.9.21-p9/README.md), the operator confirmed several completed prints, including a raftless print with mesh compensation and a saved Z offset. The same Alpha V1.5 went straight from p9 to [0.9.22-dev](Alpha%20Link/versions/0.9.22-dev/README.md). The installation preserved all 15 SD jobs, the macros, both grids and their offsets. A full print started from the new Bridge still needs verification.
 
-[Recent changes](Alpha%20Link/README.md#whats-new) · [OrcaSlicer connections](Alpha%20Link/moonraker.md#which-connection-does-what) · [Offline PLA templates](Alpha%20Link/versions/0.9.14/source/profiles/README.md) · [Live status and tuning](Alpha%20Link/moonraker.md#live-status-and-tuning) · [Shutdown evidence](Alpha%20Link/incident.md)
+The Bridge is optional for direct uploads. **Upload** and **Check file** cannot start a print. A separate **Heat + print** action on the paired Bridge or printer display can start the machine. [How approval works](Alpha%20Link/README.md#uploads-and-print-control)
 
-**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.20 has no source selector.
+[13 new checkpoints](Alpha%20Link/README.md#whats-new) · [All 56 milestones](Alpha%20Link/README.md#version-archive) · [How the mesh works](Alpha%20Link/architecture.md#jog-and-manual-mesh) · [Upload paths](Alpha%20Link/moonraker.md#how-the-transfer-path-changed)
+
+**[Emulator research](Alpha%20Link/emulators.md)** · We built a local service emulator and a virtual printer. Pending legal review and technical testing, we may explore a choice between **Toybox Cloud** and **Local Service**. Version 0.9.22-dev has no source selector.
 
 ## OrcaSlicer
 

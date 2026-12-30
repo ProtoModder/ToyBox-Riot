@@ -1,8 +1,8 @@
 # Cloud and local service research
 
-[Alpha Link](README.md) · [Bridge UI](versions/0.9.20/media/README.md) · [System architecture](architecture.md)
+[Alpha Link](README.md) · [Bridge UI](versions/0.9.22-dev/media/README.md) · [System architecture](architecture.md)
 
-**Alpha Link 0.9.20 does not include a source selector or verified Toybox Cloud integration.** We built two standalone Node.js emulators to study how a service and a printer exchange job state.
+**Alpha Link 0.9.22-dev does not include a source selector or verified Toybox Cloud integration.** We built two standalone Node.js emulators to study how a service and a printer exchange job state.
 
 | Component | Role in the local test |
 |---|---|
@@ -13,7 +13,7 @@ The paired [Live Tune controls](architecture.md#live-tune) belong to the local B
 
 ## What we tested
 
-We ran the pair on the same computer. The end-to-end test paired a virtual printer, dispatched a sample job and observed the simulated completion. This check used local test data and no physical printer. The [Bridge](versions/0.9.20/source/Bridge/) is a separate tool for the local display workflow.
+We ran the pair on the same computer. The end-to-end test paired a virtual printer, dispatched a sample job and observed the simulated completion. This check used local test data and no physical printer. The [Bridge](versions/0.9.22-dev/source/Bridge/) is a separate tool for the local display workflow.
 
 ## What we may explore
 

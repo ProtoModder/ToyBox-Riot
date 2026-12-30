@@ -23,7 +23,11 @@ Each new source inventory compares firmware with the preceding firmware build, s
 
 The four patches from 0.9.19-p1 to 0.9.19-p4 and the 0.9.20 build each have a separate saved image, checksum and source delta. We verified the changed files against their checkpoint manifests, then applied selected changes in order to the preceding sanitized export. The Bridge and panel captures use the matching version on an isolated host with ToyBox-Riot selected. Sample names replace private job names. The [p4 completion record](versions/0.9.19-p4/logs/Trial/completion.json) keeps eight outcome fields from SD history. Printer identity, job name and raw traces are withheld.
 
-The maintainer checked all 42 local application descriptors and their private SHA-256 sidecars before export. Only application sizes appear in the inventory. The public checksums identify **sanitized bytes**. They cannot authenticate an installed application on a different printer.
+The first 42 application descriptors and private SHA-256 sidecars were checked before export. The next twelve builds cover 0.9.21 and p1 through p11. We checked each version against its image and checkpoint manifest and carried forward the unchanged public files. Three checkpoints shared the p6 label. The [p6 entry](versions/0.9.21-p6/README.md) uses the repaired image and its matching Bridge. Staged builds are labeled separately from installations.
+
+For [0.9.22-dev](versions/0.9.22-dev/README.md) we checked the embedded image digest, matched the version and build identifier to the installation record, and verified both saved source archives. The project called this build p12. The later Desktop Live Z 1 change affected only [tune.js](versions/0.9.22-dev/source/Bridge/Web/tune.js). Both changes appear under the same firmware version. The Windows executable, pairing and discovery tools, updater and private installation records stay outside the export.
+
+The inventory gives sizes for 55 ESP32 builds. Public checksums identify **sanitized bytes**. They cannot authenticate an installed application on another printer.
 
 ## What changed for publication
 
@@ -48,7 +52,9 @@ The first twelve versions account for 21 Python suite runs and 91 Rust tests. Ve
 
 For 0.9.10–0.9.19 we reran 355 Rust tests across nine firmware exports, six Bridge suites on each of two snapshots and offline panel renders on all nine. Generic templates matched the saved package. The [0.9.19 record](versions/0.9.19/logs/README.md) distinguishes the installed check from simulated storage, motion and rollback tests. Repeated cases across versions count separately. Your local toolchain may differ. These examples operate on files on a development computer. They do not install firmware.
 
-The five newest builds passed 223 Rust tests and 31 Python Bridge suite runs in total, including the new plate adapter suite. The touchscreen harness passed on all five builds. Offline browser checks selected the 50th theme on each Bridge. The [0.9.20 gallery](versions/0.9.20/media/README.md) shows simulated motion and profiles. The earlier [p4 result](versions/0.9.19-p4/README.md) covers a physical print without mesh compensation.
+The five builds from 0.9.19-p1 through 0.9.20 passed 223 Rust tests and 31 Python Bridge suite runs in total, including the new plate adapter suite. The touchscreen harness passed on all five builds. Offline browser checks selected the 50th theme on each Bridge. The [0.9.20 gallery](versions/0.9.20/media/README.md) shows simulated motion and profiles. The earlier [p4 result](versions/0.9.19-p4/README.md) covers a physical print without mesh compensation.
+
+Across 0.9.21 through 0.9.22-dev, 711 Rust tests and 91 Bridge suite runs passed. The latter count includes seven suites on each of 13 snapshots. Repeated cases count separately. Some parser tests used local slicer inputs withheld from publication. Each display harness rendered the printer UI and each isolated browser used simulated responses. [The latest gallery](versions/0.9.22-dev/media/README.md) shows the same sample job in ToyBox-Riot on both screens. No live printer received the simulated requests.
 
 From the Alpha Link directory, verify the exported files with Python 3.
 
@@ -59,7 +65,7 @@ python verify.py
 With a Rust host toolchain installed, the following command exercises the most recent standalone parser and API tests.
 
 ```sh
-cargo test --locked --offline --manifest-path versions/0.9.20/source/api/Cargo.toml
+cargo test --locked --offline --manifest-path versions/0.9.22-dev/source/api/Cargo.toml
 ```
 
 The default run skips `pla::tests::orca_files`. The publication check included it using local CLI slices. Those files are withheld. Offline mode also requires any toolchain dependencies to be available locally.

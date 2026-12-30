@@ -34,44 +34,50 @@ Look at the smaller grille in each photo. **Left** · Four screws suggest Gen 1.
 <a name="03--smart-lcd-firmware"></a>
 <a name="03--alpha-link-"></a>
 
-## [Alpha Link 0.9.20](Software/Alpha%20Link/versions/0.9.20/README.md) · Jog & mesh
+## [Alpha Link 0.9.22-dev](Software/Alpha%20Link/versions/0.9.22-dev/README.md) · Live Z on both screens
 
-> **Research only. No public loader.** Do not flash these files or use the example heights on a printer.
+> **AI-assisted research. No public loader.** Do not flash the archive or use these example measurements on a printer.
 
-**[0.9.19-p4 finished a physical print](Software/Alpha%20Link/versions/0.9.19-p4/README.md)** on the test printer. The operator confirmed the part. SD history recorded 62 of 62 layers, 124,340 commands and 1 h 17 min 31 s.
+The Desktop Bridge now shows **Live Z** beside the running job. It also compares two named plates, tracks usage beyond the last 32 results and flags interrupted jobs for review. The [Live Z 1 update](Software/Alpha%20Link/versions/0.9.22-dev/README.md#live-z-1) changed the Desktop interface. The ESP32 firmware still reports **0.9.22-dev**.
 
-**[0.9.20 adds Jog & mesh](Software/Alpha%20Link/versions/0.9.20/README.md)** to the Bridge and touchscreen. They share a nine-point map and two profiles on SD. This build passed a live status check without motion. Physical jog direction, clearance and first-layer correction still need testing.
+[![Live Z in the Desktop Bridge](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/overview.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/dashboard.png)
 
-[![Bridge Jog and mesh, with a nine-point map and two SD profile slots](Software/Alpha%20Link/versions/0.9.20/media/bridge/mesh.png)](Software/Alpha%20Link/versions/0.9.20/media/README.md)
-
-| Jog at Z 5.00 | Nine readings | SD profile A |
+| Printer home | Printing at 42% | Live Z at −0.05 mm |
 |:---:|:---:|:---:|
-| [![Jog at Z 5.00](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-jog.png) | [![Nine readings](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-grid.png) | [![SD profile A](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-save.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/plate-save.png) |
+| [![Printer home](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/home-49.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/home-49.png) | [![Printing at 42%](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/matched.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/matched.png) | [![Live Z at −0.05 mm](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/z-active.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/z-active.png) |
 
-*Offline Bridge and touchscreen captures in ToyBox-Riot, theme #50. Both screens show the same example map.* [Full gallery](Software/Alpha%20Link/versions/0.9.20/media/README.md) · [Phone layout](Software/Alpha%20Link/versions/0.9.20/media/bridge/mesh-mobile.png) · [Theme selector](Software/Alpha%20Link/versions/0.9.20/media/bridge/themes.png)
+*ToyBox-Riot, theme #50. The Bridge and printer display show the same simulated print at 42%. The saved offset is zero and the job adjustment is −0.05 mm.* [Full gallery](Software/Alpha%20Link/versions/0.9.22-dev/media/README.md) · [Phone view](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/live-phone.png)
 
 <details>
-<summary>See the dashboard, homing review and print confirmation</summary>
+<summary>Compare two plates, review an SD file and see the new printer controls</summary>
 
-[![Riot dashboard showing the Jog and mesh navigation item](Software/Alpha%20Link/versions/0.9.20/media/bridge/dashboard.png)](Software/Alpha%20Link/versions/0.9.20/media/bridge/dashboard.png)
+**Plates A and B.** The height map shows one plate. The comparison shows B minus A at each point, before print offsets.
 
-| Idle page | Before homing | Home review |
-|:---:|:---:|:---:|
-| [![Idle page](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-idle.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-idle.png) | [![Before homing](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-locked.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-locked.png) | [![Home review](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-confirm.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/jog-confirm.png) |
-
-| Print on the file page | Checked and awaiting a new tap |
+| Height map | Difference between plates |
 |:---:|:---:|
-| [![Print on the file page](Software/Alpha%20Link/versions/0.9.20/media/panel/print-cta.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/print-cta.png) | [![Checked and awaiting a new tap](Software/Alpha%20Link/versions/0.9.20/media/panel/print-ready.png)](Software/Alpha%20Link/versions/0.9.20/media/panel/print-ready.png) |
+| [![Height map](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/height-map.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/height-map.png) | [![Difference between plates](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/comparison.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/comparison.png) |
 
-The file check runs from **Print**. Starting a job still takes a fresh **Heat + print** tap on the touchscreen.
+**File review.** The paired Bridge can request a start after a successful check. Its approval applies to one file, works once and expires after two minutes.
 
-[Home all](Software/Alpha%20Link/versions/0.9.20/media/bridge/review.png) · [Present print](Software/Alpha%20Link/versions/0.9.20/media/bridge/present.png) · [One recorded point](Software/Alpha%20Link/versions/0.9.20/media/bridge/jog.png) · [SD library](Software/Alpha%20Link/versions/0.9.20/media/bridge/library.png) · [History](Software/Alpha%20Link/versions/0.9.20/media/bridge/history.png)
+| Selected SD file | After the Bridge check |
+|:---:|:---:|
+| [![Selected SD file](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/file.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/file.png) | [![After the Bridge check](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/approve.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/approve.png) |
+
+**Printer display.** A new fine Z adjustment is required at a revisited point. The guided sequence lifts after the last reading.
+
+| Guided grid | Revisit a point | New reading |
+|:---:|:---:|:---:|
+| [![Guided grid](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/guide-center.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/guide-center.png) | [![Revisit a point](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/mesh-arrival.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/mesh-arrival.png) | [![New reading](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/mesh-adjusted.png)](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/mesh-adjusted.png) |
+
+[Upload destinations](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/upload.png) · [Usage totals](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/totals.png) · [Profile selection](Software/Alpha%20Link/versions/0.9.22-dev/media/panel/active-slot.png) · [Theme selector](Software/Alpha%20Link/versions/0.9.22-dev/media/bridge/themes.png)
 
 </details>
 
-The ESP32 handles direct SD uploads. Print start remains local to the touchscreen. The HC32F460 retains its factory firmware.
+On [0.9.21-p9](Software/Alpha%20Link/versions/0.9.21-p9/README.md), the operator confirmed several completed prints, including a raftless print with mesh compensation and a saved Z offset. The same Alpha V1.5 went straight from p9 to [0.9.22-dev](Software/Alpha%20Link/versions/0.9.22-dev/README.md). The installation preserved all 15 SD jobs, the macros, both grids and their offsets. A full print started from the new Bridge still needs verification.
 
-[Five changes since 0.9.19](Software/Alpha%20Link/README.md#whats-new) · [All 43 milestones](Software/Alpha%20Link/README.md#version-archive) · [How the mesh works](Software/Alpha%20Link/architecture.md#jog-and-manual-mesh) · [Upload diagrams](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link)
+**Uploading only saves the file.** A separate **Heat + print** request from the touchscreen or the paired Bridge can start motion and heating. The HC32F460 still runs factory firmware.
+
+[13 new checkpoints](Software/Alpha%20Link/README.md#whats-new) · [All 56 milestones](Software/Alpha%20Link/README.md#version-archive) · [How the mesh works](Software/Alpha%20Link/architecture.md#jog-and-manual-mesh) · [Upload paths](Software/Alpha%20Link/moonraker.md#how-the-transfer-path-changed) · [Hardware guide](https://github.com/ProtoModder/ToyBox-Riot/wiki/firmware%E2%80%90guides#alpha-link)
 
 <a name="01--jailbreak-"></a>
 
@@ -88,7 +94,7 @@ ProtoModder designed and installed this mod on an Alpha 1 with a VET6 controller
 
 - **Motion boards.** The Alpha 3 FCC sample shows V2.3. The upstream build targets V1.5. The [four HC32 builds](https://github.com/ProtoModder/ToyBox-Riot/releases/tag/hc32-research-1) are untested on hardware. [Board evidence](Software/OEM%20Hardware%20Resource%20Repos/Firmware%20research/README.md) · [Robin Nano comparison](Software/OEM%20Hardware%20Resource%20Repos/MKS_Robin_Nano_V1%20%28Tuorum%20Repo%29/README.md)
 - **Alpha Link.** The operator physically checked the printer and confirmed the 0.8.2 warning was a [false positive](Software/Alpha%20Link/incident.md#operator-confirmed-false-positive). Physical heater cutoff remains unverified. [Follow-up tests](Software/Alpha%20Link/incident.md#follow-up-tests)
-- **Local service.** We built a [service emulator and virtual printer](Software/Alpha%20Link/emulators.md). A Toybox Cloud / Local Service selector is a proposal pending legal review and testing. Version 0.9.20 has no source selector.
+- **Local service.** We built a [service emulator and virtual printer](Software/Alpha%20Link/emulators.md). A Toybox Cloud / Local Service selector is a proposal pending legal review and testing. Version 0.9.22-dev has no source selector.
 
 [Board layouts](Software/OEM%20Hardware%20Resource%20Repos/README.md) · [ESP12F photos](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/README.md#identify-the-boards) · [Tuorum’s archive](Software/OEM%20Hardware%20Resource%20Repos/Tuorum/files.md) · [Stock ESP32 and HC32 records](Software/OEM%20Hardware%20Resource%20Repos/Toybox%20Alpha%20-%20ESP32%20and%20HC32F460/README.md)
 
@@ -102,4 +108,4 @@ ProtoModder designed and installed this mod on an Alpha 1 with a VET6 controller
 
 [Field manual](https://github.com/ProtoModder/ToyBox-Riot/wiki) · [Build log](https://github.com/ProtoModder/ToyBox-Riot/wiki/Completed%E2%80%90Task) · [Open work](https://github.com/ProtoModder/ToyBox-Riot/wiki/to%E2%80%90do%E2%80%90list) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/ProtoModder/ToyBox-Riot/issues)
 
-Independent project by **ProtoModder**. No affiliation with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) and the printer modding community. AI assisted with documentation and the [42 Alpha Link builds](Software/Alpha%20Link/README.md#version-archive). [GPL v3](LICENSE) · Third-party files retain their own notices.
+Independent project by **ProtoModder**. No affiliation with Toybox Labs. Thanks to [tuorum](https://github.com/tuorum/Toybox-3D-Printer-Info) and the printer modding community. AI assisted with documentation and the [55 Alpha Link builds](Software/Alpha%20Link/README.md#version-archive). [GPL v3](LICENSE) · Third-party files retain their own notices.
