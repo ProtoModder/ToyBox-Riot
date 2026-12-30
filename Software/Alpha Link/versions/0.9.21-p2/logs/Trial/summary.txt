@@ -1,0 +1,1 @@
+Installed with matching firmware and Bridge versions. Nine physical readings agreed across the two interfaces. A synthetic wide-spread profile passed save, reload and enable.
