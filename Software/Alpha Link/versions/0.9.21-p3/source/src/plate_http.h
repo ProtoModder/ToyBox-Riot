@@ -1,0 +1,29 @@
+#pragma once
+static void plate_reply(httpd_req_t *r){
+    JobView j=job_snapshot();
+    PlateBank b=plate_view();
+    PrintView m=monitor_snapshot();
+    bool ready=j.phase==JOB_IDLE && j.source==SOURCE_NONE && j.motor_state!=MOTOR_RELEASING &&
+        m.state==MON_LIVE && !m.seconds && tools_idle(m.temp,m.target,m.drive);
+    char buf[640];
+    int len=snprintf(buf,sizeof buf,
+        "{\"result\":{\"session\":\"%lu.%lu.%lu\",\"idle\":%d,\"busy\":%d,\"sd\":%d,"
+        "\"seconds\":%u,\"xyz\":[%u,%u,%u],\"error\":%u,\"active\":%u,\"mask\":%u,\"gauge_centi_mm\":%u,\"full_height\":1,\"maps\":[",
+        (unsigned long)boot_id,(unsigned long)j.seq,(unsigned long)j.revision,ready,j.source==SOURCE_JOG,
+        card_status().state==SD_READY,j.referenced && j.jog.op?j.present_left:0,
+        j.jog.x,j.jog.y,j.jog.z,j.jog.error,b.active,b.draft.mask,(unsigned)alpha_plate_gauge());
+    for(unsigned i=0;i<3;i++){
+        PlateMap p=i==0?b.draft:b.saved[i-1];
+        for(unsigned k=0;k<9;k++){
+            int z=(p.mask&(1u<<k))?p.z[k]:-1;
+            len+=snprintf(buf+len,sizeof buf-len,"%s%d",k?",":i?",[":"[",z);
+        }
+        buf[len++]=']';
+    }
+    int point=j.referenced && j.jog.op && j.present_left>1?plate_at(j.jog):-1;
+    len+=snprintf(buf+len,sizeof buf-len,"],\"near_z\":%u,\"last_z\":[",plate_near(&b,point));
+    for(unsigned k=0;k<9;k++)len+=snprintf(buf+len,sizeof buf-len,"%s%d",k?",":"",
+        b.last.mask&(1u<<k)?b.last.z[k]:-1);
+    memcpy(buf+len,"]}}",3);
+    headers(r,200);httpd_resp_send(r,buf,len+3);
+}
