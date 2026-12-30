@@ -1,0 +1,93 @@
+#pragma once
+// Absolute coordinates only. Initial M114 and drained M114 after every
+// segment must agree with the stored pose, XYZ step counts and unchanged E.
+static bool jog_read(JobView *j,PresentPose *p,bool initial){
+    PresentPose q={0};
+    if(!present_check(j,P_START,&q))return false;
+    Jog a=j->jog;
+    if(q.x!=a.x || q.y!=a.y || q.z!=a.z || q.sz!=4u*a.z || (!initial && q.e!=p->e)){
+        j->reason=WHY_POSITION;return false;
+    }
+    *p=q;return true;
+}
+static bool jog_to(JobView *j,PresentPose *p,int32_t *h,int x,int y,int z){
+    bool lateral=x!=j->jog.x || y!=j->jog.y;
+    if(x<0 || x>8000 || y<0 || y>8000 || z<0 || z>(j->limit_profile==LIMIT_STD90?9000:9800) ||
+       (lateral && (z<500 || z!=j->jog.z)) || (z<100 && x>7500)){
+        j->reason=WHY_INVALID;return false;
+    }
+    if(!lateral && z==j->jog.z)return true;
+    if(!present_temperature(j,h))return false;
+    char line[48];
+    if(lateral)snprintf(line,sizeof line,"G1 X%d.%02d Y%d.%02d F1200",x/100,x%100,y/100,y%100);
+    else snprintf(line,sizeof line,"G1 Z%d.%02d F%d",z/100,z%100,z<100 || j->jog.z<100?60:300);
+    if(cancelled())return false;
+    j->motor_event=MOTOR_USED;
+    if(!send_line(line) || !send_line("M400")){j->reason=WHY_RESPONSE;return false;}
+    j->jog.x=x;j->jog.y=y;j->jog.z=z;
+    return jog_read(j,p,false);
+}
+static void verified_home(JobView *j,int32_t *h){
+    PresentPose pose={0};
+    if(!present_check(j,P_LIMITS,&pose))return;
+    macro_home_motion(j,h);
+    if(j->reason || cancelled() || !j->referenced)return;
+    j->jog=(Jog){.x=8000,.y=8000,.z=500,.op=J_HOME};
+    if(!jog_read(j,&pose,true) || !present_check(j,P_SWITCHES,&pose))j->referenced=false;
+}
+static void jog_run(JobView *j,int32_t *h){
+    Jog a=j->jog;
+    if(a.op>=J_CLEAR){
+        if(!plate_update(a))j->reason=WHY_FILE;
+        return;
+    }
+    if(a.op==J_HOME){verified_home(j,h);return;}
+    PresentPose pose={0};
+    if(!present_check(j,P_LIMITS,&pose))return;
+    if(!j->referenced || !jog_read(j,&pose,true)){j->reason=WHY_POSITION;return;}
+    if(a.op==J_MARK){
+        if(!plate_update(a))j->reason=WHY_INVALID;
+        return;
+    }
+    int x=a.x,y=a.y,z=a.z;
+    switch(a.op){
+    case J_LEFT:x-=a.arg;break;
+    case J_RIGHT:x+=a.arg;break;
+    case J_FRONT:y-=a.arg;break;
+    case J_BACK:y+=a.arg;break;
+    case J_UP:z-=a.arg;break;
+    case J_DOWN:z+=a.arg;break;
+    case J_POINT:x=plate_x(a.arg);y=plate_y(a.arg);break;
+    case J_APPROACH:
+        if(z>500 || x>7500){j->reason=WHY_INVALID;return;}
+        if(a.arg==1){
+            PlateBank b=plate_view();
+            int target=(int)plate_near(&b,plate_at(a));
+            if(!target || target>=z){j->reason=WHY_INVALID;return;}
+            z=target;
+        }else z=100;
+        break;
+    default:j->reason=WHY_INVALID;return;
+    }
+    if(x<0 || x>8000 || y<0 || y>8000 || z<0 || z>9800 ||
+       (a.op==J_UP && a.arg>=100 && z<100)){
+        j->reason=WHY_INVALID;return;
+    }
+    if(!tool_line(j,"G21") || !tool_line(j,"G90"))return;
+    j->phase=JOB_RUNNING;job_progress(*j);
+    if(a.op==J_POINT || (a.op>=J_LEFT && a.op<=J_BACK)){
+        if(z<500){
+            if(!jog_to(j,&pose,h,a.x,a.y,500))return;
+            z=500;
+        }
+        if(!jog_to(j,&pose,h,x,y,z))return;
+        // Preserve a larger existing clearance until explicitly jogged down.
+    }else{
+        // Use the existing Z1 approach first, drain and verify the actual
+        // position, then enter the final millimeter at the fine feed.
+        if(a.op==J_APPROACH && a.arg==1 && a.z>100 && z<100 &&
+           !jog_to(j,&pose,h,x,y,100))return;
+        if(!jog_to(j,&pose,h,x,y,z))return;
+    }
+    if(present_temperature(j,h) && (a.op==J_UP || a.op==J_DOWN))plate_update(j->jog);
+}

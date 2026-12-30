@@ -1,0 +1,1 @@
+Offline checkpoint. The display harness exercised navigation, print controls and profile editing. No paired installation.
