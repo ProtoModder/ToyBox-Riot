@@ -1,0 +1,3 @@
+PASS Present print expiry, cold checks, single confirmed command and result ownership
+PASS six console queries, state and origin guards, replay, expiry, changed macro, confirmed steps, stop ownership
+PASS plate adapter sessions, origin, field types, all moves, slots, single send and old version
